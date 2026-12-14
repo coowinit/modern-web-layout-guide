@@ -179,7 +179,7 @@ python tests/check-learning.py
 ## 10 · 版本与长期维护
 
 - **发布版本：** [v1.0.0](https://github.com/coowinit/modern-web-layout-guide/releases/tag/v1.0.0)，首个正式 Release。
-- **源码验收基线：** v0.9.0；当前页面内部仍显示该版本标识。
+- **源码验收基线：** v0.9.0；main 分支的页面版本标识已同步为 v1.0.0，历史 Release 标签保持不变。
 - **历史记录：** [CHANGELOG](CHANGELOG.md) · [路线图](docs/roadmap.md)。
 
 后续以内容准确性、现代 CSS 技术跟踪、兼容性验证和高价值实战为主，不以增加页数或功能数量作为目标。
