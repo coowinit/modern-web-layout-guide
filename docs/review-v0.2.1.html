@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>v0.2.1 回归检查</title><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/learning.css"></head><body><main class="wrap section learning-doc"><nav><a href="../index.html">首页</a> · <a href="index.html">参考手册</a> · <a href="review-v0.2.1.md">Markdown 源文档</a></nav><h1>v0.2.1 回归检查</h1>
+<ul>
+<li>P42 与 Lab 04：原先 components.css 的容器查询被后加载的 playground.css 单列规则覆盖。将两者合并，并使用具名容器。实际宽度 419px 单列，420px 和 421px 双列，220px 回退单列；P42 目标 650px 时受父容器限制，实测约 612px，仍为双列。滑块步长 1px。</li>
+<li>P08：220/650px 滑块测试，固定三列不变，自动网格从一列变为四列（1920×900）。</li>
+<li>Lab 01：列数、间距、圆角、比例操作及重置；目录展开、当前页高亮、目录跳转、详情打开、Esc 关闭、前后翻页测试无 JS 异常。</li>
+<li>33 页 × 4 种视口（1366×650、1366×768、1920×900、375×667）共 132 次 Chromium 内联资源渲染检查：桌面无页面溢出及页脚重叠；手机无横向溢出。</li>
+<li>本地链接与锚点、JS 语法检查通过。保留原有页面和路径。</li>
+<li>限制：并非 Windows file:// 实机测试；未测试完整打印、全屏、剪贴板权限和跨浏览器兼容性。</li>
+</ul>
+</main></body></html>

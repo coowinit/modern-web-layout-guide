@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四种瀑布流技术比较</title><link rel="stylesheet" href="../assets/css/style.css"><style> .mw-masonry { max-width:780px; gap:12px; }
+.mw-masonry.grid-mode { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; }
+.mw-masonry.columns-mode { columns:3; column-gap:12px; }
+.mw-masonry.columns-mode article { break-inside:avoid; margin-bottom:12px; }
+.mw-masonry.js-mode { position:relative; }
+.mw-masonry.js-mode article { position:absolute; }
+.mw-masonry article { background:#dce8f4; border-radius:6px; display:grid; place-items:center; box-sizing:border-box; }
+@supports(display:grid-lanes) { .mw-masonry.lanes-mode { display:grid-lanes; grid-template-columns:repeat(3,minmax(0,1fr)); } }
+</style></head>
+<body><main class="wrap section stack"><nav><a href="../index.html">首页</a> · <a href="../presentation/index.html#p13">返回 P13</a></nav><h1>四种瀑布流技术比较</h1><p>使用同一组不同高度的卡片比较排列机制。编号体现 DOM 顺序；示例为三列教学预览，非生产级图库。Grid Lanes 不支持时自动回退。</p><label>布局方案 <select id="method"><option value="grid">普通 Grid</option><option value="columns">CSS Columns</option><option value="js">JS 最短列</option><option value="lanes">CSS Grid Lanes（支持时）</option></select></label><p id="support" role="status"></p><div class="mw-masonry grid-mode" id="gallery"></div><h2>可运行源码</h2><h3>HTML</h3><pre class="code"><code>&lt;label&gt;布局方案 &lt;select id=&quot;method&quot;&gt;&lt;option value=&quot;grid&quot;&gt;普通 Grid&lt;/option&gt;&lt;option value=&quot;columns&quot;&gt;CSS Columns&lt;/option&gt;&lt;option value=&quot;js&quot;&gt;JS 最短列&lt;/option&gt;&lt;option value=&quot;lanes&quot;&gt;CSS Grid Lanes（支持时）&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;p id=&quot;support&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;div class=&quot;mw-masonry grid-mode&quot; id=&quot;gallery&quot;&gt;&lt;/div&gt;</code></pre><h3>CSS</h3><pre class="code"><code> .mw-masonry { max-width:780px; gap:12px; }
+.mw-masonry.grid-mode { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; }
+.mw-masonry.columns-mode { columns:3; column-gap:12px; }
+.mw-masonry.columns-mode article { break-inside:avoid; margin-bottom:12px; }
+.mw-masonry.js-mode { position:relative; }
+.mw-masonry.js-mode article { position:absolute; }
+.mw-masonry article { background:#dce8f4; border-radius:6px; display:grid; place-items:center; box-sizing:border-box; }
+@supports(display:grid-lanes) { .mw-masonry.lanes-mode { display:grid-lanes; grid-template-columns:repeat(3,minmax(0,1fr)); } }
+</code></pre><h3>JavaScript</h3><pre class="code"><code>const gallery=document.querySelector(&#x27;#gallery&#x27;);
+const method=document.querySelector(&#x27;#method&#x27;);
+const support=document.querySelector(&#x27;#support&#x27;);
+const heights=[110,180,140,95,160,120,175,100,145];
+heights.forEach((height,index)=&gt;{const card=document.createElement(&#x27;article&#x27;);card.style.height=height+&#x27;px&#x27;;card.textContent=String(index+1);gallery.append(card);});
+function update(){
+    const mode=method.value; const available=CSS.supports(&#x27;display&#x27;,&#x27;grid-lanes&#x27;);
+    gallery.className=&#x27;mw-masonry &#x27;+(mode===&#x27;lanes&#x27;&amp;&amp;!available?&#x27;grid&#x27;:mode)+&#x27;-mode&#x27;;
+    gallery.style.height=&#x27;&#x27;;
+    [...gallery.children].forEach(card=&gt;{card.style.width=&#x27;&#x27;;card.style.left=&#x27;&#x27;;card.style.top=&#x27;&#x27;;});
+    support.textContent=mode===&#x27;lanes&#x27;&amp;&amp;!available?&#x27;当前浏览器不支持 Grid Lanes，已回退 Grid。&#x27;:mode===&#x27;js&#x27;?&#x27;教学最短列算法；真实项目还需监听内容高度变化。&#x27;:&#x27;按编号观察 DOM 顺序与视觉排列。&#x27;;
+    if(mode!==&#x27;js&#x27;)return;
+    const gap=12, width=(gallery.clientWidth-2*gap)/3, bottoms=[0,0,0];
+    [...gallery.children].forEach(card=&gt;{const i=bottoms.indexOf(Math.min(...bottoms));card.style.width=width+&#x27;px&#x27;;card.style.left=i*(width+gap)+&#x27;px&#x27;;card.style.top=bottoms[i]+&#x27;px&#x27;;bottoms[i]+=card.offsetHeight+gap;});
+    gallery.style.height=Math.max(...bottoms)-gap+&#x27;px&#x27;;
+}
+method.addEventListener(&#x27;change&#x27;,update);window.addEventListener(&#x27;resize&#x27;,update);update();</code></pre></main><script>const gallery=document.querySelector('#gallery');
+const method=document.querySelector('#method');
+const support=document.querySelector('#support');
+const heights=[110,180,140,95,160,120,175,100,145];
+heights.forEach((height,index)=>{const card=document.createElement('article');card.style.height=height+'px';card.textContent=String(index+1);gallery.append(card);});
+function update(){
+    const mode=method.value; const available=CSS.supports('display','grid-lanes');
+    gallery.className='mw-masonry '+(mode==='lanes'&&!available?'grid':mode)+'-mode';
+    gallery.style.height='';
+    [...gallery.children].forEach(card=>{card.style.width='';card.style.left='';card.style.top='';});
+    support.textContent=mode==='lanes'&&!available?'当前浏览器不支持 Grid Lanes，已回退 Grid。':mode==='js'?'教学最短列算法；真实项目还需监听内容高度变化。':'按编号观察 DOM 顺序与视觉排列。';
+    if(mode!=='js')return;
+    const gap=12, width=(gallery.clientWidth-2*gap)/3, bottoms=[0,0,0];
+    [...gallery.children].forEach(card=>{const i=bottoms.indexOf(Math.min(...bottoms));card.style.width=width+'px';card.style.left=i*(width+gap)+'px';card.style.top=bottoms[i]+'px';bottoms[i]+=card.offsetHeight+gap;});
+    gallery.style.height=Math.max(...bottoms)-gap+'px';
+}
+method.addEventListener('change',update);window.addEventListener('resize',update);update();</script></body></html>

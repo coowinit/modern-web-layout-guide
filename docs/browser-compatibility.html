@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>浏览器兼容性与技术选型</title><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/learning.css"></head><body><main class="wrap section learning-doc"><nav><a href="../index.html">首页</a> · <a href="index.html">参考手册</a> · <a href="browser-compatibility.md">Markdown 源文档</a></nav><h1>浏览器兼容性与技术选型</h1>
+<p>维护日期：2026-12-14。此表是选型策略，不是最低浏览器版本认证；发布前按目标浏览器重新核对 MDN compatibility tables，并实际测试。当前仅有 Chromium 回归记录。</p>
+<table>
+<thead>
+<tr>
+  <th>技术</th>
+  <th>推荐用途</th>
+  <th>回退与检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Flexbox / Grid</td>
+  <td>主布局</td>
+  <td>正常文档流；长文本与轨道收缩</td>
+</tr>
+<tr>
+  <td>CSS variables</td>
+  <td>设计变量</td>
+  <td>必要的静态默认值；前景与背景成对</td>
+</tr>
+<tr>
+  <td>clamp / aspect-ratio</td>
+  <td>流体尺寸、媒体占位</td>
+  <td>普通字号、明确图片宽高</td>
+</tr>
+<tr>
+  <td>Logical properties</td>
+  <td>多语言</td>
+  <td>根据目标浏览器决定物理属性回退；测试 RTL</td>
+</tr>
+<tr>
+  <td>Container queries</td>
+  <td>组件响应式</td>
+  <td>默认单列；测试实际内容宽度临界点</td>
+</tr>
+<tr>
+  <td>Subgrid</td>
+  <td>共享轨道</td>
+  <td>普通 Grid 或 Flexbox；不要在回退中保留多余跨行</td>
+</tr>
+<tr>
+  <td>:has / nesting / layers</td>
+  <td>样式组织</td>
+  <td>明确状态类、展开选择器、核对层优先级</td>
+</tr>
+<tr>
+  <td>Scroll snap</td>
+  <td>横滑</td>
+  <td>普通 overflow 滚动和导航</td>
+</tr>
+<tr>
+  <td>Dialog / Popover</td>
+  <td>浮层</td>
+  <td>保留可访问的普通内容或替代交互</td>
+</tr>
+<tr>
+  <td>Anchor positioning</td>
+  <td>浮层增强</td>
+  <td>常规定位；使用 @supports</td>
+</tr>
+<tr>
+  <td>View transitions / scroll-driven animation</td>
+  <td>体验增强</td>
+  <td>直接切换状态；尊重 reduced motion</td>
+</tr>
+<tr>
+  <td>Grid Lanes / scroll-state queries</td>
+  <td>研究</td>
+  <td>不作为默认依赖；核查当前语法和支持情况</td>
+</tr>
+</tbody>
+</table>
+<p>参考：<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries">MDN Container Queries</a>、<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid">MDN Subgrid</a>、<a href="https://developer.chrome.com/docs/modern-web-guidance/guides/css/css-layout">Chrome CSS layout guidance</a>。本轮核查了这三项参考资料的相关内容，未逐项核实最低版本及所有新增链接。</p>
+<p>2026-12-14 核查：<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_lanes">Grid Lanes</a> 有限可用；<a href="https://web.dev/baseline">Baseline</a> 记录尺寸容器查询与 Subgrid 在2023年达到 Newly available。</p>
+</main></body></html>

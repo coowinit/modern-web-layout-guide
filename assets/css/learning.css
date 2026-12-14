@@ -1,0 +1,15 @@
+/* Learning pages only */
+.learning-doc { max-width: 1050px; overflow-wrap: anywhere; }
+.learning-doc h1 { font-size: clamp(26px,4vw,44px); margin-block: 24px 16px; }
+.learning-doc h2 { font-size: 24px; margin-block: 32px 12px; border-top: 1px solid #d5dfe8; padding-top: 20px; }
+.learning-doc h3 { margin-block: 20px 8px; }
+.learning-doc p, .learning-doc li { line-height: 1.8; margin-block: 8px; }
+.learning-doc ul,.learning-doc ol { padding-inline-start: 24px; }
+.learning-doc pre { overflow-x:auto; background:#edf2f6; padding:16px; border-radius:6px; }
+.learning-doc table { width:100%; border-collapse:collapse; font-size:14px; }
+.learning-doc td,.learning-doc th { border-bottom:1px solid #d5dfe8; text-align:start; padding:10px; vertical-align:top; }
+.learning-doc details { border:1px solid #d5dfe8; padding:14px; border-radius:6px; margin-block:12px; }
+.learning-doc summary { cursor:pointer; font-weight:600; }
+.learning-doc nav a,.learning-doc a { text-decoration:underline; text-underline-offset:3px; }
+.learning-doc textarea { display:block; width:100%; min-height:100px; font:inherit; }
+.learning-doc :focus-visible { outline:3px solid #416583; outline-offset:3px; }

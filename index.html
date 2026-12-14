@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   现代网页布局与组件设计指南
+  </title>
+<link href="assets/css/style.css" rel="stylesheet"/>
+</head>
+<body class="guide-home">
+<header class="top">
+<div class="wrap">
+<a class="brand" href="index.html">
+     MW / Layout Guide
+    </a>
+<span class="small">
+     完整知识体系 · v0.9.0
+    </span>
+<nav class="actions">
+<a class="button" href="presentation/index.html">
+      幻灯片
+     </a>
+<a class="button" href="playground/index.html">
+      实验室
+     </a>
+</nav>
+</div>
+</header>
+<main>
+<section class="home-hero wrap">
+<div class="stack">
+<span class="eyebrow">
+      FIELD GUIDE / 2026—2030
+     </span>
+<h1>
+      现代网页布局
+      <br/>
+      与组件设计指南
+      <span class="accent-dot">
+       .
+      </span>
+</h1>
+<p>
+      从布局原理到可复用组件，面向实际商业网站的设计与开发知识库。
+     </p>
+<div class="actions">
+<a class="button primary" href="presentation/index.html#p01">
+       开始学习 →
+      </a>
+<a class="button" href="#patterns">
+       探索图鉴
+      </a>
+</div>
+<p class="small">
+      60 / 60 知识页面 · 08 / 08 实验 · v0.9.0
+     </p>
+</div>
+<div aria-label="布局组合示意" class="hero-art">
+<div class="art-main">
+<small>
+       01 / STRUCTURE
+      </small>
+<strong>
+       Design
+       <br/>
+       with intent.
+      </strong>
+<div class="art-lines">
+</div>
+</div>
+<div class="art-side">
+<div class="wire wire-grid">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</div>
+<small>
+       GRID
+      </small>
+</div>
+<div class="art-side">
+<div class="wire wire-split">
+<i>
+</i>
+<i>
+</i>
+</div>
+<small>
+       SPLIT
+      </small>
+</div>
+<div class="art-bottom">
+      02 / ADAPTIVE SYSTEMS
+     </div>
+</div>
+</section>
+<section class="wrap section stack">
+<span class="eyebrow">
+     Learning paths
+    </span>
+<h2>
+     四个学习入口
+    </h2>
+<div class="path-grid">
+<a class="path" href="presentation/index.html">
+<b>
+       01
+      </b>
+<h3>
+       知识幻灯片
+      </h3>
+<p>
+       系统理解布局原理
+      </p>
+</a>
+<a class="path" href="#patterns">
+<b>
+       02
+      </b>
+<h3>
+       布局图鉴
+      </h3>
+<p>
+       浏览 60 页知识图鉴
+      </p>
+</a>
+<a class="path" href="playground/index.html">
+<b>
+       03
+      </b>
+<h3>
+       交互实验室
+      </h3>
+<p>
+       调整参数与查看代码
+      </p>
+</a>
+<a class="path" href="docs/index.html">
+<b>
+       04
+      </b>
+<h3>
+       开发参考手册
+      </h3>
+<p>
+       设计规范与维护路线
+      </p>
+</a>
+</div>
+</section>
+<section class="wrap section stack"><span class="eyebrow">STUDY ROUTES</span><h2>按目标学习</h2><div class="path-grid"><a class="path" href="docs/learning-path.html"><h3>A · 系统基础</h3><p>文档流、盒模型、网格与响应式</p></a><a class="path" href="docs/learning-path.html"><h3>B · 设计与商业</h3><p>视觉原理、布局选型与企业网站</p></a><a class="path" href="docs/learning-path.html"><h3>C · 组件工程</h3><p>状态、生命周期与独立开发</p></a><a class="path" href="docs/self-check.html"><h3>理解性自测</h3><p>20 道问题与答案解析</p></a></div></section><section class="wrap section stack" id="patterns">
+<span class="eyebrow">LAYOUT ATLAS / 60 LESSONS</span>
+<h2>
+     探索布局与知识图鉴
+    </h2><p class="atlas-intro">从结构线框到网页效果，从设计原理到可复用代码。选择一个知识点开始探索。</p>
+<div class="guide-filter" id="guide-filter" hidden><label>搜索知识点 <input id="guide-search" type="search" placeholder="例如：容器查询、P42、Grid"></label><label>章节 <select id="guide-chapter"><option value="">全部章节</option><option value="1">01 · 设计认知</option><option value="2">02 · 经典布局</option><option value="3">03 · 现代布局</option><option value="4">04 · 功能交互</option><option value="5">05 · 视觉风格</option><option value="6">06 · 基本原理</option><option value="7">07 · 响应式</option><option value="8">08 · 现代 CSS</option><option value="9">09 · 工程化</option><option value="10">10 · 商业应用</option></select></label><button type="button" id="guide-reset">清空筛选</button><p id="guide-count" role="status" aria-live="polite"></p></div><div class="gallery"><a class="gallery-item" href="presentation/index.html#p01" data-chapter="1" data-keywords="先按 P35–P45 建立基础，再回看布局图鉴；已有经验可按问题检索。 把研究期当成市场预测会误读结论。 从首页进入任意页，核对 60 页、10 章和 8 个实验。">
+<div aria-hidden="true" class="wire wire-bento">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</div>
+<small>
+       P01 / 设计认知
+      </small>
+<h3>
+       项目封面
+       <span>
+        ↗
+       </span>
+</h3>
+</a><a class="gallery-item" href="presentation/index.html#p02" data-chapter="1" data-keywords="维护旧站时先识别 float 清除与表格语义，再决定局部迁移。 直接移除 clearfix 可能使父容器高度塌陷。 比较改造前后 320px 和宽屏布局，并保留真实数据表。"><img alt="" class="pattern-thumb" src="assets/diagrams/p02.svg"/><small>P02 / Evolution of Layout</small><h3>网页布局的发展与演变 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p03" data-chapter="1" data-keywords="为每个模块定义客户任务、信息、操作和成功指标。 先选动效再找业务用途会增加无效成本。 以查找产品为任务，记录是否能找到规格及询盘入口。"><img alt="" class="pattern-thumb" src="assets/diagrams/p03.svg"/><small>P03 / Five Layers</small><h3>网页设计的五个层次 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p04" data-chapter="1" data-keywords="先确定结构，再选择组件行为，最后替换视觉变量。 把 CSS Grid 与 Bento 视觉构图当作同义词。 同一组产品数据分别呈现等宽网格与主次网格。"><img alt="" class="pattern-thumb" src="assets/diagrams/p04.svg"/><small>P04 / Layout vs Component vs Style</small><h3>布局、组件与视觉风格 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p05" data-chapter="1" data-keywords="学习路径以依赖关系组织，先盒模型后布局再组件。 只收藏效果而不验证实现原理。 从 P38 跳到 P45 再到 P52，完成一个可复用卡片。">
+<div aria-hidden="true" class="wire wire-map">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</div>
+<small>
+       P05 / 知识体系
+      </small>
+<h3>
+       知识地图
+       <span>
+        ↗
+       </span>
+</h3>
+</a><a class="gallery-item" href="presentation/index.html#p06" data-chapter="2" data-keywords="首屏优先表达业务定位；只有内容需要时才使用满屏高度。 固定 100vh 可能被移动浏览器工具栏遮挡；首屏图懒加载可能拖慢 LCP。 检查标题对比度、首屏 CTA、窄屏裁切与图片占位。"><img alt="" class="pattern-thumb" src="assets/diagrams/p06.svg"/><small>P06 / Full-width Hero</small><h3>全宽横幅布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p07" data-chapter="2" data-keywords="图文权重相等用等分；参数文字多时给文本更宽轨道。 1fr 的自动最小尺寸可能被长字符串撑开。 放入长型号及 320px 容器，验证换行且无页面横滚。"><img alt="" class="pattern-thumb" src="assets/diagrams/p07.svg"/><small>P07 / Split Screen</small><h3>左右分屏布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p08" data-chapter="2" data-keywords="同类商品用等宽网格；需要固定比较列时使用明确断点。 auto-fit 与 auto-fill 在空轨道时表现不同；固定列数不等于自动列数。 减少到两张卡片并缩窄容器，观察剩余轨道及实际列数。">
+<div aria-hidden="true" class="wire wire-grid">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</div>
+<small>
+       P08 / CSS Grid
+      </small>
+<h3>
+       卡片网格
+       <span>
+        ↗
+       </span>
+</h3>
+</a><a class="gallery-item" href="presentation/index.html#p09" data-chapter="2" data-keywords="仅在辅助信息有持续价值时保留双侧栏。 auto 侧栏可能过宽，sticky 目录可能遮住焦点。 测试长目录及 320px 正文；关闭侧栏后核心内容仍可访问。"><img alt="" class="pattern-thumb" src="assets/diagrams/p09.svg"/><small>P09 / Sidebar / Holy Grail</small><h3>侧边栏与圣杯布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p10" data-chapter="2" data-keywords="连续卖点可交错；每个模块的 DOM 顺序以语义为准。 使用 order 反转含链接的模块可能造成焦点跳跃。 用 Tab 逐项浏览并在手机检查标题、图片、说明顺序。"><img alt="" class="pattern-thumb" src="assets/diagrams/p10.svg"/><small>P10 / Zigzag</small><h3>Z 字形交错布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p11" data-chapter="2" data-keywords="文章优先控制行长；文档目录可由真实标题锚点生成。 固定目录超过视口时底部链接无法访问。 验证长目录滚动、锚点位置和键盘焦点不被固定页头挡住。"><img alt="" class="pattern-thumb" src="assets/diagrams/p11.svg"/><small>P11 / Reading / Documentation</small><h3>单列阅读与三栏文档 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p12" data-chapter="3" data-keywords="主卡片需要确实更重要；普通商品比较仍用等宽网格。 dense 自动填洞可能改变视觉顺序；跨列在窄屏可能产生隐式轨道。 测试长标题、单列断点和卡片 Tab 顺序。">
+<div aria-hidden="true" class="wire wire-bento">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</div>
+<small>
+       P12 / Grid Span
+      </small>
+<h3>
+       Bento Grid
+       <span>
+        ↗
+       </span>
+</h3>
+</a><a class="gallery-item" href="presentation/index.html#p13" data-chapter="3" data-keywords="不要求按行排序的图库可采用 CSS columns；需要严格顺序用普通 Grid。 固定等高图片不是瀑布流；多列按列分配内容。 验证卡片等宽且高度不同，添加卡片后核对排序与跳动。"><img alt="" class="pattern-thumb" src="assets/diagrams/p13.svg"/><small>P13 / Masonry</small><h3>瀑布流布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p14" data-chapter="3" data-keywords="用不等宽网格突出主信息，同时维持共享对齐线。 任意负边距会导致窄屏重叠。 替换长标题、横竖图及窄屏，验证主内容不被覆盖。"><img alt="" class="pattern-thumb" src="assets/diagrams/p14.svg"/><small>P14 / Asymmetric</small><h3>非对称布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p15" data-chapter="3" data-keywords="主故事与次故事采用不同信息密度，而非单纯改变字号。 装饰标题可能破坏真实文档层级。 禁用 CSS 后检查文章标题与阅读顺序。"><img alt="" class="pattern-thumb" src="assets/diagrams/p15.svg"/><small>P15 / Editorial</small><h3>杂志式布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p16" data-chapter="3" data-keywords="大标题适合短宣言；复杂产品描述需要普通正文。 固定字号及 nowrap 可能截断翻译。 测试长德语单词、中文换行和 200% 缩放。"><img alt="" class="pattern-thumb" src="assets/diagrams/p16.svg"/><small>P16 / Typography-first</small><h3>超大字体布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p17" data-chapter="3" data-keywords="重叠应有明确的视觉层级，优先 Grid 共享区域。 祖先 transform 建立层叠上下文，子元素大 z-index 未必有效。 检查覆盖区文字、链接及焦点轮廓，小屏取消重叠。"><img alt="" class="pattern-thumb" src="assets/diagrams/p17.svg"/><small>P17 / Overlapping</small><h3>层叠式布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p18" data-chapter="4" data-keywords="视觉需要持续参照时才用 sticky，普通图文更简单。 祖先 overflow 及过高 sticky 元素会限制可见范围。 检查滚动容器、顶部 inset 与最后一段是否可达。"><img alt="" class="pattern-thumb" src="assets/diagrams/p18.svg"/><small>P18 / Sticky Scroll</small><h3>粘性滚动布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p19" data-chapter="4" data-keywords="章节叙事优先保持正常滚动，动画只辅助理解。 强制拦截 wheel 或隐藏未触发章节影响可用性。 禁用 JS 和启用减少动画后仍能完整阅读。"><img alt="" class="pattern-thumb" src="assets/diagrams/p19.svg"/><small>P19 / Scrollytelling</small><h3>沉浸式滚动叙事 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p20" data-chapter="4" data-keywords="同类产品可使用原生横滑；大量筛选结果宜用网格。 隐藏滚动条而没有其他入口会让内容难以发现。 测试触摸、键盘、首末卡片及 RTL 滑动方向。"><img alt="" class="pattern-thumb" src="assets/diagrams/p20.svg"/><small>P20 / Horizontal Scroll</small><h3>横向滚动布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p21" data-chapter="4" data-keywords="单一状态驱动图片、标题和链接，避免各自维护索引。 异步图片返回顺序可能覆盖新选择。 快速连续切换 A/B/A，验证所有区域对应最后状态。"><img alt="" class="pattern-thumb" src="assets/diagrams/p21.svg"/><small>P21 / Interactive Showcase</small><h3>模块联动布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p22" data-chapter="4" data-keywords="将颜色 ID、显示名、色值及兼容规则分离。 把显示名当主键或允许无效材质组合；屏幕色不等于实物。 逐个点击四个色块，核对 SVG fill、名称及 aria-pressed。"><img alt="" class="pattern-thumb" src="assets/diagrams/p22.svg"/><small>P22 / Product Configurator</small><h3>产品可视化配置器 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p23" data-chapter="4" data-keywords="同视角图片用于对比，原生 range 提供键盘控制。 不同构图、比例或亮度可能造成误导。 测试 0/50/100% 位置及方向键，确保两层对齐。"><img alt="" class="pattern-thumb" src="assets/diagrams/p23.svg"/><small>P23 / Before / After</small><h3>前后效果对比 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p24" data-chapter="4" data-keywords="热点位置应相对实际图像区域，而不是外层卡片。 object-fit:cover 裁切会改变坐标映射。 缩放容器并用键盘、触摸打开热点，核对对应文字列表。"><img alt="" class="pattern-thumb" src="assets/diagrams/p24.svg"/><small>P24 / Image Hotspot</small><h3>图片热点布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p25" data-chapter="4" data-keywords="同一指标采用相同单位与测试条件，缺失值明确标记。 用 div 模拟数据表会丢失表头关联。 核对单位、表头 scope 和手机表格独立滚动。"><img alt="" class="pattern-thumb" src="assets/diagrams/p25.svg"/><small>P25 / Comparison</small><h3>并列比较布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p26" data-chapter="4" data-keywords="只有任务确实复杂才分步，简单询盘保持单页。 返回上一步丢数据或仅前端校验。 填写、返回、修改、错误恢复及最终服务端校验。"><img alt="" class="pattern-thumb" src="assets/diagrams/p26.svg"/><small>P26 / Stepper / Wizard</small><h3>分步引导布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p27" data-chapter="4" data-keywords="模态抽屉用于临时任务，固定 CTA 不得遮挡正文。 焦点逃逸、关闭后焦点丢失、固定栏遮住最后一项。 测试 Tab、Esc、遮罩关闭及手机安全区。"><img alt="" class="pattern-thumb" src="assets/diagrams/p27.svg"/><small>P27 / Drawer / Sticky CTA</small><h3>抽屉与固定转化栏 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p28" data-chapter="4" data-keywords="仪表盘先定义口径；看板先定义合法状态迁移。 把累计量与期间量直接比较，或只支持拖拽。 用已知小数据手算总数；通过按钮移动任务并核对计数。"><img alt="" class="pattern-thumb" src="assets/diagrams/p28.svg"/><small>P28 / Dashboard / Kanban</small><h3>仪表盘与任务看板 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p29" data-chapter="4" data-keywords="有序事件优先列表，关系探索才使用自由画布。 画布只有拖动缩放，无法键盘或文本检索。 验证时间排序、节点列表与画布选择同步。"><img alt="" class="pattern-thumb" src="assets/diagrams/p29.svg"/><small>P29 / Timeline / Infinite Canvas</small><h3>时间轴与自由画布 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p30" data-chapter="5" data-keywords="极简侧重删减，瑞士风侧重网格与客观排版。 删掉必要标签或把所有字号做成一样。 在相同内容下对比主任务可发现性与网格对齐。">
+<div aria-hidden="true" class="wire wire-split">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</div>
+<small>
+       P30 / 视觉风格
+      </small>
+<h3>
+       极简与现代主义
+       <span>
+        ↗
+       </span>
+</h3>
+</a><a class="gallery-item" href="presentation/index.html#p31" data-chapter="5" data-keywords="产品式适合短卖点；杂志式适合故事与深度内容。 将衬线字体或昂贵动画当作高端品质的充分条件。 保留同一产品与 CTA，对比阅读路径和信息密度。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p31.svg"/><small>P31 / Premium / Editorial</small><h3>高端品牌视觉 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p32" data-chapter="5" data-keywords="材质场景支持自然风；制造参数支持工业风。 用色彩替代可验证的技术信息。 切换主题后核对文字对比、数据内容及操作不变。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p32.svg"/><small>P32 / Organic / Industrial</small><h3>自然有机与工业科技 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p33" data-chapter="5" data-keywords="先建立实色面板，再渐进增强透明模糊。 透明背景对比随底图变化；柔和阴影不足以表示控件边界。 切换深浅背景、关闭 backdrop-filter，检查焦点和可读性。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p33.svg"/><small>P33 / Dark / Glass / Soft UI</small><h3>数字界面视觉风格 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p34" data-chapter="5" data-keywords="视觉个性与空间交互分别选型，优先保证普通内容可读。 视差动画或三维加载阻碍核心任务。 关闭动画与高级渲染后，导航和正文仍然完整。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p34.svg"/><small>P34 / Brutalism / Retro / Spatial</small><h3>个性与空间设计 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p35" data-chapter="6" data-keywords="正常流适合顺序内容，Grid 适合共享行列轨道。 误以为所有页面必须 12 栏，或网格可直接控制任意孙元素。 用两块 span 6 与三块 span 4 核对轨道和间距。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p35.svg"/><small>P35 / Grid System / Normal Flow</small><h3>网格系统与正常文档流 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p36" data-chapter="6" data-keywords="先定义主任务，再用大小、对比、位置和分组突出它。 所有元素同时强调，或只靠颜色区分状态。 用相同内容做等权与主次两种布局，请读者寻找主入口。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p36.svg"/><small>P36 / Visual Hierarchy</small><h3>视觉重心与信息层级 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p37" data-chapter="6" data-keywords="眼动模式是观察结果而非强制阅读路径。 按 F/Z 路径强行移动 DOM 或忽视 RTL。 关闭 CSS、使用 Tab、切换语言并核对阅读顺序。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p37.svg"/><small>P37 / Scanning / Reading Order</small><h3>视觉浏览与阅读顺序 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p38" data-chapter="6" data-keywords="组件默认 border-box 有利于控制外部尺寸。 width:100% 加 padding 在 content-box 下可能溢出。 width 200、padding 20、border 4 时分别测得 248 与 200px。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p38.svg"/><small>P38 / Spacing / Box Model</small><h3>留白、间距与盒模型 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p39" data-chapter="6" data-keywords="产品图优先保留识别信息；场景图可适度裁切。 cover 裁掉关键细节；fill 拉伸图形；未预留比例导致 CLS。 同一 SVG 对比 cover/contain/fill，测试长标题及图片未加载状态。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p39.svg"/><small>P39 / Aspect Ratio / Typography</small><h3>图片比例与字体排版 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p40" data-chapter="7" data-keywords="先选择重排、堆叠或流体缩放，再考虑抽屉与横滑。 只按设备缩小所有元素；视觉重组与 DOM 顺序冲突。 分别在窄宽容器验证六种策略的核心任务仍可完成。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p40.svg"/><small>P40 / Responsive Reflow</small><h3>响应式布局六种策略 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p41" data-chapter="7" data-keywords="断点由内容开始拥挤的位置决定，而非手机型号。 过多断点造成样式冲突；只测预设设备。 连续拖动视口并测试长译文，检查断点前后 1px。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p41.svg"/><small>P41 / Mobile First / Breakpoints</small><h3>Mobile First 与断点 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p42" data-chapter="7" data-keywords="页面级使用 media query，组件级使用具名 container query。 后加载的单列规则覆盖双列；目标宽度不等于实际宽度。 实际内容宽度 419/420/421px 分别验证一列/两列/两列。">
+<div aria-hidden="true" class="wire wire-responsive">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</div>
+<small>
+       P42 / Container Queries
+      </small>
+<h3>
+       组件级响应式
+       <span>
+        ↗
+       </span>
+</h3>
+</a><a class="gallery-item" href="presentation/index.html#p43" data-chapter="7" data-keywords="clamp 适合有上下限的流体尺寸；内在尺寸用于内容驱动布局。 纯 vw 字号难适应文字缩放；minmax(0,1fr) 不自动消除内容溢出。 假设 1rem=16px，320/800/1920px 下字号为 24/32/48px。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p43.svg"/><small>P43 / Fluid / Intrinsic Sizing</small><h3>流体尺寸与内在尺寸 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p44" data-chapter="7" data-keywords="使用 dir 和 lang 声明方向及语言，逻辑属性控制间距。 手动反转字符或镜像全部图标；轮播方向更新遗漏。 切换 LTR/RTL，验证起始边、焦点顺序及产品图方向。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p44.svg"/><small>P44 / Logical Properties / RTL</small><h3>多语言与 RTL 布局 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p45" data-chapter="8" data-keywords="单轴排列优先 Flexbox，跨行列共同对齐优先 Grid。 把 flex-wrap 的各行当作共享列轨道。 改变卡片文案与数量，观察两种布局的对齐差异。">
+<div aria-hidden="true" class="wire wire-grid">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</div>
+<small>
+       P45 / 布局技术
+      </small>
+<h3>
+       Flexbox 与 Grid
+       <span>
+        ↗
+       </span>
+</h3>
+</a><a class="gallery-item" href="presentation/index.html#p46" data-chapter="8" data-keywords="仅需底部按钮对齐时 Flexbox 足够；多个内部区域共享轨道用 Subgrid。 只写子网格而缺少父轨道；回退时仍跨三行造成空隙。 对照完整案例，检查不同标题长度及关闭 subgrid 的效果。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p46.svg"/><small>P46 / CSS Subgrid</small><h3>Subgrid 与跨卡片对齐 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p47" data-chapter="8" data-keywords="定义原始值、语义值、组件值三层变量，按需覆盖。 全局变量重名；只改背景不改前景。 同时放两个不同主题实例，调整一个不影响另一个。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p47.svg"/><small>P47 / Custom Properties / Tokens</small><h3>CSS 变量与设计变量 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p48" data-chapter="8" data-keywords="先看来源、重要性与层，再比较选择器优先级及顺序。 以为 @container 或 @media 会提高选择器优先级。 DevTools 查看被划掉规则；重现 P42 后加载覆盖并修复。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p48.svg"/><small>P48 / Cascade / Layers / Selectors</small><h3>现代选择器与层叠组织 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p49" data-chapter="8" data-keywords="sticky 用于参照内容，scroll snap 用于轻量横滑，anchor 用于增强定位。 祖先 overflow 限制 sticky；z-index 不能跨上下文比较。 测试滚动末端、键盘可达及不支持 anchor 的普通定位回退。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p49.svg"/><small>P49 / Sticky / Snap / Anchor</small><h3>原生滚动与定位 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p50" data-chapter="8" data-keywords="基础状态切换直接执行，支持时才启用增强动画。 把动画结束事件作为唯一业务完成条件。 启用 reduced motion、禁用高级 API 后仍能完成相同任务。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p50.svg"/><small>P50 / Motion / Progressive Enhancement</small><h3>动画与渐进增强 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p51" data-chapter="9" data-keywords="按职责和复用频率拆分组件，不按原子层级机械拆文件。 过早抽象只有一个使用场景的元素。 从产品卡提取按钮与信息组，再组合成列表页面。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p51.svg"/><small>P51 / Atomic Design</small><h3>Atomic Design 原子设计 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p52" data-chapter="9" data-keywords="init(root) 管理局部状态，destroy 解除监听；配置与业务数据分离。 全局 ID、重复初始化、移除 DOM 后残留监听。 创建两个实例，独立操作；销毁后点击不再改变状态。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p52.svg"/><small>P52 / Component Architecture</small><h3>可复用组件架构 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p53" data-chapter="9" data-keywords="根作用域与前缀减少冲突；必要时明确 reset 或 Shadow DOM 边界。 认为 @layer 或根选择器能隔绝外部所有样式。 在两个实例及真实 Bootstrap v4/v5 页面分别验证样式和操作。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p53.svg"/><small>P53 / CSS Isolation</small><h3>样式隔离与框架兼容 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p54" data-chapter="9" data-keywords="配置是规则、数据是业务记录、状态是运行结果。 不可信数据直接 innerHTML；错误请求覆盖新请求。 模拟正常、加载、空、错误、选中、禁用，检查恢复路径。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p54.svg"/><small>P54 / Data &amp; State</small><h3>组件配置与数据驱动 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p55" data-chapter="9" data-keywords="以可读、可操作、可维护作为联合验收目标。 自动化通过不等于 WCAG 合规；实验室指标不等于真实用户指标。 检查键盘、焦点、320px 重排、对比度及 CLS；记录浏览器版本。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p55.svg"/><small>P55 / Quality &amp; Accessibility</small><h3>组件质量与验收标准 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p56" data-chapter="10" data-keywords="根据采购阶段选择发现、理解、比较、联系四类任务。 每页堆叠所有热门布局而无明确目标。 让测试者从分类找到型号、核对参数并进入询盘。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p56.svg"/><small>P56 / Business Layout Matrix</small><h3>B2B 网站布局选择矩阵 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p57" data-chapter="10" data-keywords="首页承担发现与信任，详细参数和安装指南由独立页面承载。 虚构案例不能当作真实营销证明；原型 CTA 不代表后端完成。 检查页面链接、采购路径和真实项目接入前的表单验收。">
+<div aria-hidden="true" class="wire wire-site">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</div>
+<small>
+       P57 / B2B 应用
+      </small>
+<h3>
+       商业官网案例
+       <span>
+        ↗
+       </span>
+</h3>
+</a><a class="gallery-item" href="presentation/index.html#p58" data-chapter="10" data-keywords="核心信息采用可访问 HTML，优先有价值内容及清晰技术结构。 不存在保证 AI 引用的布局或专用 schema；结构化数据不能代替正文。 检查抓取、索引资格、可见内容一致性及实际性能，不承诺排名。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p58.svg"/><small>P58 / SEO &amp; GEO</small><h3>SEO、GEO 与网页设计 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p59" data-chapter="10" data-keywords="将稳定原则、已可用技术、研究判断分开记录。 用流行度预测替代业务验证；忽略兼容与维护成本。 每半年核查官方文档，按真实项目收益调整技术优先级。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p59.svg"/><small>P59 / Future Directions</small><h3>2027—2030 年发展趋势 <span>↗</span></h3></a><a class="gallery-item" href="presentation/index.html#p60" data-chapter="10" data-keywords="每次从需求、方案、实现、测试到复盘形成小闭环。 只积累模板数量而不记录选型、失败与维护边界。 选一个组件独立完成 README、回归测试及迁移说明。"><img alt="" class="pattern-thumb" loading="lazy" src="assets/diagrams/p60.svg"/><small>P60 / Learning Roadmap</small><h3>长期学习与开发路线 <span>↗</span></h3></a></div>
+</section>
+<section class="wrap section stack"><h2>专题学习与综合实战</h2><div class="actions"><a class="button" href="examples/product-component.html">产品组件综合案例</a><a class="button" href="examples/masonry.html">瀑布流技术对照</a><a class="button" href="docs/practical-exercises.md">五项实战任务</a><a class="button" href="docs/layout-selection-guide.md">布局选型指南</a></div></section></main>
+<footer class="footer">
+<div class="wrap">
+    Modern Web Layout Guide · v0.9.0 · 原生 HTML / CSS / JavaScript · 发布候选版
+   </div>
+</footer>
+<script src="assets/js/guide-search.js" defer></script>
+</body>
+</html>

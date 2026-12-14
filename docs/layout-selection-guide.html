@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>布局选型指南</title><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/learning.css"></head><body><main class="wrap section learning-doc"><nav><a href="../index.html">首页</a> · <a href="index.html">参考手册</a> · <a href="layout-selection-guide.md">Markdown 源文档</a></nav><h1>布局选型指南</h1>
+<p>先明确内容是否同类、顺序是否重要、是否需要比较、用户是否需要操作，再确定布局。下表是设计判断，不是转化率数据。</p>
+<table>
+<thead>
+<tr>
+  <th>任务</th>
+  <th>首选</th>
+  <th>替代</th>
+  <th>不适用条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>同类产品浏览</td>
+  <td>Grid</td>
+  <td>Flex wrap</td>
+  <td>不宜随机跨列</td>
+</tr>
+<tr>
+  <td>主次卖点</td>
+  <td>Bento</td>
+  <td>图文分栏</td>
+  <td>所有条目同权重</td>
+</tr>
+<tr>
+  <td>工程图片</td>
+  <td>Columns / Masonry</td>
+  <td>Grid</td>
+  <td>严格行序时避免 Columns</td>
+</tr>
+<tr>
+  <td>技术阅读</td>
+  <td>单列 + TOC</td>
+  <td>文档三栏</td>
+  <td>移动端侧栏需收纳</td>
+</tr>
+<tr>
+  <td>材料配置</td>
+  <td>Configurator</td>
+  <td>静态色板</td>
+  <td>无可靠组合数据时不做复杂配置</td>
+</tr>
+<tr>
+  <td>参数比较</td>
+  <td>Table</td>
+  <td>Grid</td>
+  <td>不要用不同字段的卡片假装可比较</td>
+</tr>
+<tr>
+  <td>品牌介绍</td>
+  <td>Hero + Editorial</td>
+  <td>Split</td>
+  <td>不宜遮挡关键信息</td>
+</tr>
+<tr>
+  <td>长技术叙事</td>
+  <td>Sticky / Zigzag</td>
+  <td>静态章节</td>
+  <td>动画不可阻断阅读</td>
+</tr>
+</tbody>
+</table>
+<h2>六种响应式策略</h2>
+<table>
+<thead>
+<tr>
+  <th>策略</th>
+  <th>实现片段</th>
+  <th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>重排</td>
+  <td><code>repeat(auto-fit,minmax(min(100%,220px),1fr))</code></td>
+  <td>卡片不溢出</td>
+</tr>
+<tr>
+  <td>缩放</td>
+  <td><code>font-size:clamp(1rem,2vw,2rem)</code></td>
+  <td>放大文字仍可读</td>
+</tr>
+<tr>
+  <td>堆叠</td>
+  <td><code>flex-direction:column</code> + 宽屏 row</td>
+  <td>DOM 顺序自然</td>
+</tr>
+<tr>
+  <td>重组</td>
+  <td><code>grid-template-areas</code></td>
+  <td>键盘与阅读顺序合理</td>
+</tr>
+<tr>
+  <td>收纳</td>
+  <td><code>details</code> 或原生 <code>dialog</code></td>
+  <td>可退出、焦点可恢复</td>
+</tr>
+<tr>
+  <td>横滑</td>
+  <td><code>overflow-x:auto; scroll-snap-type:x proximity</code></td>
+  <td>所有内容可到达</td>
+</tr>
+</tbody>
+</table>
+<h2>瀑布流实现比较</h2>
+<p>普通 Grid 行轨道共享；Columns 按列排版；JS 最短列算法需处理尺寸变化与焦点顺序；Grid Lanes 由浏览器完成紧凑排列，但支持有限。用 <a href="../examples/masonry.html">独立实验</a> 比较。不要使用视觉顺序代替 DOM 顺序。</p>
+<pre><code class="language-css">.gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+@supports (display:grid-lanes) {
+    .gallery { display:grid-lanes; }
+}
+</code></pre>
+<p>此为片段，生产版需补充响应式列数。参考 <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_lanes">MDN Grid Lanes</a>（2026-12-14 核查）。</p>
+</main></body></html>

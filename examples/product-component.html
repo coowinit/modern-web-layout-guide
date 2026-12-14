@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>产品组件：从原子设计到生命周期</title><link href="../assets/css/style.css" rel="stylesheet"/><style> .mw-product { --mw-accent:#416583; border:1px solid #b5c3cf; padding:16px; border-radius:8px; min-width:0; }
+.mw-product .mw-controls { display:flex; flex-wrap:wrap; gap:8px; }
+.mw-product .mw-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:12px; margin-block:12px; }
+.mw-product .mw-item { display:grid; gap:8px; border:1px solid #b5c3cf; padding:12px; border-radius:8px; overflow-wrap:anywhere; }
+.mw-product .mw-item[data-selected="true"] { border:2px solid var(--mw-accent); }
+.mw-product .mw-item svg { width:100%; height:auto; }
+.mw-product button:focus-visible { outline:3px solid #416583; outline-offset:3px; }
+.mw-product button[disabled] { opacity:.55; cursor:not-allowed; }
+</style></head>
+<body><main class="wrap section stack"><nav><a href="../index.html">首页</a> · <a href="../presentation/index.html#p54">返回 P54</a></nav><h1>产品组件：从原子设计到生命周期</h1><p>教学示例：两个独立实例，模拟六种界面状态，不发送网络请求。选中和禁用属于条目状态；加载、空、错误属于请求状态。</p><section class="mw-product" data-instance="A"><h2>产品组件 A</h2><div class="mw-controls"><button data-mode="ready">正常</button><button data-mode="loading">加载</button><button data-mode="empty">空数据</button><button data-mode="error">错误</button><button data-mode="selected">选中</button><button data-mode="disabled">禁用</button></div><details><summary>编辑本实例 JSON 数据</summary><label>产品数组<textarea data-json="" rows="6" style="width:100%;font:inherit">[
+  {
+    "id": "oak",
+    "name": "Composite Decking — Oak",
+    "spec": "示例规格 143 × 22.5 mm",
+    "color": "#aa9276",
+    "disabled": false
+  },
+  {
+    "id": "grey",
+    "name": "Composite Decking — Grey",
+    "spec": "示例规格 140 × 23 mm",
+    "color": "#96968e",
+    "disabled": false
+  }
+]</textarea></label><button data-import="" type="button">应用 JSON</button><button data-toggle-item="" type="button">切换第二个条目禁用</button></details><p data-feedback="" role="status"></p><div class="mw-list" data-list=""></div><div class="mw-controls"><button data-destroy="">销毁</button><button data-init="">重新初始化</button></div></section>
+<section class="mw-product" data-instance="B"><h2>产品组件 B</h2><div class="mw-controls"><button data-mode="ready">正常</button><button data-mode="loading">加载</button><button data-mode="empty">空数据</button><button data-mode="error">错误</button><button data-mode="selected">选中</button><button data-mode="disabled">禁用</button></div><details><summary>编辑本实例 JSON 数据</summary><label>产品数组<textarea data-json="" rows="6" style="width:100%;font:inherit">[
+  {
+    "id": "teak",
+    "name": "Composite Decking — Teak",
+    "spec": "示例规格 143 × 22.5 mm",
+    "color": "#aa9276",
+    "disabled": false
+  },
+  {
+    "id": "stone",
+    "name": "Composite Decking — Stone",
+    "spec": "示例规格 140 × 23 mm",
+    "color": "#96968e",
+    "disabled": false
+  }
+]</textarea></label><button data-import="" type="button">应用 JSON</button><button data-toggle-item="" type="button">切换第二个条目禁用</button></details><p data-feedback="" role="status"></p><div class="mw-list" data-list=""></div><div class="mw-controls"><button data-destroy="">销毁</button><button data-init="">重新初始化</button></div></section><h2>可运行源码</h2><h3>HTML</h3><pre class="code"><code>&lt;section class="mw-product" data-instance="A"&gt;&lt;h2&gt;产品组件 A&lt;/h2&gt;&lt;div class="mw-controls"&gt;&lt;button data-mode="ready"&gt;正常&lt;/button&gt;&lt;button data-mode="loading"&gt;加载&lt;/button&gt;&lt;button data-mode="empty"&gt;空数据&lt;/button&gt;&lt;button data-mode="error"&gt;错误&lt;/button&gt;&lt;button data-mode="selected"&gt;选中&lt;/button&gt;&lt;button data-mode="disabled"&gt;禁用&lt;/button&gt;&lt;/div&gt;&lt;details&gt;&lt;summary&gt;编辑本实例 JSON 数据&lt;/summary&gt;&lt;label&gt;产品数组&lt;textarea data-json="" rows="6" style="width:100%;font:inherit"&gt;[
+  {
+    "id": "oak",
+    "name": "Composite Decking — Oak",
+    "spec": "示例规格 143 × 22.5 mm",
+    "color": "#aa9276",
+    "disabled": false
+  },
+  {
+    "id": "grey",
+    "name": "Composite Decking — Grey",
+    "spec": "示例规格 140 × 23 mm",
+    "color": "#96968e",
+    "disabled": false
+  }
+]&lt;/textarea&gt;&lt;/label&gt;&lt;button data-import="" type="button"&gt;应用 JSON&lt;/button&gt;&lt;button data-toggle-item="" type="button"&gt;切换第二个条目禁用&lt;/button&gt;&lt;/details&gt;&lt;p data-feedback="" role="status"&gt;&lt;/p&gt;&lt;div class="mw-list" data-list=""&gt;&lt;/div&gt;&lt;div class="mw-controls"&gt;&lt;button data-destroy=""&gt;销毁&lt;/button&gt;&lt;button data-init=""&gt;重新初始化&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class="mw-product" data-instance="B"&gt;&lt;h2&gt;产品组件 B&lt;/h2&gt;&lt;div class="mw-controls"&gt;&lt;button data-mode="ready"&gt;正常&lt;/button&gt;&lt;button data-mode="loading"&gt;加载&lt;/button&gt;&lt;button data-mode="empty"&gt;空数据&lt;/button&gt;&lt;button data-mode="error"&gt;错误&lt;/button&gt;&lt;button data-mode="selected"&gt;选中&lt;/button&gt;&lt;button data-mode="disabled"&gt;禁用&lt;/button&gt;&lt;/div&gt;&lt;details&gt;&lt;summary&gt;编辑本实例 JSON 数据&lt;/summary&gt;&lt;label&gt;产品数组&lt;textarea data-json="" rows="6" style="width:100%;font:inherit"&gt;[
+  {
+    "id": "teak",
+    "name": "Composite Decking — Teak",
+    "spec": "示例规格 143 × 22.5 mm",
+    "color": "#aa9276",
+    "disabled": false
+  },
+  {
+    "id": "stone",
+    "name": "Composite Decking — Stone",
+    "spec": "示例规格 140 × 23 mm",
+    "color": "#96968e",
+    "disabled": false
+  }
+]&lt;/textarea&gt;&lt;/label&gt;&lt;button data-import="" type="button"&gt;应用 JSON&lt;/button&gt;&lt;button data-toggle-item="" type="button"&gt;切换第二个条目禁用&lt;/button&gt;&lt;/details&gt;&lt;p data-feedback="" role="status"&gt;&lt;/p&gt;&lt;div class="mw-list" data-list=""&gt;&lt;/div&gt;&lt;div class="mw-controls"&gt;&lt;button data-destroy=""&gt;销毁&lt;/button&gt;&lt;button data-init=""&gt;重新初始化&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;</code></pre><h3>CSS</h3><pre class="code"><code> .mw-product { --mw-accent:#416583; border:1px solid #b5c3cf; padding:16px; border-radius:8px; min-width:0; }
+.mw-product .mw-controls { display:flex; flex-wrap:wrap; gap:8px; }
+.mw-product .mw-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:12px; margin-block:12px; }
+.mw-product .mw-item { display:grid; gap:8px; border:1px solid #b5c3cf; padding:12px; border-radius:8px; overflow-wrap:anywhere; }
+.mw-product .mw-item[data-selected="true"] { border:2px solid var(--mw-accent); }
+.mw-product .mw-item svg { width:100%; height:auto; }
+.mw-product button:focus-visible { outline:3px solid #416583; outline-offset:3px; }
+.mw-product button[disabled] { opacity:.55; cursor:not-allowed; }
+</code></pre><h3>JavaScript</h3><pre class="code"><code>const registry = new WeakMap();
+function init(root) {
+    if (registry.has(root)) return;
+    const list = root.querySelector('[data-list]');
+    const feedback = root.querySelector('[data-feedback]');
+    const controller = new AbortController();
+    const state = {request:'ready', selected:new Set(), disabled:false};
+    let products = [];
+    let validationError = '';
+    function readData() {
+        try {
+            const raw = JSON.parse(root.querySelector('[data-json]').value);
+            if (!Array.isArray(raw) || raw.length &gt; 100 || !raw.every(p =&gt; p &amp;&amp; typeof p.id === 'string' &amp;&amp; p.id.trim() &amp;&amp; typeof p.name === 'string' &amp;&amp; p.name.trim() &amp;&amp; typeof p.spec === 'string' &amp;&amp; /^#[0-9a-f]{6}$/i.test(p.color) &amp;&amp; (p.disabled === undefined || typeof p.disabled === 'boolean')) || new Set(raw.map(p=&gt;p.id)).size !== raw.length) throw new Error('产品数据格式或 ID 无效');
+            products = raw.map(p=&gt;({...p})); validationError = ''; state.request = products.length ? 'ready' : 'empty'; state.selected.clear(); state.disabled = false;
+        } catch(e) { products = []; validationError = 'JSON 无效：请检查数组、唯一 ID、名称、规格、颜色及禁用值'; state.request = 'error'; state.selected.clear(); }
+    }
+    function render() {
+        list.replaceChildren();
+        list.setAttribute('aria-busy', String(state.request === 'loading'));
+        feedback.textContent = validationError || {ready:`已选择 ${state.selected.size} 项`,loading:'模拟加载中',empty:'暂无产品，请恢复正常状态',error:'模拟加载失败，请重试'}[state.request];
+        if (state.request !== 'ready') return;
+        for (const p of products) {
+            const card = document.createElement('article');
+            card.className = 'mw-item';
+            card.dataset.selected = String(state.selected.has(p.id));
+            const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+            svg.setAttribute('viewBox','0 0 180 90'); svg.setAttribute('aria-hidden','true');
+            const rect = document.createElementNS(svg.namespaceURI,'rect');
+            rect.setAttribute('width','180'); rect.setAttribute('height','90'); rect.setAttribute('fill',p.color); svg.append(rect);
+            for(let x=20;x&lt;180;x+=20){const line=document.createElementNS(svg.namespaceURI,'path');line.setAttribute('d',`M${x} 0V90`);line.setAttribute('stroke','#ffffff55');svg.append(line);}
+            const title = document.createElement('h3'); title.textContent = p.name;
+            const spec = document.createElement('p'); spec.textContent = p.spec;
+            const button = document.createElement('button'); button.dataset.product = p.id;
+            button.disabled = state.disabled || !!p.disabled; button.setAttribute('aria-pressed',String(state.selected.has(p.id)));
+            button.textContent = state.selected.has(p.id) ? '取消选择' : '选择产品';
+            card.append(svg,title,spec,button); list.append(card);
+        }
+    }
+    function onClick(event) {
+        const button = event.target.closest('button'); if (!button) return;
+        if (button.hasAttribute('data-destroy')) {
+            controller.abort(); registry.delete(root); feedback.textContent='已销毁，可重新初始化'; root.querySelectorAll('button:not([data-init]),textarea').forEach(e=&gt;e.disabled=true); root.querySelector('[data-init]').focus(); return;
+        }
+        if (button.hasAttribute('data-import')) { readData(); render(); return; }
+        if (validationError) { state.request='error'; render(); return; }
+        if (button.hasAttribute('data-toggle-item')) {
+            if (products[1]) { products[1].disabled = !products[1].disabled; if(products[1].disabled) state.selected.delete(products[1].id); }
+            render(); return;
+        }
+        if (button.dataset.mode) {
+            const mode=button.dataset.mode;
+            state.request=['loading','empty','error'].includes(mode)?mode:'ready';
+            state.disabled=mode==='disabled'; state.selected.clear();
+            if(mode==='selected') { const first=products.find(p=&gt;!p.disabled); if(first) state.selected.add(first.id); }
+            if(state.request==='ready' &amp;&amp; !products.length) state.request='empty';
+            render();
+        } else if (button.dataset.product &amp;&amp; !state.disabled &amp;&amp; state.request==='ready') {
+            const id=button.dataset.product; if(!products.some(p=&gt;p.id===id &amp;&amp; !p.disabled)) return;
+            if(state.selected.has(id)) state.selected.delete(id); else state.selected.add(id);
+            render();
+            [...list.querySelectorAll('[data-product]')].find(b=&gt;b.dataset.product===id)?.focus();
+        }
+    }
+    root.querySelectorAll('button,textarea').forEach(e=&gt;e.disabled=false);
+    readData();
+    root.addEventListener('click',onClick,{signal:controller.signal});
+    registry.set(root,controller); render();
+}
+document.querySelectorAll('.mw-product').forEach(root =&gt; {
+    root.querySelector('[data-init]').addEventListener('click',()=&gt;init(root));
+    init(root);
+});</code></pre></main><script>const registry = new WeakMap();
+function init(root) {
+    if (registry.has(root)) return;
+    const list = root.querySelector('[data-list]');
+    const feedback = root.querySelector('[data-feedback]');
+    const controller = new AbortController();
+    const state = {request:'ready', selected:new Set(), disabled:false};
+    let products = [];
+    let validationError = '';
+    function readData() {
+        try {
+            const raw = JSON.parse(root.querySelector('[data-json]').value);
+            if (!Array.isArray(raw) || raw.length > 100 || !raw.every(p => p && typeof p.id === 'string' && p.id.trim() && typeof p.name === 'string' && p.name.trim() && typeof p.spec === 'string' && /^#[0-9a-f]{6}$/i.test(p.color) && (p.disabled === undefined || typeof p.disabled === 'boolean')) || new Set(raw.map(p=>p.id)).size !== raw.length) throw new Error('产品数据格式或 ID 无效');
+            products = raw.map(p=>({...p})); validationError = ''; state.request = products.length ? 'ready' : 'empty'; state.selected.clear(); state.disabled = false;
+        } catch(e) { products = []; validationError = 'JSON 无效：请检查数组、唯一 ID、名称、规格、颜色及禁用值'; state.request = 'error'; state.selected.clear(); }
+    }
+    function render() {
+        list.replaceChildren();
+        list.setAttribute('aria-busy', String(state.request === 'loading'));
+        feedback.textContent = validationError || {ready:`已选择 ${state.selected.size} 项`,loading:'模拟加载中',empty:'暂无产品，请恢复正常状态',error:'模拟加载失败，请重试'}[state.request];
+        if (state.request !== 'ready') return;
+        for (const p of products) {
+            const card = document.createElement('article');
+            card.className = 'mw-item';
+            card.dataset.selected = String(state.selected.has(p.id));
+            const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+            svg.setAttribute('viewBox','0 0 180 90'); svg.setAttribute('aria-hidden','true');
+            const rect = document.createElementNS(svg.namespaceURI,'rect');
+            rect.setAttribute('width','180'); rect.setAttribute('height','90'); rect.setAttribute('fill',p.color); svg.append(rect);
+            for(let x=20;x<180;x+=20){const line=document.createElementNS(svg.namespaceURI,'path');line.setAttribute('d',`M${x} 0V90`);line.setAttribute('stroke','#ffffff55');svg.append(line);}
+            const title = document.createElement('h3'); title.textContent = p.name;
+            const spec = document.createElement('p'); spec.textContent = p.spec;
+            const button = document.createElement('button'); button.dataset.product = p.id;
+            button.disabled = state.disabled || !!p.disabled; button.setAttribute('aria-pressed',String(state.selected.has(p.id)));
+            button.textContent = state.selected.has(p.id) ? '取消选择' : '选择产品';
+            card.append(svg,title,spec,button); list.append(card);
+        }
+    }
+    function onClick(event) {
+        const button = event.target.closest('button'); if (!button) return;
+        if (button.hasAttribute('data-destroy')) {
+            controller.abort(); registry.delete(root); feedback.textContent='已销毁，可重新初始化'; root.querySelectorAll('button:not([data-init]),textarea').forEach(e=>e.disabled=true); root.querySelector('[data-init]').focus(); return;
+        }
+        if (button.hasAttribute('data-import')) { readData(); render(); return; }
+        if (validationError) { state.request='error'; render(); return; }
+        if (button.hasAttribute('data-toggle-item')) {
+            if (products[1]) { products[1].disabled = !products[1].disabled; if(products[1].disabled) state.selected.delete(products[1].id); }
+            render(); return;
+        }
+        if (button.dataset.mode) {
+            const mode=button.dataset.mode;
+            state.request=['loading','empty','error'].includes(mode)?mode:'ready';
+            state.disabled=mode==='disabled'; state.selected.clear();
+            if(mode==='selected') { const first=products.find(p=>!p.disabled); if(first) state.selected.add(first.id); }
+            if(state.request==='ready' && !products.length) state.request='empty';
+            render();
+        } else if (button.dataset.product && !state.disabled && state.request==='ready') {
+            const id=button.dataset.product; if(!products.some(p=>p.id===id && !p.disabled)) return;
+            if(state.selected.has(id)) state.selected.delete(id); else state.selected.add(id);
+            render();
+            [...list.querySelectorAll('[data-product]')].find(b=>b.dataset.product===id)?.focus();
+        }
+    }
+    root.querySelectorAll('button,textarea').forEach(e=>e.disabled=false);
+    readData();
+    root.addEventListener('click',onClick,{signal:controller.signal});
+    registry.set(root,controller); render();
+}
+document.querySelectorAll('.mw-product').forEach(root => {
+    root.querySelector('[data-init]').addEventListener('click',()=>init(root));
+    init(root);
+});</script></body></html>

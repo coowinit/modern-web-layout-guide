@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>v0.1.2 视口与间距验收</title><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/learning.css"></head><body><main class="wrap section learning-doc"><nav><a href="../index.html">首页</a> · <a href="index.html">参考手册</a> · <a href="review-v0.1.2.md">Markdown 源文档</a></nav><h1>v0.1.2 视口与间距验收</h1>
+<p>默认桌面演示采用三行视口网格（顶部、舞台、底部），舞台按实际可用尺寸计算 16:9 幻灯片。阅读模式、手机和过量内容允许自然滚动。</p>
+<p>Chromium 144 内联资源测试：1366×650、1366×768、1280×720、1920×900、1920×1080 五种视口，各八页，共 40 次，文档无纵向和横向溢出，页脚未被正文覆盖。375×667 八页无横向溢出，保留纵向滚动。</p>
+<p>测试将 HTML/CSS/JS 与建筑 SVG 内联到浏览器页面；环境阻止直接 file URL，尚未完成原始文件协议、打印、不同系统字体与其他浏览器的实机验证。</p>
+</main></body></html>

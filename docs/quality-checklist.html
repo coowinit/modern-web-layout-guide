@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>测试清单</title><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/learning.css"></head><body><main class="wrap section learning-doc"><nav><a href="../index.html">首页</a> · <a href="index.html">参考手册</a> · <a href="quality-checklist.md">Markdown 源文档</a></nav><h1>测试清单</h1>
+<h2>静态检查（本版执行）</h2>
+<ul>
+<li>HTML 文件可解析，内部页面与样式脚本路径存在。</li>
+<li>样板 ID 唯一且与首页一致。</li>
+<li>JavaScript 语法检查。</li>
+</ul>
+<h2>浏览器验收（需要实际运行）</h2>
+<ul>
+<li>[ ] 1440 / 1280 / 768 / 375 / 320px 检查布局与非预期横向滚动。</li>
+<li>[ ] 前后翻页、目录、刷新锚点、前进后退、键盘导航。</li>
+<li>[ ] 抽屉关闭按钮、遮罩、Esc、焦点回归。</li>
+<li>[ ] 全屏、代码复制（HTTP localhost 或 HTTPS）。</li>
+<li>[ ] Grid 参数调整、恢复默认；Container Queries 实际宽度切换。</li>
+<li>[ ] 打印预览，检查分页、内容裁切和颜色。</li>
+<li>[ ] Chrome、Edge、Firefox、Safari 兼容性。</li>
+<li>[ ] 文字对比度、键盘焦点、屏幕阅读器。</li>
+<li>[ ] 正式版前验证 Bootstrap 兼容与多实例（独立组件迁移时）。</li>
+</ul>
+</main></body></html>

@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   知识幻灯片 · Modern Web Layout
+  </title>
+<link href="../assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="../assets/js/presentation.js">
+</script>
+<script defer="" src="../assets/js/drawer.js">
+</script>
+</head>
+<body class="guide-presentation presentation-mode">
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html">
+     MW / Layout Guide
+    </a>
+<span class="small">
+     v0.9.0 · 60 页 / 60 页规划
+    </span>
+<div class="actions">
+<button id="toc-open">
+      章节目录
+     </button>
+<button id="detail-open">
+      知识详情
+     </button>
+<button aria-pressed="true" id="mode">
+      阅读模式
+     </button>
+<button id="fullscreen">
+      全屏
+     </button>
+</div>
+</div>
+</header>
+<main class="stage" id="stage">
+<section class="slide cover" data-title="项目封面" id="p01">
+<div class="slide-head">
+<span class="eyebrow">
+      Modern Web Layout / 2026–2030
+     </span>
+<span>
+      v0.9.0
+     </span>
+</div>
+<div class="split case-cover">
+<div class="stack"><small class="case-cover-kicker">FIELD GUIDE / 60 LESSONS</small>
+<h1>
+       从理解设计到独立创造
+      </h1>
+<h3>
+       现代网页布局与组件设计指南
+      </h3>
+<p>
+       设计原理 · 现代 CSS · 可复用组件 · 商业实践
+      </p>
+</div>
+<div class="bento cover-art">
+<div class="big">
+<span>
+        01
+       </span>
+<h2>
+        Design
+        <br/>
+        System
+       </h2>
+</div>
+<div>
+       02
+       <br/>
+       Grid
+      </div>
+<div>
+       03
+       <br/>
+       Flex
+      </div>
+<div>
+       04
+       <br/>
+       CSS
+      </div>
+<div>
+       05
+       <br/>
+       UI
+      </div>
+<div class="wide">
+       06 · Responsive
+      </div>
+<div class="wide">
+       07 · Business
+      </div>
+</div>
+</div>
+<div class="slide-foot">
+<span>
+      项目概览
+     </span>
+<span>P01 / 60</span>
+</div>
+</section>
+<section class="slide pattern-slide" data-title="网页布局的发展与演变" hidden="" id="p02">
+<div class="slide-head"><span class="eyebrow">01 / DESIGN FOUNDATIONS</span><span>Evolution of Layout</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="网页布局的发展与演变：表格 → 浮动 → Flexbox → Grid → 容器查询" src="../assets/diagrams/p02.svg"/><p class="small">结构示意 · 表格 → 浮动 → Flexbox → Grid → 容器查询</p></div>
+<div class="pattern-copy"><h2>网页布局的发展与演变</h2><p class="pattern-lead">布局技术从固定结构走向内容驱动与组件自适应。</p><div class="pattern-facts"><div><b>适用场景</b><p>理解历史代码并选择现代布局工具。</p></div><div><b>实现思路</b><p>新项目优先使用正常文档流、Flexbox 和 Grid；按需渐进增强。</p></div><div><b>设计边界</b><p>新技术并不自动取代旧技术；表格仍适用于真实表格数据。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>设计认知 · 原创结构示意</span><span>P02 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="网页设计的五个层次" hidden="" id="p03">
+<div class="slide-head"><span class="eyebrow">01 / DESIGN FOUNDATIONS</span><span>Five Layers</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="网页设计的五个层次：商业目标 / 视觉 / 交互 / 组件 / 布局" src="../assets/diagrams/p03.svg"/><p class="small">结构示意 · 商业目标 / 视觉 / 交互 / 组件 / 布局</p></div>
+<div class="pattern-copy"><h2>网页设计的五个层次</h2><p class="pattern-lead">先确定业务任务，再设计视觉、交互、组件与底层布局。</p><div class="pattern-facts"><div><b>适用场景</b><p>将询盘目标拆解为产品信息、行动按钮和布局。</p></div><div><b>实现思路</b><p>先写用户任务和内容清单，再画线框并定义组件接口。</p></div><div><b>设计边界</b><p>不要用视觉流行程度代替业务效果。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>设计认知 · 原创结构示意</span><span>P03 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="布局、组件与视觉风格" hidden="" id="p04">
+<div class="slide-head"><span class="eyebrow">01 / DESIGN FOUNDATIONS</span><span>Layout vs Component vs Style</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="布局、组件与视觉风格：Grid 是布局；产品卡是组件；极简是视觉表达。" src="../assets/diagrams/p04.svg"/><p class="small">结构示意 · Grid 是布局；产品卡是组件；极简是视觉表达。</p></div>
+<div class="pattern-copy"><h2>布局、组件与视觉风格</h2><p class="pattern-lead">三个维度可以独立选择，组合成完整页面。</p><div class="pattern-facts"><div><b>适用场景</b><p>同一产品卡可以放入普通网格或 Bento 网格。</p></div><div><b>实现思路</b><p>使用语义 HTML、独立组件根节点和设计变量分离三者。</p></div><div><b>设计边界</b><p>不要把轮播、抽屉等交互模式误认为布局算法。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>设计认知 · 原创结构示意</span><span>P04 / 60</span></div>
+</section><section class="slide" data-title="整体知识地图" id="p05">
+<div class="slide-head">
+<span class="eyebrow">
+      01 / Design fundamentals
+     </span>
+<span class="small">
+      知识地图
+     </span>
+</div>
+<div class="stack">
+<h2>
+      网页设计的知识体系
+     </h2>
+<p>
+      以用户任务为起点，以可靠的组件和商业结果为终点。
+     </p>
+<div class="knowledge-flow">
+<div>
+<small>
+        01 / WHY
+       </small>
+<h3>
+        业务与用户任务
+       </h3>
+<p>
+        目标 · 内容 · 信息优先级
+       </p>
+</div>
+<span>
+       ↓
+      </span>
+<div class="flow-row">
+<div>
+<h3>
+         布局
+        </h3>
+<p>
+         网格与结构
+        </p>
+</div>
+<div>
+<h3>
+         视觉
+        </h3>
+<p>
+         比例与层级
+        </p>
+</div>
+<div>
+<h3>
+         交互
+        </h3>
+<p>
+         状态与反馈
+        </p>
+</div>
+</div>
+<span>
+       ↓
+      </span>
+<div class="flow-row">
+<div>
+<h3>
+         响应式
+        </h3>
+<p>
+         容器与设备
+        </p>
+</div>
+<div>
+<h3>
+         工程化
+        </h3>
+<p>
+         组件与配置
+        </p>
+</div>
+</div>
+<span>
+       ↓
+      </span>
+<div>
+<h3>
+        质量验证 → 商业应用
+       </h3>
+<p>
+        SEO · 性能 · 可访问性 · 转化
+       </p>
+</div>
+</div>
+</div>
+<div class="slide-foot">
+<span>
+      认知 → 实现 → 验证
+     </span>
+<span>P05 / 60</span>
+</div>
+</section>
+<section class="slide pattern-slide visual-upgrade composition-refined" data-title="全宽横幅布局" hidden="" id="p06">
+<div class="slide-head"><span class="eyebrow">02 / CLASSIC LAYOUTS</span><span>Full-width Hero</span></div>
+<div class="case-comparison"><div class="composition-heading"><h2>全宽横幅布局</h2><p class="pattern-lead">首屏建立业务定位，并引导下一步行动。</p></div><div class="pattern-visual comparison-panels"><div class="comparison-panel"><h3>网页效果</h3><div class="case-browser refined-case"><div class="case-nav"><b>FORM / OUTDOOR</b><span>Collections · Journal</span></div><div class="case-hero"><small>OUTDOOR COLLECTION / 01</small><strong>Space to live.</strong><span>Materials for outdoor living.</span><b class="case-cta">Explore collections →</b></div><div class="case-trio"><div class="case-tile"><div aria-label="原创建筑场景插画" class="case-scene" role="img"></div><b>Decking</b></div><div class="case-tile"><div aria-label="原创建筑场景插画" class="case-scene detail" role="img"></div><b>Cladding</b></div><div class="case-tile"><div aria-label="原创建筑场景插画" class="case-scene cool" role="img"></div><b>Fencing</b></div></div></div></div><div class="comparison-panel wire-panel"><h3>结构解析</h3><img alt="全宽横幅布局：全宽视觉背景 + 内容容器 + 主标题 + CTA" class="case-wire" src="../assets/diagrams/p06.svg"/></div></div><div class="pattern-facts"><div><b>适用场景</b><p>企业首页、产品发布、专题落地页。</p></div><div><b>实现思路</b><p>背景用 CSS 或 picture；正文保留真实 HTML，图片明确尺寸。</p></div><div><b>设计边界</b><p>文字对比度不足、首屏过高、图片加载慢。</p></div></div></div>
+<div class="slide-foot"><span>布局与交互知识</span><span>P06 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="左右分屏布局" hidden="" id="p07">
+<div class="slide-head"><span class="eyebrow">02 / CLASSIC LAYOUTS</span><span>Split Screen</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="左右分屏布局：两列，可按 1:1 或 3:2 分配。" src="../assets/diagrams/p07.svg"/><p class="small">结构示意 · 两列，可按 1:1 或 3:2 分配。</p></div>
+<div class="pattern-copy"><h2>左右分屏布局</h2><p class="pattern-lead">图文并重，用比例表达内容优先级。</p><div class="pattern-facts"><div><b>适用场景</b><p>产品详情、企业优势、服务介绍。</p></div><div><b>实现思路</b><p>Grid 两列 minmax(0,1fr)，窄容器切换单列。</p></div><div><b>设计边界</b><p>窄屏文字挤压；视觉顺序与 DOM 顺序不一致。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P07 / 60</span></div>
+</section><section class="slide" data-title="经典卡片网格" id="p08">
+<div class="slide-head">
+<span class="eyebrow">
+      02 / Classic patterns
+     </span>
+<span class="small">
+      Card Grid
+     </span>
+</div>
+<div class="stack">
+<h2>
+      卡片网格布局
+     </h2>
+<p>
+      同类内容适合等宽网格。固定列数强调秩序，自动列数适应可用空间。
+     </p>
+<div class="grid-compare">
+<label>
+       目标宽度
+       <output id="compare-width">
+        520px
+       </output>
+<input id="compare-range" max="650" min="220" step="10" type="range" value="520"/>
+</label>
+<div class="compare-pair">
+<div>
+<h3>
+         固定三列
+        </h3>
+<div class="compare-shell">
+<div class="fixed-grid">
+<div>
+           01
+          </div>
+<div>
+           02
+          </div>
+<div>
+           03
+          </div>
+<div>
+           04
+          </div>
+<div>
+           05
+          </div>
+<div>
+           06
+          </div>
+</div>
+</div>
+<pre class="code">.fixed-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}</pre>
+</div>
+<div>
+<h3>
+         自动列数
+        </h3>
+<div class="compare-shell">
+<div class="auto-grid">
+<div>
+           01
+          </div>
+<div>
+           02
+          </div>
+<div>
+           03
+          </div>
+<div>
+           04
+          </div>
+<div>
+           05
+          </div>
+<div>
+           06
+          </div>
+</div>
+</div>
+<pre class="code">.auto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+    gap: 12px;
+}</pre>
+</div>
+</div>
+<p aria-live="polite" class="small" id="compare-status">
+</p>
+</div>
+</div>
+<div class="slide-foot">
+<span>
+      CSS Grid · auto-fit · minmax()
+     </span>
+<span>P08 / 60</span>
+</div>
+</section>
+<section class="slide pattern-slide" data-title="侧边栏与圣杯布局" hidden="" id="p09">
+<div class="slide-head"><span class="eyebrow">02 / CLASSIC LAYOUTS</span><span>Sidebar / Holy Grail</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="侧边栏与圣杯布局：页头 + 左栏 + 主区 + 右栏 + 页脚。" src="../assets/diagrams/p09.svg"/><p class="small">结构示意 · 页头 + 左栏 + 主区 + 右栏 + 页脚。</p></div>
+<div class="pattern-copy"><h2>侧边栏与圣杯布局</h2><p class="pattern-lead">主内容保持中心地位，辅助导航或筛选分布两侧。</p><div class="pattern-facts"><div><b>适用场景</b><p>产品筛选、技术文档、知识库。</p></div><div><b>实现思路</b><p>Grid 三列 auto minmax(0,1fr) auto，窄屏自然堆叠。</p></div><div><b>设计边界</b><p>固定栏宽挤压正文；移动端需要折叠。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P09 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="Z 字形交错布局" hidden="" id="p10">
+<div class="slide-head"><span class="eyebrow">02 / CLASSIC LAYOUTS</span><span>Zigzag</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="Z 字形交错布局：图左文右 → 文左图右 → 图左文右。" src="../assets/diagrams/p10.svg"/><p class="small">结构示意 · 图左文右 → 文左图右 → 图左文右。</p></div>
+<div class="pattern-copy"><h2>Z 字形交错布局</h2><p class="pattern-lead">连续图文模块交替排列，形成阅读节奏。</p><div class="pattern-facts"><div><b>适用场景</b><p>卖点、工艺、企业优势。</p></div><div><b>实现思路</b><p>使用 Grid 与明确的区域命名；移动端按语义顺序堆叠。</p></div><div><b>设计边界</b><p>过多重复模块会单调；视觉排序不能破坏阅读顺序。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P10 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="单列阅读与三栏文档" hidden="" id="p11">
+<div class="slide-head"><span class="eyebrow">02 / CLASSIC LAYOUTS</span><span>Reading / Documentation</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="单列阅读与三栏文档：单列正文 / 左导航 + 正文 + 右目录。" src="../assets/diagrams/p11.svg"/><p class="small">结构示意 · 单列正文 / 左导航 + 正文 + 右目录。</p></div>
+<div class="pattern-copy"><h2>单列阅读与三栏文档</h2><p class="pattern-lead">阅读型页面控制正文行长，文档型页面增加导航和目录。</p><div class="pattern-facts"><div><b>适用场景</b><p>SEO 博客、安装指南、开发文档。</p></div><div><b>实现思路</b><p>正文 max-inline-size 约 65ch 起步，按语言和字号调整；目录按需 sticky。</p></div><div><b>设计边界</b><p>长行难读；固定目录遮挡内容。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P11 / 60</span></div>
+</section><section class="slide visual-upgrade" data-title="Bento Grid" id="p12">
+<div class="slide-head">
+<span class="eyebrow">
+      03 / Modern patterns
+     </span>
+<span class="small">
+      Bento Grid
+     </span>
+</div>
+<div class="stack">
+<h2>
+      便当式网格布局
+     </h2>
+<p>
+      把内容优先级映射到空间大小，而非仅仅改变卡片尺寸。
+     </p>
+<div class="bento-study">
+<div>
+<h3>
+        01 基础网格
+       </h3>
+<div class="wire wire-grid twelve">
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+</div>
+</div>
+<div>
+<h3>
+        02 跨行跨列
+       </h3>
+<div class="wire wire-bento">
+<i>
+         2 × 2
+        </i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+</i>
+<i>
+         2 × 1
+        </i>
+<i>
+</i>
+</div>
+</div>
+<div>
+<h3>
+        03 内容表达
+       </h3>
+<div class="bento example-bento">
+<div class="big case-bento-photo">
+<small>
+          FEATURE
+         </small>
+<strong>
+          Built to
+          <br/>
+          Last.
+         </strong>
+</div>
+<div>
+         耐候
+        </div>
+<div>
+         纹理
+        </div>
+<div>
+         安装
+        </div>
+<div>
+         维护
+        </div>
+<div class="wide">
+         场景
+        </div>
+<div class="wide">
+         系列
+        </div>
+</div>
+</div>
+</div>
+<div class="note">
+      等权重产品列表优先采用普通网格；只有存在明确主次时才使用 Bento。
+     </div>
+</div>
+<div class="slide-foot">
+<span>
+      信息层级 · Grid Span
+     </span>
+<span>P12 / 60</span>
+</div>
+</section>
+<section class="slide pattern-slide visual-upgrade composition-refined" data-title="瀑布流布局" hidden="" id="p13">
+<div class="slide-head"><span class="eyebrow">03 / MODERN LAYOUTS</span><span>Masonry</span></div>
+<div class="case-comparison"><div class="composition-heading"><h2>瀑布流布局</h2><p class="pattern-lead">适合不同高度的内容卡片，减少视觉空隙。</p></div><div class="pattern-visual comparison-panels"><div class="comparison-panel"><h3>网页效果</h3><div class="case-browser refined-case"><div class="case-nav"><b>PROJECT JOURNAL</b><span>Collections · Journal</span></div><div class="masonry-demo"><div class="masonry-column"><div class="case-tile"><div aria-label="原创建筑场景插画" class="case-scene" role="img" style="--tile-height:0.56;"></div><b>Terrace</b></div><div class="case-tile"><div aria-label="原创建筑场景插画" class="case-scene cool" role="img" style="--tile-height:0.44;"></div><b>Garden</b></div></div><div class="masonry-column"><div class="case-tile"><div aria-label="原创建筑场景插画" class="case-scene detail" role="img" style="--tile-height:0.34;"></div><b>Material study</b></div><div class="case-tile"><div aria-label="原创建筑场景插画" class="case-scene warm" role="img" style="--tile-height:0.66;"></div><b>Courtyard</b></div></div><div class="masonry-column"><div class="case-tile"><div aria-label="原创建筑场景插画" class="case-scene cool" role="img" style="--tile-height:0.69;"></div><b>Facade</b></div><div class="case-tile"><div aria-label="原创建筑场景插画" class="case-scene" role="img" style="--tile-height:0.31;"></div><b>Outdoor room</b></div></div></div></div></div><div class="comparison-panel wire-panel"><h3>结构解析</h3><img alt="瀑布流布局：多列卡片，各列沿纵向排列。" class="case-wire" src="../assets/diagrams/p13.svg"/></div></div><div class="pattern-facts"><div><b>适用场景</b><p>工程图库、客户评价、灵感集合。</p></div><div><b>实现思路</b><p>示例使用等宽列与不同高度卡片；无严格行序要求时可用 CSS 多列，动态分配可用布局算法。</p></div><div><b>设计边界</b><p>CSS 多列按列阅读，不等于按行排序；动态布局可能跳动。</p></div></div></div>
+<div class="slide-foot"><span>布局与交互知识</span><span>P13 / 60</span></div>
+</section><section class="slide pattern-slide visual-upgrade composition-refined" data-title="非对称布局" hidden="" id="p14">
+<div class="slide-head"><span class="eyebrow">03 / MODERN LAYOUTS</span><span>Asymmetric</span></div>
+<div class="case-comparison"><div class="composition-heading"><h2>非对称布局</h2><p class="pattern-lead">利用非均等空间突出主要内容。</p></div><div class="pattern-visual comparison-panels"><div class="comparison-panel"><h3>网页效果</h3><div class="case-browser refined-case"><div class="case-nav"><b>FORM / OUTDOOR</b><span>Collections · Journal</span></div><div class="case-asym"><div><small>01 / MATERIALS</small><strong>Made for the open air.</strong><span>Explore the collection →</span></div><div aria-label="原创建筑场景插画" class="case-scene" role="img"></div><div class="case-asym-detail"><div aria-label="原创建筑场景插画" class="case-scene detail" role="img"></div></div></div></div></div><div class="comparison-panel wire-panel"><h3>结构解析</h3><img alt="非对称布局：主视觉占较大区域，辅助内容错位排列。" class="case-wire" src="../assets/diagrams/p14.svg"/></div></div><div class="pattern-facts"><div><b>适用场景</b><p>品牌首页、产品专题、设计作品。</p></div><div><b>实现思路</b><p>Grid 非等宽轨道与跨列，移动端恢复语义顺序。</p></div><div><b>设计边界</b><p>不能为了不对称牺牲对齐和阅读逻辑。</p></div></div></div>
+<div class="slide-foot"><span>布局与交互知识</span><span>P14 / 60</span></div>
+</section><section class="slide pattern-slide visual-upgrade composition-refined" data-title="杂志式布局" hidden="" id="p15">
+<div class="slide-head"><span class="eyebrow">03 / MODERN LAYOUTS</span><span>Editorial</span></div>
+<div class="case-comparison"><div class="composition-heading"><h2>杂志式布局</h2><p class="pattern-lead">以主故事、次要故事与排版节奏组织信息。</p></div><div class="pattern-visual comparison-panels"><div class="comparison-panel"><h3>网页效果</h3><div class="case-browser refined-case"><div class="case-nav"><b>FORM / JOURNAL</b><span>Collections · Journal</span></div><div class="case-journal"><strong>THE OUTDOOR EDIT</strong><div class="case-journal-grid"><div><div aria-label="原创建筑场景插画" class="case-scene" role="img"></div><b>A quieter way to live</b></div><div><div aria-label="原创建筑场景插画" class="case-scene detail" role="img"></div><b>Material notes</b><span class="case-journal-excerpt">A guide to material, proportion and everyday rituals.</span></div></div></div></div></div><div class="comparison-panel wire-panel"><h3>结构解析</h3><img alt="杂志式布局：主文章 + 次文章 + 栏线 + 标题层级。" class="case-wire" src="../assets/diagrams/p15.svg"/></div></div><div class="pattern-facts"><div><b>适用场景</b><p>行业新闻、品牌内容、SEO 专题。</p></div><div><b>实现思路</b><p>Grid 多栏配合流体字号，文章使用 article 和标题元素。</p></div><div><b>设计边界</b><p>信息过密；不同标题层级混乱。</p></div></div></div>
+<div class="slide-foot"><span>布局与交互知识</span><span>P15 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="超大字体布局" hidden="" id="p16">
+<div class="slide-head"><span class="eyebrow">03 / MODERN LAYOUTS</span><span>Typography-first</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="超大字体布局：大标题 + 简短说明 + 小型辅助视觉。" src="../assets/diagrams/p16.svg"/><p class="small">结构示意 · 大标题 + 简短说明 + 小型辅助视觉。</p></div>
+<div class="pattern-copy"><h2>超大字体布局</h2><p class="pattern-lead">以文字作为视觉主体，而非装饰。</p><div class="pattern-facts"><div><b>适用场景</b><p>品牌宣言、产品发布、创意页面。</p></div><div><b>实现思路</b><p>clamp() 控制字号范围，允许换行并测试真实文案。</p></div><div><b>设计边界</b><p>长单词和多语言标题溢出；字号过大压缩正文。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P16 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="层叠式布局" hidden="" id="p17">
+<div class="slide-head"><span class="eyebrow">03 / MODERN LAYOUTS</span><span>Overlapping</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="层叠式布局：主图 + 局部覆盖的说明卡片。" src="../assets/diagrams/p17.svg"/><p class="small">结构示意 · 主图 + 局部覆盖的说明卡片。</p></div>
+<div class="pattern-copy"><h2>层叠式布局</h2><p class="pattern-lead">通过有控制的重叠建立空间层次。</p><div class="pattern-facts"><div><b>适用场景</b><p>产品特色、品牌故事、视觉专题。</p></div><div><b>实现思路</b><p>Grid 共享区域或相对定位；为小屏取消重叠。</p></div><div><b>设计边界</b><p>遮挡文字、焦点或交互按钮；层叠上下文混乱。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P17 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="粘性滚动布局" hidden="" id="p18">
+<div class="slide-head"><span class="eyebrow">04 / INTERACTION PATTERNS</span><span>Sticky Scroll</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="粘性滚动布局：左侧 sticky 视觉 + 右侧连续内容。" src="../assets/diagrams/p18.svg"/><p class="small">结构示意 · 左侧 sticky 视觉 + 右侧连续内容。</p></div>
+<div class="pattern-copy"><h2>粘性滚动布局</h2><p class="pattern-lead">固定一侧视觉，另一侧滚动讲解。</p><div class="pattern-facts"><div><b>适用场景</b><p>材料结构、功能介绍、安装工艺。</p></div><div><b>实现思路</b><p>position: sticky + inset-block-start；窄屏恢复正常文档流。</p></div><div><b>设计边界</b><p>祖先 overflow、容器高度和可用空间会影响 sticky。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P18 / 60</span></div>
+</section><section class="slide pattern-slide visual-upgrade composition-refined" data-title="沉浸式滚动叙事" hidden="" id="p19">
+<div class="slide-head"><span class="eyebrow">04 / INTERACTION PATTERNS</span><span>Scrollytelling</span></div>
+<div class="case-comparison"><div class="composition-heading"><h2>沉浸式滚动叙事</h2><p class="pattern-lead">用连续章节组织故事，动效只是辅助。</p></div><div class="pattern-visual comparison-panels"><div class="comparison-panel"><h3>网页效果</h3><div class="case-browser refined-case"><div class="case-nav"><b>FORM / OUTDOOR</b><span>Collections · Journal</span></div><div class="case-hero cinematic"><small>01 — THE MATERIAL</small><strong>From surface<br/>to space.</strong><span>Scroll to explore ↓</span></div><div class="case-chapters"><b>01 Material</b><b>02 Process</b><b>03 Application</b></div></div></div><div class="comparison-panel wire-panel"><h3>结构解析</h3><img alt="沉浸式滚动叙事：章节 → 视觉变化 → 下一章节。" class="case-wire" src="../assets/diagrams/p19.svg"/></div></div><div class="pattern-facts"><div><b>适用场景</b><p>品牌故事、工厂工艺、产品发布。</p></div><div><b>实现思路</b><p>保持正常滚动；按需 IntersectionObserver 或渐进增强 CSS 动画。</p></div><div><b>设计边界</b><p>滚动劫持、动效眩晕、性能下降。</p></div></div></div>
+<div class="slide-foot"><span>布局与交互知识</span><span>P19 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="横向滚动布局" hidden="" id="p20">
+<div class="slide-head"><span class="eyebrow">04 / INTERACTION PATTERNS</span><span>Horizontal Scroll</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="横向滚动布局：横向轨道 + 部分露出的下一项 + 导航。" src="../assets/diagrams/p20.svg"/><p class="small">结构示意 · 横向轨道 + 部分露出的下一项 + 导航。</p></div>
+<div class="pattern-copy"><h2>横向滚动布局</h2><p class="pattern-lead">在有限空间展示同类内容并提示后续项目。</p><div class="pattern-facts"><div><b>适用场景</b><p>产品系列、色板、案例集合。</p></div><div><b>实现思路</b><p>overflow-x:auto + scroll-snap-type:x proximity；保留可访问导航。</p></div><div><b>设计边界</b><p>隐藏滚动入口、键盘不可达、内容被裁切。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P20 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="模块联动布局" hidden="" id="p21">
+<div class="slide-head"><span class="eyebrow">04 / INTERACTION PATTERNS</span><span>Interactive Showcase</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="模块联动布局：选项卡 + 主图 + 文案 + 相关产品。" src="../assets/diagrams/p21.svg"/><p class="small">结构示意 · 选项卡 + 主图 + 文案 + 相关产品。</p></div>
+<div class="pattern-copy"><h2>模块联动布局</h2><p class="pattern-lead">一个选择状态驱动多个展示区域同步更新。</p><div class="pattern-facts"><div><b>适用场景</b><p>产品分类、纹理展示、客户案例。</p></div><div><b>实现思路</b><p>用统一状态源更新内容；若采用 tabs 模式，完整实现相应键盘操作。</p></div><div><b>设计边界</b><p>状态不一致、键盘切换困难、核心内容不可发现。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P21 / 60</span></div>
+</section><section class="slide pattern-slide visual-upgrade composition-refined" data-title="产品可视化配置器" hidden="" id="p22">
+<div class="slide-head"><span class="eyebrow">04 / INTERACTION PATTERNS</span><span>Product Configurator</span></div>
+<div class="case-comparison"><div class="composition-heading"><h2>产品可视化配置器</h2><p class="pattern-lead">通过选项改变视觉预览，辅助客户理解规格。</p></div><div class="pattern-visual comparison-panels config-panels"><div class="comparison-panel"><h3>网页效果</h3><div class="case-browser refined-case"><div class="case-nav"><b>FORM / OUTDOOR</b><span>Collections · Journal</span></div><div class="case-config"><svg aria-label="可切换地板颜色的露台场景" class="config-scene" role="img" viewbox="0 0 420 250"><rect fill="#e1e8e5" height="250" width="420"></rect><rect fill="#ece7db" height="126" width="345" x="36" y="22"></rect><rect fill="#48646b" height="108" width="190" x="170" y="40"></rect><path d="M233 40V148M297 40V148M170 94H360" stroke="#ddd8cd" stroke-width="4"></path><path class="config-deck" d="M0 153L420 137V250H0Z" fill="#aa9276"></path><g stroke="#fff" stroke-opacity=".35" stroke-width="1.5"><path d="M10 250L85 150M70 250L130 148M130 250L175 146M190 250L220 144M250 250L265 142M310 250L310 140M370 250L355 139M0 183L420 169M0 215L420 202"></path></g><ellipse cx="27" cy="124" fill="#748b76" rx="19" ry="39"></ellipse><ellipse cx="392" cy="111" fill="#829585" rx="21" ry="39"></ellipse><rect fill="#dcd7cb" height="24" rx="4" width="120" x="142" y="175"></rect><path d="M151 199V216M253 199V216" stroke="#626a66" stroke-width="4"></path></svg><div class="config-options"><small>COLLECTION 01</small><strong>Decking finish</strong><span>选择地板颜色</span><div aria-label="地板颜色" class="config-buttons" role="group"><button aria-label="Warm Oak" aria-pressed="true" data-color="#aa9276" data-name="Warm Oak" style="--swatch:#aa9276" type="button"></button><button aria-label="Walnut" aria-pressed="false" data-color="#796252" data-name="Walnut" style="--swatch:#796252" type="button"></button><button aria-label="Stone Grey" aria-pressed="false" data-color="#96968e" data-name="Stone Grey" style="--swatch:#96968e" type="button"></button><button aria-label="Charcoal" aria-pressed="false" data-color="#414b4b" data-name="Charcoal" style="--swatch:#414b4b" type="button"></button></div><b aria-live="polite" class="config-name">Warm Oak</b><span>颜色示意，非实物色卡</span></div></div></div></div><div class="comparison-panel config-flow"><h3>交互流程</h3><div><b>01</b><span>选择属性</span></div><div><b>02</b><span>更新状态</span></div><div><b>03</b><span>渲染预览</span></div></div></div><div class="pattern-facts"><div><b>适用场景</b><p>地板颜色、围栏组合、样品选择。</p></div><div><b>实现思路</b><p>将可选属性和组合约束独立为数据，验证后再更新预览。</p></div><div><b>设计边界</b><p>屏幕颜色与实物存在偏差；配置可能不兼容。</p></div></div></div>
+<div class="slide-foot"><span>布局与交互知识</span><span>P22 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="前后效果对比" hidden="" id="p23">
+<div class="slide-head"><span class="eyebrow">04 / INTERACTION PATTERNS</span><span>Before / After</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="前后效果对比：两幅对齐图片 + 可移动分割线。" src="../assets/diagrams/p23.svg"/><p class="small">结构示意 · 两幅对齐图片 + 可移动分割线。</p></div>
+<div class="pattern-copy"><h2>前后效果对比</h2><p class="pattern-lead">保持视角一致，揭示同一场景的变化。</p><div class="pattern-facts"><div><b>适用场景</b><p>装修前后、材料外观对比。</p></div><div><b>实现思路</b><p>使用原生 range 控制覆盖层裁切，支持键盘。</p></div><div><b>设计边界</b><p>不同拍摄条件会误导；必须提供文字替代说明。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P23 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="图片热点布局" hidden="" id="p24">
+<div class="slide-head"><span class="eyebrow">04 / INTERACTION PATTERNS</span><span>Image Hotspot</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="图片热点布局：场景图 + 相对坐标热点 + 详情。" src="../assets/diagrams/p24.svg"/><p class="small">结构示意 · 场景图 + 相对坐标热点 + 详情。</p></div>
+<div class="pattern-copy"><h2>图片热点布局</h2><p class="pattern-lead">在真实场景中定位相关产品或技术细节。</p><div class="pattern-facts"><div><b>适用场景</b><p>地板、护角、连接件等配套展示。</p></div><div><b>实现思路</b><p>热点用 button，基于实际图像区域定位；提供文本列表。</p></div><div><b>设计边界</b><p>裁切后坐标错位；仅 hover 无法触屏使用。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P24 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="并列比较布局" hidden="" id="p25">
+<div class="slide-head"><span class="eyebrow">04 / INTERACTION PATTERNS</span><span>Comparison</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="并列比较布局：产品列 + 公共属性行 + 差异提示。" src="../assets/diagrams/p25.svg"/><p class="small">结构示意 · 产品列 + 公共属性行 + 差异提示。</p></div>
+<div class="pattern-copy"><h2>并列比较布局</h2><p class="pattern-lead">将相同指标按行对齐，降低采购比较成本。</p><div class="pattern-facts"><div><b>适用场景</b><p>规格、材料性能、服务方案。</p></div><div><b>实现思路</b><p>真实数据优先用 table 与表头关联；移动端允许表格区域横向滚动。</p></div><div><b>设计边界</b><p>不同单位或测试条件无法直接比较。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P25 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="分步引导布局" hidden="" id="p26">
+<div class="slide-head"><span class="eyebrow">04 / INTERACTION PATTERNS</span><span>Stepper / Wizard</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="分步引导布局：进度 → 当前步骤 → 上下步与提交。" src="../assets/diagrams/p26.svg"/><p class="small">结构示意 · 进度 → 当前步骤 → 上下步与提交。</p></div>
+<div class="pattern-copy"><h2>分步引导布局</h2><p class="pattern-lead">将复杂任务拆解为可理解的小步骤。</p><div class="pattern-facts"><div><b>适用场景</b><p>样品申请、产品选型、询盘表单。</p></div><div><b>实现思路</b><p>每步校验并保存状态；最终提交前提供复核，服务端再次校验。</p></div><div><b>设计边界</b><p>流程过长、返回丢失信息、错误提示不清楚。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P26 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="抽屉与固定转化栏" hidden="" id="p27">
+<div class="slide-head"><span class="eyebrow">04 / INTERACTION PATTERNS</span><span>Drawer / Sticky CTA</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="抽屉与固定转化栏：主内容 + 临时侧栏 / 固定底部操作区。" src="../assets/diagrams/p27.svg"/><p class="small">结构示意 · 主内容 + 临时侧栏 / 固定底部操作区。</p></div>
+<div class="pattern-copy"><h2>抽屉与固定转化栏</h2><p class="pattern-lead">让辅助操作容易发现，同时不打断主任务。</p><div class="pattern-facts"><div><b>适用场景</b><p>询盘篮、筛选、快速联系。</p></div><div><b>实现思路</b><p>模态抽屉用 dialog；固定操作栏预留空间并处理安全区域。</p></div><div><b>设计边界</b><p>遮挡正文、焦点逃逸、手机安全区域冲突。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P27 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="仪表盘与任务看板" hidden="" id="p28">
+<div class="slide-head"><span class="eyebrow">04 / INTERACTION PATTERNS</span><span>Dashboard / Kanban</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="仪表盘与任务看板：指标卡和趋势图 / 按状态分列任务。" src="../assets/diagrams/p28.svg"/><p class="small">结构示意 · 指标卡和趋势图 / 按状态分列任务。</p></div>
+<div class="pattern-copy"><h2>仪表盘与任务看板</h2><p class="pattern-lead">仪表盘回答数据表现，看板回答任务进度。</p><div class="pattern-facts"><div><b>适用场景</b><p>SEO 数据、询盘统计、团队工作台。</p></div><div><b>实现思路</b><p>明确时间范围和指标定义；看板提供非拖拽的状态修改入口。</p></div><div><b>设计边界</b><p>统计口径不一致；拖拽成为唯一操作方式。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P28 / 60</span></div>
+</section><section class="slide pattern-slide" data-title="时间轴与自由画布" hidden="" id="p29">
+<div class="slide-head"><span class="eyebrow">04 / INTERACTION PATTERNS</span><span>Timeline / Infinite Canvas</span></div>
+<div class="pattern-content">
+<div class="pattern-visual"><img alt="时间轴与自由画布：有序事件节点 / 自由定位的节点和连线。" src="../assets/diagrams/p29.svg"/><p class="small">结构示意 · 有序事件节点 / 自由定位的节点和连线。</p></div>
+<div class="pattern-copy"><h2>时间轴与自由画布</h2><p class="pattern-lead">时间轴表达先后关系，画布表达空间关系。</p><div class="pattern-facts"><div><b>适用场景</b><p>企业历程、更新日志、知识图谱。</p></div><div><b>实现思路</b><p>时间轴使用有序列表；画布维护独立节点数据及可访问列表。</p></div><div><b>设计边界</b><p>自由画布在移动端与辅助技术中难以导航。</p></div></div></div>
+</div>
+<div class="slide-foot"><span>布局与交互知识 · 原创结构示意</span><span>P29 / 60</span></div>
+</section><section class="slide visual-upgrade refined-style" data-title="极简与现代主义" id="p30">
+<div class="slide-head">
+<span class="eyebrow">
+      05 / Visual styles
+     </span>
+<span class="small">
+      原创视觉示意
+     </span>
+</div>
+<div class="stack">
+<h2>
+      极简与现代主义
+     </h2>
+<div class="split visual-pair">
+<div class="stack">
+<div class="visual-site minimal-site">
+<small>
+         FORM / OUTDOOR
+        </small>
+<h3>
+         Less, but better.
+        </h3>
+<div class="arch-scene">
+</div>
+<p>
+         自然材质 · 户外生活
+        </p>
+</div>
+<h3>
+        Minimalism · 极简主义
+       </h3>
+<p>
+        克制装饰、中心构图与留白。
+       </p>
+<span class="style-language">克制留白 / 中心构图</span></div>
+<div class="stack">
+<div class="visual-site swiss-site">
+<small>
+         FORM / OUTDOOR — 01
+        </small>
+<h3>
+         OUTDOOR
+         <br/>
+         BY DESIGN.
+        </h3>
+<div class="arch-scene">
+</div>
+<p>
+         01 / Materials　02 / Spaces
+        </p>
+</div>
+<h3>
+        Swiss Style · 瑞士国际主义
+       </h3>
+<p>
+        同一素材，采用左对齐、网格与强烈排版。
+       </p>
+<span class="style-language">严格网格 / 左对齐</span></div>
+</div>
+</div>
+<div class="slide-foot">
+<span>
+      风格不是布局；同一结构可应用不同视觉语言
+     </span>
+<span>P30 / 60</span>
+</div>
+</section>
+<section class="slide pattern-slide visual-style-slide refined-style" data-title="高端品牌视觉" hidden="" id="p31">
+<div class="slide-head"><span class="eyebrow">05 / VISUAL STYLES</span><span>Premium / Editorial</span></div>
+<div class="case-style-layout"><h2>高端品牌视觉</h2><p class="pattern-lead">图像构图、克制的文字和精确排版共同建立品牌气质。</p><div class="case-style-grid" style="--case-cols:2"><div><h3>产品式视觉</h3><div class="case-browser premium"><div class="case-nav"><b>FORM / OUTDOOR</b><span>Collections · Journal</span></div><div class="case-editorial"><small>FIELD NOTES / 01</small><strong>Designed to endure.</strong><div aria-label="原创建筑场景插画" class="case-scene" role="img"></div><span>Product-led · focused image</span></div></div><span class="style-language">大图聚焦 / 无衬线</span></div><div><h3>杂志式视觉</h3><div class="case-browser editorial"><div class="case-nav"><b>FORM / OUTDOOR</b><span>Collections · Journal</span></div><div class="case-editorial"><small>FIELD NOTES / 01</small><strong>The art of living outside.</strong><div aria-label="原创建筑场景插画" class="case-scene" role="img"></div><span>Editorial · story and rhythm</span></div></div><span class="style-language">多栏叙事 / 衬线</span></div></div><div class="case-facts"><div><b>应用场景</b><p>高端产品发布、品牌故事、建筑案例。</p></div><div><b>设计与实现</b><p>同一产品可采用大图短文的产品式表达，也可采用衬线标题和多栏故事的杂志式表达。</p></div><div><b>注意事项</b><p>不要把昂贵动效等同于品牌价值；图片必须真实或明确为示意。</p></div></div></div>
+<div class="slide-foot"><span>视觉设计 · 原创网页概念</span><span>P31 / 60</span></div></section><section class="slide pattern-slide visual-style-slide refined-style" data-title="自然有机与工业科技" hidden="" id="p32">
+<div class="slide-head"><span class="eyebrow">05 / VISUAL STYLES</span><span>Organic / Industrial</span></div>
+<div class="case-style-layout"><h2>自然有机与工业科技</h2><p class="pattern-lead">材质、色彩与排版传递不同的业务定位。</p><div class="case-style-grid" style="--case-cols:2"><div><h3>自然有机</h3><div class="case-browser organic"><div class="case-nav"><b>FORM / OUTDOOR</b><span>Collections · Journal</span></div><div class="case-editorial"><small>FIELD NOTES / 01</small><strong>Closer to nature.</strong><div aria-label="原创建筑场景插画" class="case-scene" role="img"></div><span>Warm materials · natural light</span></div></div><span class="style-language">温暖材质 / 大地色</span></div><div><h3>工业科技</h3><div class="case-browser industrial"><div class="case-nav"><b>FORM / OUTDOOR</b><span>Collections · Journal</span></div><div class="case-editorial"><small>FIELD NOTES / 01</small><strong>Precision in every detail.</strong><div aria-label="原创建筑场景插画" class="case-scene" role="img"></div><span>Technical grid · material detail</span></div></div><span class="style-language">技术标注 / 冷色网格</span></div></div><div class="case-facts"><div><b>应用场景</b><p>自然风适合户外生活；工业风适合制造能力和工程参数。</p></div><div><b>设计与实现</b><p>自然有机风采用温暖中性色和材质细节；工业风采用清晰网格、技术标注和高对比。</p></div><div><b>注意事项</b><p>不要依靠色彩单独传递状态；深色背景也需要足够对比度。</p></div></div></div>
+<div class="slide-foot"><span>视觉设计 · 原创网页概念</span><span>P32 / 60</span></div></section><section class="slide pattern-slide visual-style-slide refined-style" data-title="数字界面视觉风格" hidden="" id="p33">
+<div class="slide-head"><span class="eyebrow">05 / VISUAL STYLES</span><span>Dark / Glass / Soft UI</span></div>
+<div class="case-style-layout"><h2>数字界面视觉风格</h2><p class="pattern-lead">界面材质是辅助信息层级的手段，不是功能本身。</p><div class="case-style-grid" style="--case-cols:3"><div><h3>深色模式</h3><div class="case-browser"><div class="case-nav"><b>STUDIO / DASHBOARD</b><span>Collections · Journal</span></div><div class="case-ui dark"><small>WORKSPACE / 01</small><div><strong>24</strong><span>Active projects</span><b>Overview</b><div aria-label="示例项目趋势" class="mini-chart" role="img"><i style="--bar:38%"></i><i style="--bar:62%"></i><i style="--bar:49%"></i><i style="--bar:82%"></i><i style="--bar:71%"></i><i style="--bar:96%"></i></div><span class="mini-chart-label">MON · TUE · WED · THU · FRI · SAT</span></div></div></div><span class="style-language">高对比 / 深色界面</span></div><div><h3>玻璃拟态</h3><div class="case-browser"><div class="case-nav"><b>STUDIO / DASHBOARD</b><span>Collections · Journal</span></div><div class="case-ui glass"><small>WORKSPACE / 01</small><div><strong>24</strong><span>Active projects</span><b>Overview</b><div aria-label="示例项目趋势" class="mini-chart" role="img"><i style="--bar:38%"></i><i style="--bar:62%"></i><i style="--bar:49%"></i><i style="--bar:82%"></i><i style="--bar:71%"></i><i style="--bar:96%"></i></div><span class="mini-chart-label">MON · TUE · WED · THU · FRI · SAT</span></div></div></div><span class="style-language">透明层次 / 背景模糊</span></div><div><h3>柔和拟态</h3><div class="case-browser"><div class="case-nav"><b>STUDIO / DASHBOARD</b><span>Collections · Journal</span></div><div class="case-ui soft"><small>WORKSPACE / 01</small><div><strong>24</strong><span>Active projects</span><b>Overview</b><div aria-label="示例项目趋势" class="mini-chart" role="img"><i style="--bar:38%"></i><i style="--bar:62%"></i><i style="--bar:49%"></i><i style="--bar:82%"></i><i style="--bar:71%"></i><i style="--bar:96%"></i></div><span class="mini-chart-label">MON · TUE · WED · THU · FRI · SAT</span></div></div></div><span class="style-language">柔和阴影 / 低对比</span></div></div><div class="case-facts"><div><b>应用场景</b><p>深色工具界面、局部玻璃浮层、轻量控件。</p></div><div><b>设计与实现</b><p>先提供不透明背景，再用 @supports 增强 backdrop-filter。</p></div><div><b>注意事项</b><p>透明背景上的文字对比会随底图变化；柔和拟态容易弱化边界。</p></div></div></div>
+<div class="slide-foot"><span>视觉设计 · 原创网页概念</span><span>P33 / 60</span></div></section><section class="slide pattern-slide visual-style-slide refined-style" data-title="个性与空间设计" hidden="" id="p34">
+<div class="slide-head"><span class="eyebrow">05 / VISUAL STYLES</span><span>Brutalism / Retro / Spatial</span></div>
+<div class="case-style-layout"><h2>个性与空间设计</h2><p class="pattern-lead">强烈图形、复古语言或空间层次能够形成识别度。</p><div class="case-style-grid" style="--case-cols:3"><div><h3>新粗野主义</h3><div class="case-browser"><div class="case-nav"><b>DESIGN STUDIO</b><span>Collections · Journal</span></div><div class="case-expression brutal"><small>DESIGN / 01</small><strong>MAKE IT BOLD.</strong><div aria-hidden="true" class="expression-art bold-art"><b>01</b><i></i><i></i></div><b>Explore →</b></div></div><span class="style-language">硬边框 / 高对比</span></div><div><h3>复古数字</h3><div class="case-browser"><div class="case-nav"><b>DESIGN STUDIO</b><span>Collections · Journal</span></div><div class="case-expression retro"><small>DESIGN / 01</small><strong>BACK TO THE FUTURE</strong><div aria-hidden="true" class="expression-art retro-art"><span>● ONLINE</span><strong>DESIGN_01</strong><span>[ GRID / 1998 ]</span></div><b>Explore →</b></div></div><span class="style-language">像素网格 / 复古字体</span></div><div><h3>空间设计</h3><div class="case-browser"><div class="case-nav"><b>DESIGN STUDIO</b><span>Collections · Journal</span></div><div class="case-expression spatial"><small>DESIGN / 01</small><strong>Beyond the surface.</strong><div aria-hidden="true" class="expression-art spatial-art"><i></i><i></i><i></i><b>01</b></div><b>Explore →</b></div></div><span class="style-language">空间深度 / 透视感</span></div></div><div class="case-facts"><div><b>应用场景</b><p>创意作品、品牌专题、产品概念展示。</p></div><div><b>设计与实现</b><p>新粗野主义强调硬边和对比；复古风借用历史视觉符号；空间设计通过深度和视差表达关系。</p></div><div><b>注意事项</b><p>不要让动效、装饰或三维资源阻碍导航和内容读取。</p></div></div></div>
+<div class="slide-foot"><span>视觉设计 · 原创网页概念</span><span>P34 / 60</span></div></section><section class="slide pattern-slide atlas-overview" data-title="网格系统与正常文档流" hidden="" id="p35">
+<div class="slide-head"><span class="eyebrow">06 / DESIGN PRINCIPLES</span><span>Grid System / Normal Flow</span></div>
+<div class="overview-layout"><h2>网格系统与正常文档流</h2><p class="pattern-lead">先理解普通块级与行内排版，再使用网格建立对齐关系。</p><div class="pattern-visual"><img alt="正常文档流、12栏轨道、跨6列和跨4列的组合对照" src="../assets/diagrams/p35.svg"/></div><div class="pattern-facts"><div><b>应用场景</b><p>企业网站的内容容器、跨列布局与模块组合。</p></div><div><b>设计与实现</b><p>正常文档流决定元素默认位置；Grid 为直接子项建立二维轨道。</p></div><div><b>注意事项</b><p>12 栏是设计约定，不是所有组件的强制规则。</p></div></div></div>
+<div class="slide-foot"><span>设计与技术知识 · 详细代码见知识详情</span><span>P35 / 60</span></div></section><section class="slide pattern-slide atlas-overview" data-title="视觉重心与信息层级" hidden="" id="p36">
+<div class="slide-head"><span class="eyebrow">06 / DESIGN PRINCIPLES</span><span>Visual Hierarchy</span></div>
+<div class="overview-layout"><h2>视觉重心与信息层级</h2><p class="pattern-lead">通过大小、位置、对比和留白表达内容优先级。</p><div class="pattern-visual"><img alt="视觉重心与信息层级 原创图解" src="../assets/diagrams/p36.svg"/></div><div class="pattern-facts"><div><b>应用场景</b><p>产品卖点、首页主行动、重点数据。</p></div><div><b>设计与实现</b><p>先写主要任务，再安排主标题与主行动。</p></div><div><b>注意事项</b><p>所有内容都强调就等于没有重点；颜色不能是唯一信号。</p></div></div></div>
+<div class="slide-foot"><span>设计与技术知识 · 详细代码见知识详情</span><span>P36 / 60</span></div></section><section class="slide pattern-slide" data-title="视觉浏览与阅读顺序" hidden="" id="p37">
+<div class="slide-head"><span class="eyebrow">06 / DESIGN PRINCIPLES</span><span>Scanning / Reading Order</span></div>
+<div class="pattern-content"><div class="pattern-visual"><img alt="视觉浏览与阅读顺序 原创图解" src="../assets/diagrams/p37.svg"/><p class="small">Scanning / Reading Order · 原创图解</p></div>
+<div class="pattern-copy"><h2>视觉浏览与阅读顺序</h2><p class="pattern-lead">F 型与 Z 型是可能的浏览模式，而非固定眼动规律。</p><div class="pattern-facts"><div><b>应用场景</b><p>文章、搜索结果、信息较少的落地页。</p></div><div><b>设计与实现</b><p>F 型常用于解释密集文字扫描，Z 型可作为简单页面构图参考。</p></div><div><b>注意事项</b><p>语言方向、内容和用户任务会改变浏览路径。</p></div></div></div></div>
+<div class="slide-foot"><span>设计与技术知识 · 详细代码见知识详情</span><span>P37 / 60</span></div></section><section class="slide pattern-slide" data-title="留白、间距与盒模型" hidden="" id="p38">
+<div class="slide-head"><span class="eyebrow">06 / DESIGN PRINCIPLES</span><span>Spacing / Box Model</span></div>
+<div class="pattern-content"><div class="pattern-visual"><img alt="留白、间距与盒模型 原创图解" src="../assets/diagrams/p38.svg"/><p class="small">Spacing / Box Model · 原创图解</p></div>
+<div class="pattern-copy"><h2>留白、间距与盒模型</h2><p class="pattern-lead">间距建立分组，盒模型决定实际占用尺寸。</p><div class="pattern-facts"><div><b>应用场景</b><p>统一组件内边距、模块间距、表单和卡片。</p></div><div><b>设计与实现</b><p>content-box 的 width 不包括 padding 和 border；border-box 包含二者，但均不包含 margin。</p></div><div><b>注意事项</b><p>固定高度容易截断长文；margin 折叠与 grid gap 行为不同。</p></div></div></div></div>
+<div class="slide-foot"><span>设计与技术知识 · 详细代码见知识详情</span><span>P38 / 60</span></div></section><section class="slide pattern-slide atlas-overview" data-title="图片比例与字体排版" hidden="" id="p39">
+<div class="slide-head"><span class="eyebrow">06 / DESIGN PRINCIPLES</span><span>Aspect Ratio / Typography</span></div>
+<div class="overview-layout"><h2>图片比例与字体排版</h2><p class="pattern-lead">稳定图片占位，建立标题、正文与辅助文字层级。</p><div class="pattern-visual"><img alt="图片比例与字体排版 原创图解" src="../assets/diagrams/p39.svg"/></div><div class="pattern-facts"><div><b>应用场景</b><p>产品卡片、博客特色图、横幅和技术文档。</p></div><div><b>设计与实现</b><p>图片 width/height 属性可提供初始比例，CSS aspect-ratio 可控制展示框。</p></div><div><b>注意事项</b><p>cover 会裁切；contain 可能留白；字号需支持缩放和长文本。</p></div></div></div>
+<div class="slide-foot"><span>设计与技术知识 · 详细代码见知识详情</span><span>P39 / 60</span></div></section><section class="slide pattern-slide atlas-overview" data-title="响应式布局六种策略" hidden="" id="p40">
+<div class="slide-head"><span class="eyebrow">07 / RESPONSIVE DESIGN</span><span>Responsive Reflow</span></div>
+<div class="overview-layout"><h2>响应式布局六种策略</h2><p class="pattern-lead">响应式不是整体缩小，而是重新分配内容空间。</p><div class="pattern-visual"><img alt="六种策略：列数变化、比例变化、方向变化、内容重组、抽屉收纳、横向滑动" src="../assets/diagrams/p40.svg"/></div><div class="pattern-facts"><div><b>应用场景</b><p>列数变化、流体缩放、堆叠、重组、抽屉、横滑。</p></div><div><b>设计与实现</b><p>先确定最小可用尺寸和任务优先级，再选择重排或横滑；导航收纳需要键盘与触摸操作。</p></div><div><b>注意事项</b><p>核心内容不可因设备而消失；视觉排序须尊重语义。</p></div></div></div>
+<div class="slide-foot"><span>设计与技术知识 · 详细代码见知识详情</span><span>P40 / 60</span></div></section><section class="slide pattern-slide" data-title="Mobile First 与断点" hidden="" id="p41">
+<div class="slide-head"><span class="eyebrow">07 / RESPONSIVE DESIGN</span><span>Mobile First / Breakpoints</span></div>
+<div class="pattern-content"><div class="pattern-visual"><img alt="Mobile First 与断点 原创图解" src="../assets/diagrams/p41.svg"/><p class="small">Mobile First / Breakpoints · 原创图解</p></div>
+<div class="pattern-copy"><h2>Mobile First 与断点</h2><p class="pattern-lead">从窄屏可用结构出发，在内容需要时增加断点。</p><div class="pattern-facts"><div><b>应用场景</b><p>产品分类、页面分栏、导航模式切换。</p></div><div><b>设计与实现</b><p>从一列开始，逐步增加可用列数。</p></div><div><b>注意事项</b><p>断点不是具体手机型号；浏览器缩放也会改变 CSS 视口。</p></div></div></div></div>
+<div class="slide-foot"><span>设计与技术知识 · 详细代码见知识详情</span><span>P41 / 60</span></div></section><section class="slide" data-title="组件级响应式" id="p42">
+<div class="slide-head">
+<span class="eyebrow">
+      07 / Responsive design
+     </span>
+<span class="small">
+      Container Queries
+     </span>
+</div>
+<div class="split">
+<div class="stack">
+<h2>
+       组件级响应式
+      </h2>
+<p>
+       同一个组件放在全宽内容区、侧边栏或弹窗内时，应根据自身可用空间重新布局。
+      </p>
+<pre class="code"><code>.preview {
+  container: product-preview / inline-size;
+}
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@container product-preview (min-width: 420px) {
+  .preview .product {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+}</code></pre>
+<div class="note">
+       拖动右侧滑块；实际 CSS 容器查询负责切换布局。
+      </div>
+</div>
+<div class="lab stack" data-responsive="">
+<label>
+       预览容器宽度
+       <output>
+        520px
+       </output>
+</label>
+<input aria-label="预览容器宽度" max="650" min="220" step="1" type="range" value="520"/>
+<div class="preview" style="width:520px">
+<article class="product">
+<div class="pic">
+         DECKING
+        </div>
+<div class="stack">
+<h3>
+          Composite Decking
+         </h3>
+<p>
+          自然木纹与户外应用。
+         </p>
+<span class="small">
+          产品展示示意
+         </span>
+</div>
+</article>
+</div>
+<p class="small" data-status="">
+</p>
+</div>
+</div>
+<div class="slide-foot">
+<span>
+      容器宽度 ≠ 浏览器宽度
+     </span>
+<span>P42 / 60</span>
+</div>
+</section>
+<section class="slide pattern-slide" data-title="流体尺寸与内在尺寸" hidden="" id="p43">
+<div class="slide-head"><span class="eyebrow">07 / RESPONSIVE DESIGN</span><span>Fluid / Intrinsic Sizing</span></div>
+<div class="pattern-content"><div class="pattern-visual"><img alt="流体尺寸与内在尺寸 原创图解" src="../assets/diagrams/p43.svg"/><p class="small">Fluid / Intrinsic Sizing · 原创图解</p></div>
+<div class="pattern-copy"><h2>流体尺寸与内在尺寸</h2><p class="pattern-lead">尺寸由可用空间、内容和上下限共同决定。</p><div class="pattern-facts"><div><b>应用场景</b><p>流体字号、自适应网格、长文本产品卡片。</p></div><div><b>设计与实现</b><p>min-content 是最小内在尺寸，max-content 是尽量不换行的尺寸。</p></div><div><b>注意事项</b><p>min-content 可能受长单词影响；仅用 vw 可能不利于文字缩放。</p></div></div></div></div>
+<div class="slide-foot"><span>设计与技术知识 · 详细代码见知识详情</span><span>P43 / 60</span></div></section><section class="slide pattern-slide" data-title="多语言与 RTL 布局" hidden="" id="p44">
+<div class="slide-head"><span class="eyebrow">07 / RESPONSIVE DESIGN</span><span>Logical Properties / RTL</span></div>
+<div class="pattern-content"><div class="pattern-visual"><img alt="多语言与 RTL 布局 原创图解" src="../assets/diagrams/p44.svg"/><p class="small">Logical Properties / RTL · 原创图解</p></div>
+<div class="pattern-copy"><h2>多语言与 RTL 布局</h2><p class="pattern-lead">使用逻辑方向属性适应书写方向，而非硬编码左右。</p><div class="pattern-facts"><div><b>应用场景</b><p>英文、法语、阿拉伯语及多语言 WordPress。</p></div><div><b>设计与实现</b><p>通过 HTML dir="rtl" 设置方向，结合 lang 声明语言。</p></div><div><b>注意事项</b><p>并非所有图标都应镜像；不要反转文本或改变产品图片。</p></div></div></div></div>
+<div class="slide-foot"><span>设计与技术知识 · 详细代码见知识详情</span><span>P44 / 60</span></div></section><section class="slide" data-title="Flexbox 与 Grid" id="p45">
+<div class="slide-head">
+<span class="eyebrow">
+      08 / Modern CSS
+     </span>
+<span class="small">
+      Layout primitives
+     </span>
+</div>
+<div class="stack">
+<h2>
+      Flexbox 与 CSS Grid
+     </h2>
+<div class="split">
+<div class="card">
+<h3>
+        Flexbox · 一维布局
+       </h3>
+<p>
+        适用于导航、按钮组、图文对齐。
+       </p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:#edf2f6;padding:20px;min-height:120px">
+<span style="background:#648ab5;padding:12px;color:white">
+         Logo
+        </span>
+<span style="background:#b5cbe4;padding:12px">
+         Nav
+        </span>
+<span style="background:#416583;padding:12px;color:white">
+         CTA
+        </span>
+</div>
+<pre class="code">display: flex;
+align-items: center;
+justify-content: space-between;</pre>
+</div>
+<div class="card">
+<h3>
+        Grid · 二维布局
+       </h3>
+<p>
+        适用于卡片、仪表盘和复杂区域。
+       </p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#edf2f6;padding:20px;min-height:120px">
+<div style="background:#648ab5;grid-row:span 2">
+</div>
+<div style="background:#b5cbe4">
+</div>
+<div style="background:#b5cbe4">
+</div>
+<div style="background:#dce8f4">
+</div>
+<div style="background:#648ab5">
+</div>
+</div>
+<pre class="code">display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 8px;</pre>
+</div>
+</div>
+</div>
+<div class="slide-foot">
+<span>
+      选择依据：内容关系，而非技术新旧
+     </span>
+<span>P45 / 60</span>
+</div>
+</section>
+<section class="slide pattern-slide" data-title="Subgrid 与跨卡片对齐" hidden="" id="p46">
+<div class="slide-head"><span class="eyebrow">08 / MODERN CSS</span><span>CSS Subgrid</span></div>
+<div class="pattern-content"><div class="pattern-visual"><img alt="Subgrid 与跨卡片对齐 原创图解" src="../assets/diagrams/p46.svg"/><p class="small">CSS Subgrid · 原创图解</p></div>
+<div class="pattern-copy"><h2>Subgrid 与跨卡片对齐</h2><p class="pattern-lead">子网格继承父网格轨道，让不同卡片的标题和按钮对齐。</p><div class="pattern-facts"><div><b>应用场景</b><p>产品比较、不同文案长度的等高卡片。</p></div><div><b>设计与实现</b><p>父容器建立列和自动行，每张卡跨三行，对应标题、正文、按钮。</p></div><div><b>注意事项</b><p>子网格只继承指定轴；旧浏览器应有普通网格回退。</p></div><p><a href="../examples/subgrid.html">打开完整可运行示例 ↗</a></p></div></div></div>
+<div class="slide-foot"><span>设计与技术知识 · 详细代码见知识详情</span><span>P46 / 60</span></div></section><section class="slide pattern-slide" data-title="CSS 变量与设计变量" hidden="" id="p47">
+<div class="slide-head"><span class="eyebrow">08 / MODERN CSS</span><span>Custom Properties / Tokens</span></div>
+<div class="pattern-content"><div class="pattern-visual"><img alt="CSS 变量与设计变量 原创图解" src="../assets/diagrams/p47.svg"/><p class="small">Custom Properties / Tokens · 原创图解</p></div>
+<div class="pattern-copy"><h2>CSS 变量与设计变量</h2><p class="pattern-lead">将颜色、间距、圆角等设计决策定义为可复用变量。</p><div class="pattern-facts"><div><b>应用场景</b><p>多品牌站点、WordPress 插件、统一组件库。</p></div><div><b>设计与实现</b><p>区分原始色值、语义变量与组件变量。</p></div><div><b>注意事项</b><p>全局变量易冲突；自定义属性默认继承，需考虑作用域。</p></div></div></div></div>
+<div class="slide-foot"><span>设计与技术知识 · 详细代码见知识详情</span><span>P47 / 60</span></div></section><section class="slide pattern-slide" data-title="现代选择器与层叠组织" hidden="" id="p48">
+<div class="slide-head"><span class="eyebrow">08 / MODERN CSS</span><span>Cascade / Layers / Selectors</span></div>
+<div class="pattern-content"><div class="pattern-visual"><img alt="现代选择器与层叠组织 原创图解" src="../assets/diagrams/p48.svg"/><p class="small">Cascade / Layers / Selectors · 原创图解</p></div>
+<div class="pattern-copy"><h2>现代选择器与层叠组织</h2><p class="pattern-lead">规则是否生效取决于来源、重要性、层、优先级和顺序。</p><div class="pattern-facts"><div><b>应用场景</b><p>主题与插件共存、响应式组件、状态选择器。</p></div><div><b>设计与实现</b><p>P42 的历史故障来自后加载的单列规则覆盖容器查询。</p></div><div><b>注意事项</b><p>非分层普通作者样式优先于分层普通样式；不要滥用 !important。</p></div></div></div></div>
+<div class="slide-foot"><span>设计与技术知识 · 详细代码见知识详情</span><span>P48 / 60</span></div></section><section class="slide pattern-slide" data-title="原生滚动与定位" hidden="" id="p49">
+<div class="slide-head"><span class="eyebrow">08 / MODERN CSS</span><span>Sticky / Snap / Anchor</span></div>
+<div class="pattern-content"><div class="pattern-visual"><img alt="原生滚动与定位 原创图解" src="../assets/diagrams/p49.svg"/><p class="small">Sticky / Snap / Anchor · 原创图解</p></div>
+<div class="pattern-copy"><h2>原生滚动与定位</h2><p class="pattern-lead">使用浏览器原生能力实现粘性、吸附和浮层定位。</p><div class="pattern-facts"><div><b>应用场景</b><p>技术目录、产品横滑、提示框。</p></div><div><b>设计与实现</b><p>sticky 需要指定 inset 并有足够滚动空间。</p></div><div><b>注意事项</b><p>祖先 overflow 会影响 sticky；z-index 不能跨层叠上下文任意比较。</p></div></div></div></div>
+<div class="slide-foot"><span>设计与技术知识 · 详细代码见知识详情</span><span>P49 / 60</span></div></section><section class="slide pattern-slide" data-title="动画与渐进增强" hidden="" id="p50">
+<div class="slide-head"><span class="eyebrow">08 / MODERN CSS</span><span>Motion / Progressive Enhancement</span></div>
+<div class="pattern-content"><div class="pattern-visual"><img alt="动画与渐进增强 原创图解" src="../assets/diagrams/p50.svg"/><p class="small">Motion / Progressive Enhancement · 原创图解</p></div>
+<div class="pattern-copy"><h2>动画与渐进增强</h2><p class="pattern-lead">先保证内容可用，再增加过渡、滚动驱动或视图切换。</p><div class="pattern-facts"><div><b>应用场景</b><p>状态切换、品牌叙事、局部视觉反馈。</p></div><div><b>设计与实现</b><p>优先 opacity 和 transform；使用 @supports 检测 CSS 新特性，JS 检测 document.startViewTransition。</p></div><div><b>注意事项</b><p>避免滚动劫持、强制动画与大量布局属性更新。</p></div></div></div></div>
+<div class="slide-foot"><span>设计与技术知识 · 详细代码见知识详情</span><span>P50 / 60</span></div></section><section class="slide pattern-slide atlas-overview" data-title="Atomic Design 原子设计" hidden="" id="p51"><div class="slide-head"><span class="eyebrow">09 / COMPONENT ENGINEERING</span><span>Atomic Design</span></div><div class="overview-layout"><h2>Atomic Design 原子设计</h2><p class="pattern-lead">从基础元素到真实页面，按职责组合而不是机械拆文件。</p><div class="pattern-visual"><img alt="Atomic Design 原子设计 原创图解" src="../assets/diagrams/p51.svg"/></div><div class="pattern-facts"><div><b>应用场景</b><p>按钮 → 搜索框 → 导航 → 页面模板 → 实际页面。</p></div><div><b>设计与实现</b><p>原子、分子、组织、模板、页面；保持组件的输入与输出清晰。</p></div><div><b>注意事项</b><p>层级是设计方法，不是强制目录结构。</p></div></div></div><div class="slide-foot"><span>工程化与商业应用 · 扩展知识见详情</span><span>P51 / 60</span></div></section><section class="slide pattern-slide" data-title="可复用组件架构" hidden="" id="p52"><div class="slide-head"><span class="eyebrow">09 / COMPONENT ENGINEERING</span><span>组件架构</span></div><div class="pattern-content"><div class="pattern-visual"><img alt="可复用组件架构 原创图解" src="../assets/diagrams/p52.svg"/><p class="small">组件架构 · 原创图解</p></div><div class="pattern-copy"><h2>可复用组件架构</h2><p class="pattern-lead">把结构、表现、行为与配置分离，形成可独立初始化的组件。</p><div class="pattern-facts"><div><b>应用场景</b><p>产品卡片、图文切换、图库、询盘组件。</p></div><div><b>设计与实现</b><p>语义 HTML + 作用域 CSS + init(root) + 配置对象。</p></div><div><b>注意事项</b><p>避免全局 ID、重复绑定事件；提供销毁机制。</p></div></div></div></div><div class="slide-foot"><span>工程化与商业应用 · 扩展知识见详情</span><span>P52 / 60</span></div></section><section class="slide pattern-slide" data-title="样式隔离与框架兼容" hidden="" id="p53"><div class="slide-head"><span class="eyebrow">09 / COMPONENT ENGINEERING</span><span>样式隔离</span></div><div class="pattern-content"><div class="pattern-visual"><img alt="样式隔离与框架兼容 原创图解" src="../assets/diagrams/p53.svg"/><p class="small">样式隔离 · 原创图解</p></div><div class="pattern-copy"><h2>样式隔离与框架兼容</h2><p class="pattern-lead">组件应能进入不同主题而不污染其他界面。</p><div class="pattern-facts"><div><b>应用场景</b><p>WordPress、Bootstrap v4/v5、同页多实例。</p></div><div><b>设计与实现</b><p>使用独立根类和有前缀的内部类；明确默认值与层叠顺序。</p></div><div><b>注意事项</b><p>根节点作用域不能阻止外部规则进入；实际引入框架测试。</p></div></div></div></div><div class="slide-foot"><span>工程化与商业应用 · 扩展知识见详情</span><span>P53 / 60</span></div></section><section class="slide pattern-slide atlas-overview" data-title="组件配置与数据驱动" hidden="" id="p54"><div class="slide-head"><span class="eyebrow">09 / COMPONENT ENGINEERING</span><span>数据与状态</span></div><div class="overview-layout"><h2>组件配置与数据驱动</h2><p class="pattern-lead">配置决定行为，数据承载业务，状态反映当前界面。</p><div class="pattern-visual"><img alt="组件配置与数据驱动 原创图解" src="../assets/diagrams/p54.svg"/></div><div class="pattern-facts"><div><b>应用场景</b><p>正常、加载、空数据、错误、选中、禁用。</p></div><div><b>设计与实现</b><p>校验 JSON，使用 textContent 输出文本，由明确的请求状态和条目状态驱动界面。</p></div><div><b>注意事项</b><p>不要把不可信 HTML 直接写入 innerHTML；处理失败与重复操作。</p></div></div></div><div class="slide-foot"><span>工程化与商业应用 · 扩展知识见详情</span><span>P54 / 60</span></div></section><section class="slide pattern-slide" data-title="组件质量与验收标准" hidden="" id="p55"><div class="slide-head"><span class="eyebrow">09 / COMPONENT ENGINEERING</span><span>质量与可访问性</span></div><div class="pattern-content"><div class="pattern-visual"><img alt="组件质量与验收标准 原创图解" src="../assets/diagrams/p55.svg"/><p class="small">质量与可访问性 · 原创图解</p></div><div class="pattern-copy"><h2>组件质量与验收标准</h2><p class="pattern-lead">正确显示只是起点，功能、性能和可访问性同样重要。</p><div class="pattern-facts"><div><b>应用场景</b><p>键盘、触屏、长文本、320px 窄屏、多实例。</p></div><div><b>设计与实现</b><p>检查焦点、对比度、布局偏移、资源大小与异常状态。</p></div><div><b>注意事项</b><p>自动化检查不能代替人工可访问性和真实设备验收。</p></div></div></div></div><div class="slide-foot"><span>工程化与商业应用 · 扩展知识见详情</span><span>P55 / 60</span></div></section><section class="slide pattern-slide atlas-overview" data-title="B2B 网站布局选择矩阵" hidden="" id="p56"><div class="slide-head"><span class="eyebrow">10 / BUSINESS APPLICATIONS</span><span>B2B 布局矩阵</span></div><div class="overview-layout"><h2>B2B 网站布局选择矩阵</h2><p class="pattern-lead">先确定采购任务，再选择信息结构和交互方式。</p><div class="pattern-visual"><img alt="B2B 网站布局选择矩阵 原创图解" src="../assets/diagrams/p56.svg"/></div><div class="pattern-facts"><div><b>应用场景</b><p>首页建立定位；列表支持发现；详情支持选型；联系页支持转化。</p></div><div><b>设计与实现</b><p>按任务选择首屏、卡片网格、侧栏、对比表格或表单。</p></div><div><b>注意事项</b><p>避免为视觉流行而牺牲信息清晰度。</p></div></div></div><div class="slide-foot"><span>工程化与商业应用 · 扩展知识见详情</span><span>P56 / 60</span></div></section><section class="slide visual-upgrade" data-title="商业官网综合案例" id="p57">
+<div class="slide-head">
+<span class="eyebrow">
+      10 / Business applications
+     </span>
+<span class="small">
+      B2B website concept
+     </span>
+</div>
+<div class="split business-study">
+<div class="mock site-preview">
+<div class="site-nav">
+<b>
+        FORM / OUTDOOR
+       </b>
+<span>
+        Products · Projects
+       </span>
+</div>
+<div class="site-hero arch-scene">
+<h3>
+        Build better.
+        <br/>
+        Live outdoors.
+       </h3>
+</div>
+<div>
+<b>
+        Explore collections
+       </b>
+<div class="case-trio case-business-trio"><div class="case-tile"><div aria-label="原创建筑场景插画" class="case-scene" role="img"></div><b>Decking</b></div><div class="case-tile"><div aria-label="原创建筑场景插画" class="case-scene detail" role="img"></div><b>Cladding</b></div><div class="case-tile"><div aria-label="原创建筑场景插画" class="case-scene cool" role="img"></div><b>Fencing</b></div></div>
+</div>
+<div>
+<b>
+        Material matters
+       </b>
+<div class="mock-bento">
+<span>
+         Technology
+        </span>
+<span>
+         Texture
+        </span>
+<span>
+         Installation
+        </span>
+</div>
+</div>
+<div class="site-project refined-project"><b>Project inspiration</b><div class="project-strip"><div aria-label="露台场景插画" class="case-scene warm" role="img"></div><div aria-label="庭院场景插画" class="case-scene cool" role="img"></div></div></div>
+<div class="mock-cta">
+       Request a quote
+      </div>
+</div>
+<div class="stack">
+<h2>
+       从布局组合到商业目标
+      </h2>
+<p>
+       根据采购决策路径组织首页，而不是堆叠视觉组件。
+      </p>
+<div class="business-steps">
+<div>
+<b>
+         Hero
+        </b>
+<span>
+         理解业务定位
+        </span>
+</div>
+<div>
+<b>
+         Card Grid
+        </b>
+<span>
+         查找产品系列
+        </span>
+</div>
+<div>
+<b>
+         Bento Grid
+        </b>
+<span>
+         识别产品优势
+        </span>
+</div>
+<div>
+<b>
+         Sticky / Hotspot
+        </b>
+<span>
+         理解技术与场景
+        </span>
+</div>
+<div>
+<b>
+         Masonry / Compare
+        </b>
+<span>
+         建立信任与比较
+        </span>
+</div>
+<div>
+<b>
+         CTA / Form
+        </b>
+<span>
+         发起询盘
+        </span>
+</div>
+</div>
+<a class="button" href="../examples/index.html">
+       查看独立概念案例 ↗
+      </a>
+</div>
+</div>
+<div class="slide-foot">
+<span>
+      原创概念图 · 非实际网页截图
+     </span>
+<span>P57 / 60</span>
+</div>
+</section>
+<section class="slide pattern-slide" data-title="SEO、GEO 与网页设计" hidden="" id="p58"><div class="slide-head"><span class="eyebrow">10 / BUSINESS APPLICATIONS</span><span>SEO / GEO</span></div><div class="pattern-content"><div class="pattern-visual"><img alt="SEO、GEO 与网页设计 原创图解" src="../assets/diagrams/p58.svg"/><p class="small">SEO / GEO · 原创图解</p></div><div class="pattern-copy"><h2>SEO、GEO 与网页设计</h2><p class="pattern-lead">布局承载内容；流行视觉形式本身不保证排名或 AI 引用。</p><div class="pattern-facts"><div><b>应用场景</b><p>产品、规格、FAQ、安装指南、案例。</p></div><div><b>设计与实现</b><p>采用语义 HTML、可抓取链接、真实表格、明确图片尺寸。</p></div><div><b>注意事项</b><p>核心内容无需点击后才能获取；结构化数据必须与可见内容一致。</p></div></div></div></div><div class="slide-foot"><span>工程化与商业应用 · 扩展知识见详情</span><span>P58 / 60</span></div></section><section class="slide pattern-slide atlas-overview" data-title="2027—2030 年发展趋势" hidden="" id="p59"><div class="slide-head"><span class="eyebrow">10 / BUSINESS APPLICATIONS</span><span>发展趋势</span></div><div class="overview-layout"><h2>2027—2030 年发展趋势</h2><p class="pattern-lead">预测：模块化、自适应、交互体验和智能辅助将持续融合。</p><div class="pattern-visual"><img alt="2027—2030 年发展趋势 原创图解" src="../assets/diagrams/p59.svg"/></div><div class="pattern-facts"><div><b>应用场景</b><p>组件级布局、产品可视化、语义搜索与对话入口。</p></div><div><b>设计与实现</b><p>先保证稳定内容和基础操作，再渐进增强。</p></div><div><b>注意事项</b><p>这是研究判断，不是市场份额统计；AI 功能需验证准确性与成本。</p></div></div></div><div class="slide-foot"><span>工程化与商业应用 · 扩展知识见详情</span><span>P59 / 60</span></div></section><section class="slide pattern-slide visual-style-slide" data-title="长期学习与开发路线" hidden="" id="p60"><div class="slide-head"><span class="eyebrow">10 / BUSINESS APPLICATIONS</span><span>Learning Roadmap</span></div><div class="case-style-layout"><h2>长期学习与开发路线</h2><p class="pattern-lead">从看懂布局到独立实现，再将成熟组件转化为商业技术资产。</p><div class="case-roadmap"><div><small>01</small><strong>理解设计</strong><span>原理与布局</span></div><div><small>02</small><strong>独立设计</strong><span>需求与线框</span></div><div><small>03</small><strong>代码实现</strong><span>HTML / CSS / JS</span></div><div><small>04</small><strong>测试沉淀</strong><span>组件与文档</span></div><div><small>05</small><strong>价值转化</strong><span>WordPress / 商业</span></div></div><div class="case-facts"><div><b>应用场景</b><p>设计研究 → HTML 模板 → WordPress 主题与插件 → 商业实践。</p></div><div><b>设计与实现</b><p>每次聚焦一个核心技术，保留测试、README 与迭代记录。</p></div><div><b>注意事项</b><p>避免重复造轮子；以真实问题和可维护性衡量成果。</p></div></div></div><div class="slide-foot"><span>工程化与商业应用 · 扩展知识见详情</span><span>P60 / 60</span></div></section></main>
+<nav aria-label="幻灯片导航" class="toolbar">
+<button id="prev">
+    ← 上一页
+   </button>
+<span aria-live="polite" id="counter">
+</span>
+<div aria-hidden="true" class="progress">
+<span id="progress">
+</span>
+</div>
+<button id="next">
+    下一页 →
+   </button>
+<button hidden="" id="visual-zoom" title="放大当前页面图解" type="button">放大图解</button><button id="print">
+    打印
+   </button>
+</nav>
+<dialog aria-labelledby="toc-title" class="drawer" id="toc">
+<div class="inside">
+<button aria-label="关闭目录" class="close">
+     关闭 ×
+    </button>
+<h2 id="toc-title">
+     样板目录
+    </h2>
+<p>
+     保留正式版页码；未制作页面不显示。
+    </p>
+<nav class="toc-list" id="toc-list">
+</nav>
+</div>
+</dialog>
+<dialog aria-labelledby="detail-title" class="drawer" id="detail">
+<div class="inside">
+<button aria-label="关闭详情" class="close">
+     关闭 ×
+    </button>
+<h2 id="detail-title">
+</h2>
+<div class="stack" id="detail-body">
+</div>
+<p aria-live="polite" class="small" id="copy-status">
+</p>
+</div>
+</dialog>
+<template id="detail-p01">
+<section>
+<h3>
+     核心原理与适用边界
+    </h3>
+<p>
+     本项目区分布局、组件、交互和视觉风格。2026—2030 是研究窗口，不代表经过量化验证的趋势预测。
+    </p>
+</section>
+<section>
+<h3>
+     项目范围
+    </h3><p>
+     本项目区分布局、组件、交互和视觉风格。2026—2030 是研究窗口，不代表经过量化验证的趋势预测。
+    </p>
+<p>
+<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">
+      扩展阅读（官方文档） ↗
+     </a>
+</p>
+</section>
+<section><h3>技术选型与实践</h3><p>
+     本项目区分布局、组件、交互和视觉风格。2026—2030 是研究窗口，不代表经过量化验证的趋势预测。
+    </p><h3>常见错误</h3><p>
+     本项目区分布局、组件、交互和视觉风格。2026—2030 是研究窗口，不代表经过量化验证的趋势预测。
+    </p><h3>验收任务</h3><p>
+     本项目区分布局、组件、交互和视觉风格。2026—2030 是研究窗口，不代表经过量化验证的趋势预测。
+    </p></section></template>
+<template id="detail-p05">
+<section>
+<h3>
+     核心原理与适用边界
+    </h3>
+<p>
+     建议先掌握布局基础和设计原理，再研究交互及现代 CSS。组件库保存成熟实现，知识库保存设计理由与学习实验，避免重复维护。
+    </p>
+</section>
+<section>
+<h3>
+     学习顺序
+    </h3><p>
+     建议先掌握布局基础和设计原理，再研究交互及现代 CSS。组件库保存成熟实现，知识库保存设计理由与学习实验，避免重复维护。
+    </p>
+<p>
+<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">
+      扩展阅读（官方文档） ↗
+     </a>
+</p>
+</section>
+<section><h3>技术选型与实践</h3><p>
+     建议先掌握布局基础和设计原理，再研究交互及现代 CSS。组件库保存成熟实现，知识库保存设计理由与学习实验，避免重复维护。
+    </p><h3>常见错误</h3><p>
+     建议先掌握布局基础和设计原理，再研究交互及现代 CSS。组件库保存成熟实现，知识库保存设计理由与学习实验，避免重复维护。
+    </p><h3>验收任务</h3><p>
+     建议先掌握布局基础和设计原理，再研究交互及现代 CSS。组件库保存成熟实现，知识库保存设计理由与学习实验，避免重复维护。
+    </p></section><section><h3>学习路径与复盘</h3><p>
+     建议先掌握布局基础和设计原理，再研究交互及现代 CSS。组件库保存成熟实现，知识库保存设计理由与学习实验，避免重复维护。
+    </p><p><a href="../docs/practical-exercises.html">专题学习指南 →</a></p></section></template>
+<template id="detail-p08">
+<section>
+<h3>
+     核心原理与适用边界
+    </h3>
+<p>
+     卡片适合内容结构相近的项目。避免整张卡片出现重复嵌套链接；长标题需要合理换行，图片预留比例，键盘焦点顺序保持与 DOM 一致。
+    </p>
+</section>
+<section>
+<h3>
+     选择依据
+    </h3><p>
+     卡片适合内容结构相近的项目。避免整张卡片出现重复嵌套链接；长标题需要合理换行，图片预留比例，键盘焦点顺序保持与 DOM 一致。
+    </p>
+<p>
+<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/repeat" rel="noopener noreferrer" target="_blank">
+      扩展阅读（官方文档） ↗
+     </a>
+</p>
+</section>
+<section><h3>技术选型与实践</h3><p>
+     卡片适合内容结构相近的项目。避免整张卡片出现重复嵌套链接；长标题需要合理换行，图片预留比例，键盘焦点顺序保持与 DOM 一致。
+    </p><h3>常见错误</h3><p>
+     卡片适合内容结构相近的项目。避免整张卡片出现重复嵌套链接；长标题需要合理换行，图片预留比例，键盘焦点顺序保持与 DOM 一致。
+    </p><h3>验收任务</h3><p>
+     卡片适合内容结构相近的项目。避免整张卡片出现重复嵌套链接；长标题需要合理换行，图片预留比例，键盘焦点顺序保持与 DOM 一致。
+    </p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/repeat" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p><p><a href="../playground/index.html">进入交互实验室 →</a></p></section><section><h3>自动轨道的实际计算</h3><p>
+     卡片适合内容结构相近的项目。避免整张卡片出现重复嵌套链接；长标题需要合理换行，图片预留比例，键盘焦点顺序保持与 DOM 一致。
+    </p><p><a href="../docs/css-sizing-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>
+     卡片适合内容结构相近的项目。避免整张卡片出现重复嵌套链接；长标题需要合理换行，图片预留比例，键盘焦点顺序保持与 DOM 一致。
+    </p><p>前置知识：<a href="#p35">P35</a> · <a href="#p38">P38</a> · <a href="#p43">P43</a> · <a href="#p45">P45</a></p><p>继续学习：<a href="#p12">P12</a> · <a href="#p46">P46</a></p><p><a href="../examples/grid-study.html">自动网格自测 →</a></p></section></template>
+<template id="detail-p12">
+<section>
+<h3>
+     核心原理与适用边界
+    </h3>
+<p>
+     Bento Grid 的价值是表达信息优先级。跨行跨列应服务内容，而非纯装饰。移动端先确定 DOM 顺序，避免视觉排序与键盘顺序不一致；长文案应允许网格增高。
+    </p>
+</section>
+<section>
+<h3>
+     跨行跨列
+    </h3><p>
+     Bento Grid 的价值是表达信息优先级。跨行跨列应服务内容，而非纯装饰。移动端先确定 DOM 顺序，避免视觉排序与键盘顺序不一致；长文案应允许网格增高。
+    </p>
+<p>
+<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" rel="noopener noreferrer" target="_blank">
+      扩展阅读（官方文档） ↗
+     </a>
+</p>
+</section>
+<pre class="code">.bento {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+.bento .big {
+    grid-column: span 2;
+    grid-row: span 2;
+}</pre>
+<section><h3>技术选型与实践</h3><p>
+     Bento Grid 的价值是表达信息优先级。跨行跨列应服务内容，而非纯装饰。移动端先确定 DOM 顺序，避免视觉排序与键盘顺序不一致；长文案应允许网格增高。
+    </p><h3>常见错误</h3><p>
+     Bento Grid 的价值是表达信息优先级。跨行跨列应服务内容，而非纯装饰。移动端先确定 DOM 顺序，避免视觉排序与键盘顺序不一致；长文案应允许网格增高。
+    </p><h3>验收任务</h3><p>
+     Bento Grid 的价值是表达信息优先级。跨行跨列应服务内容，而非纯装饰。移动端先确定 DOM 顺序，避免视觉排序与键盘顺序不一致；长文案应允许网格增高。
+    </p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/grid-column" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p><p><a href="../playground/index.html">进入交互实验室 →</a></p></section><section><h3>Bento 的信息预算</h3><p>
+     Bento Grid 的价值是表达信息优先级。跨行跨列应服务内容，而非纯装饰。移动端先确定 DOM 顺序，避免视觉排序与键盘顺序不一致；长文案应允许网格增高。
+    </p><p><a href="../docs/layout-selection-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>
+     Bento Grid 的价值是表达信息优先级。跨行跨列应服务内容，而非纯装饰。移动端先确定 DOM 顺序，避免视觉排序与键盘顺序不一致；长文案应允许网格增高。
+    </p><p>前置知识：<a href="#p08">P08</a> · <a href="#p35">P35</a> · <a href="#p36">P36</a></p></section></template>
+<template id="detail-p30">
+<section>
+<h3>
+     核心原理与适用边界
+    </h3>
+<p>
+     极简主义强调减少非必要元素；瑞士国际主义强调网格、清晰字体和客观信息表达。二者可以重叠，但不是同一概念。以下为原创风格示意，不是实际网站截图。
+    </p>
+</section>
+<section>
+<h3>
+     视觉比较
+    </h3><p>
+     极简主义强调减少非必要元素；瑞士国际主义强调网格、清晰字体和客观信息表达。二者可以重叠，但不是同一概念。以下为原创风格示意，不是实际网站截图。
+    </p>
+<p>
+<a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" rel="noopener noreferrer" target="_blank">
+      扩展阅读（官方文档） ↗
+     </a>
+</p>
+</section>
+<section><h3>技术选型与实践</h3><p>
+     极简主义强调减少非必要元素；瑞士国际主义强调网格、清晰字体和客观信息表达。二者可以重叠，但不是同一概念。以下为原创风格示意，不是实际网站截图。
+    </p><h3>常见错误</h3><p>
+     极简主义强调减少非必要元素；瑞士国际主义强调网格、清晰字体和客观信息表达。二者可以重叠，但不是同一概念。以下为原创风格示意，不是实际网站截图。
+    </p><h3>验收任务</h3><p>
+     极简主义强调减少非必要元素；瑞士国际主义强调网格、清晰字体和客观信息表达。二者可以重叠，但不是同一概念。以下为原创风格示意，不是实际网站截图。
+    </p></section><section><h3>极简不是删除信息</h3><p>
+     极简主义强调减少非必要元素；瑞士国际主义强调网格、清晰字体和客观信息表达。二者可以重叠，但不是同一概念。以下为原创风格示意，不是实际网站截图。
+    </p><p><a href="../docs/design-principles.html">专题学习指南 →</a></p></section></template>
+<template id="detail-p42">
+<section>
+<h3>
+     核心原理与适用边界
+    </h3>
+<p>
+     Container Queries 根据最近符合条件的祖先容器尺寸匹配，而非浏览器视口。此例先提供单列回退，再在容器宽度达到 420px 时切换双列；不支持该特性的浏览器仍可阅读。
+    </p>
+</section>
+<section>
+<h3>
+     技术回退
+    </h3><p>
+     Container Queries 根据最近符合条件的祖先容器尺寸匹配，而非浏览器视口。此例先提供单列回退，再在容器宽度达到 420px 时切换双列；不支持该特性的浏览器仍可阅读。
+    </p>
+<p>
+<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries" rel="noopener noreferrer" target="_blank">
+      扩展阅读（官方文档） ↗
+     </a>
+</p>
+</section>
+<section><h3>技术选型与实践</h3><p>
+     Container Queries 根据最近符合条件的祖先容器尺寸匹配，而非浏览器视口。此例先提供单列回退，再在容器宽度达到 420px 时切换双列；不支持该特性的浏览器仍可阅读。
+    </p><h3>常见错误</h3><p>
+     Container Queries 根据最近符合条件的祖先容器尺寸匹配，而非浏览器视口。此例先提供单列回退，再在容器宽度达到 420px 时切换双列；不支持该特性的浏览器仍可阅读。
+    </p><h3>验收任务</h3><p>
+     Container Queries 根据最近符合条件的祖先容器尺寸匹配，而非浏览器视口。此例先提供单列回退，再在容器宽度达到 420px 时切换双列；不支持该特性的浏览器仍可阅读。
+    </p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p><p><a href="../playground/index.html">进入交互实验室 →</a></p></section><section><h3>条件机制与测量</h3><p>
+     Container Queries 根据最近符合条件的祖先容器尺寸匹配，而非浏览器视口。此例先提供单列回退，再在容器宽度达到 420px 时切换双列；不支持该特性的浏览器仍可阅读。
+    </p><p><a href="../docs/css-sizing-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>
+     Container Queries 根据最近符合条件的祖先容器尺寸匹配，而非浏览器视口。此例先提供单列回退，再在容器宽度达到 420px 时切换双列；不支持该特性的浏览器仍可阅读。
+    </p><p>前置知识：<a href="#p38">P38</a> · <a href="#p43">P43</a> · <a href="#p45">P45</a></p><p>继续学习：<a href="#p48">P48</a> · <a href="#p52">P52</a></p></section></template>
+<template id="detail-p45">
+<section>
+<h3>
+     核心原理与适用边界
+    </h3>
+<p>
+     Flexbox 优先处理一个轴上的分布与对齐，也允许换行；Grid 适合协调行列和跨行跨列。两者互补，通常可在同一页面中嵌套使用。
+    </p>
+</section>
+<section>
+<h3>
+     技术选择
+    </h3><p>
+     Flexbox 优先处理一个轴上的分布与对齐，也允许换行；Grid 适合协调行列和跨行跨列。两者互补，通常可在同一页面中嵌套使用。
+    </p>
+<p>
+<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Relationship_of_grid_layout_with_other_layout_methods" rel="noopener noreferrer" target="_blank">
+      扩展阅读（官方文档） ↗
+     </a>
+</p>
+</section>
+<section><h3>技术选型与实践</h3><p>
+     Flexbox 优先处理一个轴上的分布与对齐，也允许换行；Grid 适合协调行列和跨行跨列。两者互补，通常可在同一页面中嵌套使用。
+    </p><h3>常见错误</h3><p>
+     Flexbox 优先处理一个轴上的分布与对齐，也允许换行；Grid 适合协调行列和跨行跨列。两者互补，通常可在同一页面中嵌套使用。
+    </p><h3>验收任务</h3><p>
+     Flexbox 优先处理一个轴上的分布与对齐，也允许换行；Grid 适合协调行列和跨行跨列。两者互补，通常可在同一页面中嵌套使用。
+    </p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p><p><a href="../playground/index.html">进入交互实验室 →</a></p></section><section><h3>选择 Flex 或 Grid</h3><p>
+     Flexbox 优先处理一个轴上的分布与对齐，也允许换行；Grid 适合协调行列和跨行跨列。两者互补，通常可在同一页面中嵌套使用。
+    </p><p><a href="../docs/layout-selection-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>
+     Flexbox 优先处理一个轴上的分布与对齐，也允许换行；Grid 适合协调行列和跨行跨列。两者互补，通常可在同一页面中嵌套使用。
+    </p><p>继续学习：<a href="#p46">P46</a> · <a href="#p42">P42</a></p></section></template>
+<template id="detail-p57">
+<section>
+<h3>
+     核心原理与适用边界
+    </h3>
+<p>
+     示意为 B2B 建材官网首页，不是真实品牌网站，也不包含经过验证的营销承诺。先明确客户任务：查找产品、核对规格、了解案例、发起询盘，再通过布局支持任务。
+    </p>
+</section>
+<section>
+<h3>
+     商业边界
+    </h3><p>
+     示意为 B2B 建材官网首页，不是真实品牌网站，也不包含经过验证的营销承诺。先明确客户任务：查找产品、核对规格、了解案例、发起询盘，再通过布局支持任务。
+    </p>
+<p>
+<a href="https://web.dev/learn/design/" rel="noopener noreferrer" target="_blank">
+      扩展阅读（官方文档） ↗
+     </a>
+</p>
+</section>
+<section><h3>技术选型与实践</h3><p>
+     示意为 B2B 建材官网首页，不是真实品牌网站，也不包含经过验证的营销承诺。先明确客户任务：查找产品、核对规格、了解案例、发起询盘，再通过布局支持任务。
+    </p><h3>常见错误</h3><p>
+     示意为 B2B 建材官网首页，不是真实品牌网站，也不包含经过验证的营销承诺。先明确客户任务：查找产品、核对规格、了解案例、发起询盘，再通过布局支持任务。
+    </p><h3>验收任务</h3><p>
+     示意为 B2B 建材官网首页，不是真实品牌网站，也不包含经过验证的营销承诺。先明确客户任务：查找产品、核对规格、了解案例、发起询盘，再通过布局支持任务。
+    </p></section><section><h3>从首页延伸到网站结构</h3><p>
+     示意为 B2B 建材官网首页，不是真实品牌网站，也不包含经过验证的营销承诺。先明确客户任务：查找产品、核对规格、了解案例、发起询盘，再通过布局支持任务。
+    </p><p><a href="../docs/b2b-website-design-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>
+     示意为 B2B 建材官网首页，不是真实品牌网站，也不包含经过验证的营销承诺。先明确客户任务：查找产品、核对规格、了解案例、发起询盘，再通过布局支持任务。
+    </p><p>前置知识：<a href="#p56">P56</a></p></section></template>
+<template id="detail-p02"><section><h3>设计原理</h3><p>布局技术从固定结构走向内容驱动与组件自适应。 表格 → 浮动 → Flexbox → Grid → 容器查询</p></section><section><h3>业务选型</h3><p>布局技术从固定结构走向内容驱动与组件自适应。 表格 → 浮动 → Flexbox → Grid → 容器查询</p></section><section><h3>开发建议</h3><p>布局技术从固定结构走向内容驱动与组件自适应。 表格 → 浮动 → Flexbox → Grid → 容器查询</p><h3>验收建议</h3><p>布局技术从固定结构走向内容驱动与组件自适应。 表格 → 浮动 → Flexbox → Grid → 容器查询</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>布局技术从固定结构走向内容驱动与组件自适应。 表格 → 浮动 → Flexbox → Grid → 容器查询</p><h3>常见错误</h3><p>布局技术从固定结构走向内容驱动与组件自适应。 表格 → 浮动 → Flexbox → Grid → 容器查询</p><h3>验收任务</h3><p>布局技术从固定结构走向内容驱动与组件自适应。 表格 → 浮动 → Flexbox → Grid → 容器查询</p></section></template><template id="detail-p03"><section><h3>设计原理</h3><p>先确定业务任务，再设计视觉、交互、组件与底层布局。 商业目标 / 视觉 / 交互 / 组件 / 布局</p></section><section><h3>业务选型</h3><p>先确定业务任务，再设计视觉、交互、组件与底层布局。 商业目标 / 视觉 / 交互 / 组件 / 布局</p></section><section><h3>开发建议</h3><p>先确定业务任务，再设计视觉、交互、组件与底层布局。 商业目标 / 视觉 / 交互 / 组件 / 布局</p><h3>验收建议</h3><p>先确定业务任务，再设计视觉、交互、组件与底层布局。 商业目标 / 视觉 / 交互 / 组件 / 布局</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>先确定业务任务，再设计视觉、交互、组件与底层布局。 商业目标 / 视觉 / 交互 / 组件 / 布局</p><h3>常见错误</h3><p>先确定业务任务，再设计视觉、交互、组件与底层布局。 商业目标 / 视觉 / 交互 / 组件 / 布局</p><h3>验收任务</h3><p>先确定业务任务，再设计视觉、交互、组件与底层布局。 商业目标 / 视觉 / 交互 / 组件 / 布局</p></section><section><h3>设计方法：从任务倒推结构</h3><p>先确定业务任务，再设计视觉、交互、组件与底层布局。 商业目标 / 视觉 / 交互 / 组件 / 布局</p><p><a href="../docs/design-principles.html">专题学习指南 →</a></p></section></template><template id="detail-p04"><section><h3>设计原理</h3><p>三个维度可以独立选择，组合成完整页面。 Grid 是布局；产品卡是组件；极简是视觉表达。</p></section><section><h3>业务选型</h3><p>三个维度可以独立选择，组合成完整页面。 Grid 是布局；产品卡是组件；极简是视觉表达。</p></section><section><h3>开发建议</h3><p>三个维度可以独立选择，组合成完整页面。 Grid 是布局；产品卡是组件；极简是视觉表达。</p><h3>验收建议</h3><p>三个维度可以独立选择，组合成完整页面。 Grid 是布局；产品卡是组件；极简是视觉表达。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>三个维度可以独立选择，组合成完整页面。 Grid 是布局；产品卡是组件；极简是视觉表达。</p><h3>常见错误</h3><p>三个维度可以独立选择，组合成完整页面。 Grid 是布局；产品卡是组件；极简是视觉表达。</p><h3>验收任务</h3><p>三个维度可以独立选择，组合成完整页面。 Grid 是布局；产品卡是组件；极简是视觉表达。</p></section><section><h3>区分层次与责任</h3><p>三个维度可以独立选择，组合成完整页面。 Grid 是布局；产品卡是组件；极简是视觉表达。</p><p><a href="../docs/design-principles.html">专题学习指南 →</a></p></section></template><template id="detail-p06"><section><h3>设计原理</h3><p>首屏建立业务定位，并引导下一步行动。 全宽视觉背景 + 内容容器 + 主标题 + CTA</p></section><section><h3>业务选型</h3><p>首屏建立业务定位，并引导下一步行动。 全宽视觉背景 + 内容容器 + 主标题 + CTA</p></section><section><h3>开发建议</h3><p>首屏建立业务定位，并引导下一步行动。 全宽视觉背景 + 内容容器 + 主标题 + CTA</p><h3>验收建议</h3><p>首屏建立业务定位，并引导下一步行动。 全宽视觉背景 + 内容容器 + 主标题 + CTA</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>首屏建立业务定位，并引导下一步行动。 全宽视觉背景 + 内容容器 + 主标题 + CTA</p><h3>常见错误</h3><p>首屏建立业务定位，并引导下一步行动。 全宽视觉背景 + 内容容器 + 主标题 + CTA</p><h3>验收任务</h3><p>首屏建立业务定位，并引导下一步行动。 全宽视觉背景 + 内容容器 + 主标题 + CTA</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p07"><section><h3>设计原理</h3><p>图文并重，用比例表达内容优先级。 两列，可按 1:1 或 3:2 分配。</p></section><section><h3>业务选型</h3><p>图文并重，用比例表达内容优先级。 两列，可按 1:1 或 3:2 分配。</p></section><section><h3>开发建议</h3><p>图文并重，用比例表达内容优先级。 两列，可按 1:1 或 3:2 分配。</p><h3>验收建议</h3><p>图文并重，用比例表达内容优先级。 两列，可按 1:1 或 3:2 分配。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>图文并重，用比例表达内容优先级。 两列，可按 1:1 或 3:2 分配。</p><h3>常见错误</h3><p>图文并重，用比例表达内容优先级。 两列，可按 1:1 或 3:2 分配。</p><h3>验收任务</h3><p>图文并重，用比例表达内容优先级。 两列，可按 1:1 或 3:2 分配。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p09"><section><h3>设计原理</h3><p>主内容保持中心地位，辅助导航或筛选分布两侧。 页头 + 左栏 + 主区 + 右栏 + 页脚。</p></section><section><h3>业务选型</h3><p>主内容保持中心地位，辅助导航或筛选分布两侧。 页头 + 左栏 + 主区 + 右栏 + 页脚。</p></section><section><h3>开发建议</h3><p>主内容保持中心地位，辅助导航或筛选分布两侧。 页头 + 左栏 + 主区 + 右栏 + 页脚。</p><h3>验收建议</h3><p>主内容保持中心地位，辅助导航或筛选分布两侧。 页头 + 左栏 + 主区 + 右栏 + 页脚。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>主内容保持中心地位，辅助导航或筛选分布两侧。 页头 + 左栏 + 主区 + 右栏 + 页脚。</p><h3>常见错误</h3><p>主内容保持中心地位，辅助导航或筛选分布两侧。 页头 + 左栏 + 主区 + 右栏 + 页脚。</p><h3>验收任务</h3><p>主内容保持中心地位，辅助导航或筛选分布两侧。 页头 + 左栏 + 主区 + 右栏 + 页脚。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p10"><section><h3>设计原理</h3><p>连续图文模块交替排列，形成阅读节奏。 图左文右 → 文左图右 → 图左文右。</p></section><section><h3>业务选型</h3><p>连续图文模块交替排列，形成阅读节奏。 图左文右 → 文左图右 → 图左文右。</p></section><section><h3>开发建议</h3><p>连续图文模块交替排列，形成阅读节奏。 图左文右 → 文左图右 → 图左文右。</p><h3>验收建议</h3><p>连续图文模块交替排列，形成阅读节奏。 图左文右 → 文左图右 → 图左文右。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>连续图文模块交替排列，形成阅读节奏。 图左文右 → 文左图右 → 图左文右。</p><h3>常见错误</h3><p>连续图文模块交替排列，形成阅读节奏。 图左文右 → 文左图右 → 图左文右。</p><h3>验收任务</h3><p>连续图文模块交替排列，形成阅读节奏。 图左文右 → 文左图右 → 图左文右。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/order" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p11"><section><h3>设计原理</h3><p>阅读型页面控制正文行长，文档型页面增加导航和目录。 单列正文 / 左导航 + 正文 + 右目录。</p></section><section><h3>业务选型</h3><p>阅读型页面控制正文行长，文档型页面增加导航和目录。 单列正文 / 左导航 + 正文 + 右目录。</p></section><section><h3>开发建议</h3><p>阅读型页面控制正文行长，文档型页面增加导航和目录。 单列正文 / 左导航 + 正文 + 右目录。</p><h3>验收建议</h3><p>阅读型页面控制正文行长，文档型页面增加导航和目录。 单列正文 / 左导航 + 正文 + 右目录。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>阅读型页面控制正文行长，文档型页面增加导航和目录。 单列正文 / 左导航 + 正文 + 右目录。</p><h3>常见错误</h3><p>阅读型页面控制正文行长，文档型页面增加导航和目录。 单列正文 / 左导航 + 正文 + 右目录。</p><h3>验收任务</h3><p>阅读型页面控制正文行长，文档型页面增加导航和目录。 单列正文 / 左导航 + 正文 + 右目录。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p13"><section><h3>设计原理</h3><p>适合不同高度的内容卡片，减少视觉空隙。 多列卡片，各列沿纵向排列。</p></section><section><h3>业务选型</h3><p>适合不同高度的内容卡片，减少视觉空隙。 多列卡片，各列沿纵向排列。</p></section><section><h3>开发建议</h3><p>适合不同高度的内容卡片，减少视觉空隙。 多列卡片，各列沿纵向排列。</p><h3>验收建议</h3><p>适合不同高度的内容卡片，减少视觉空隙。 多列卡片，各列沿纵向排列。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>适合不同高度的内容卡片，减少视觉空隙。 多列卡片，各列沿纵向排列。</p><h3>常见错误</h3><p>适合不同高度的内容卡片，减少视觉空隙。 多列卡片，各列沿纵向排列。</p><h3>验收任务</h3><p>适合不同高度的内容卡片，减少视觉空隙。 多列卡片，各列沿纵向排列。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Multicol_layout" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section><section><h3>四种布局机制</h3><p>适合不同高度的内容卡片，减少视觉空隙。 多列卡片，各列沿纵向排列。</p><p><a href="../docs/layout-selection-guide.html">专题学习指南 →</a></p></section><p><a href="../examples/masonry.html">四种实现对照 →</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_lanes">MDN Grid Lanes</a></p><section><h3>学习关联</h3><p>适合不同高度的内容卡片，减少视觉空隙。 多列卡片，各列沿纵向排列。</p><p>前置知识：<a href="#p08">P08</a> · <a href="#p37">P37</a></p><p>继续学习：<a href="#p56">P56</a></p></section></template><template id="detail-p14"><section><h3>设计原理</h3><p>利用非均等空间突出主要内容。 主视觉占较大区域，辅助内容错位排列。</p></section><section><h3>业务选型</h3><p>利用非均等空间突出主要内容。 主视觉占较大区域，辅助内容错位排列。</p></section><section><h3>开发建议</h3><p>利用非均等空间突出主要内容。 主视觉占较大区域，辅助内容错位排列。</p><h3>验收建议</h3><p>利用非均等空间突出主要内容。 主视觉占较大区域，辅助内容错位排列。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>利用非均等空间突出主要内容。 主视觉占较大区域，辅助内容错位排列。</p><h3>常见错误</h3><p>利用非均等空间突出主要内容。 主视觉占较大区域，辅助内容错位排列。</p><h3>验收任务</h3><p>利用非均等空间突出主要内容。 主视觉占较大区域，辅助内容错位排列。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p15"><section><h3>设计原理</h3><p>以主故事、次要故事与排版节奏组织信息。 主文章 + 次文章 + 栏线 + 标题层级。</p></section><section><h3>业务选型</h3><p>以主故事、次要故事与排版节奏组织信息。 主文章 + 次文章 + 栏线 + 标题层级。</p></section><section><h3>开发建议</h3><p>以主故事、次要故事与排版节奏组织信息。 主文章 + 次文章 + 栏线 + 标题层级。</p><h3>验收建议</h3><p>以主故事、次要故事与排版节奏组织信息。 主文章 + 次文章 + 栏线 + 标题层级。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>以主故事、次要故事与排版节奏组织信息。 主文章 + 次文章 + 栏线 + 标题层级。</p><h3>常见错误</h3><p>以主故事、次要故事与排版节奏组织信息。 主文章 + 次文章 + 栏线 + 标题层级。</p><h3>验收任务</h3><p>以主故事、次要故事与排版节奏组织信息。 主文章 + 次文章 + 栏线 + 标题层级。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p16"><section><h3>设计原理</h3><p>以文字作为视觉主体，而非装饰。 大标题 + 简短说明 + 小型辅助视觉。</p></section><section><h3>业务选型</h3><p>以文字作为视觉主体，而非装饰。 大标题 + 简短说明 + 小型辅助视觉。</p></section><section><h3>开发建议</h3><p>以文字作为视觉主体，而非装饰。 大标题 + 简短说明 + 小型辅助视觉。</p><h3>验收建议</h3><p>以文字作为视觉主体，而非装饰。 大标题 + 简短说明 + 小型辅助视觉。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>以文字作为视觉主体，而非装饰。 大标题 + 简短说明 + 小型辅助视觉。</p><h3>常见错误</h3><p>以文字作为视觉主体，而非装饰。 大标题 + 简短说明 + 小型辅助视觉。</p><h3>验收任务</h3><p>以文字作为视觉主体，而非装饰。 大标题 + 简短说明 + 小型辅助视觉。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p17"><section><h3>设计原理</h3><p>通过有控制的重叠建立空间层次。 主图 + 局部覆盖的说明卡片。</p></section><section><h3>业务选型</h3><p>通过有控制的重叠建立空间层次。 主图 + 局部覆盖的说明卡片。</p></section><section><h3>开发建议</h3><p>通过有控制的重叠建立空间层次。 主图 + 局部覆盖的说明卡片。</p><h3>验收建议</h3><p>通过有控制的重叠建立空间层次。 主图 + 局部覆盖的说明卡片。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>通过有控制的重叠建立空间层次。 主图 + 局部覆盖的说明卡片。</p><h3>常见错误</h3><p>通过有控制的重叠建立空间层次。 主图 + 局部覆盖的说明卡片。</p><h3>验收任务</h3><p>通过有控制的重叠建立空间层次。 主图 + 局部覆盖的说明卡片。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p18"><section><h3>设计原理</h3><p>固定一侧视觉，另一侧滚动讲解。 左侧 sticky 视觉 + 右侧连续内容。</p></section><section><h3>业务选型</h3><p>固定一侧视觉，另一侧滚动讲解。 左侧 sticky 视觉 + 右侧连续内容。</p></section><section><h3>开发建议</h3><p>固定一侧视觉，另一侧滚动讲解。 左侧 sticky 视觉 + 右侧连续内容。</p><h3>验收建议</h3><p>固定一侧视觉，另一侧滚动讲解。 左侧 sticky 视觉 + 右侧连续内容。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>固定一侧视觉，另一侧滚动讲解。 左侧 sticky 视觉 + 右侧连续内容。</p><h3>常见错误</h3><p>固定一侧视觉，另一侧滚动讲解。 左侧 sticky 视觉 + 右侧连续内容。</p><h3>验收任务</h3><p>固定一侧视觉，另一侧滚动讲解。 左侧 sticky 视觉 + 右侧连续内容。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section><section><h3>定位与滚动边界</h3><p>固定一侧视觉，另一侧滚动讲解。 左侧 sticky 视觉 + 右侧连续内容。</p><p><a href="../docs/css-sizing-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>固定一侧视觉，另一侧滚动讲解。 左侧 sticky 视觉 + 右侧连续内容。</p><p>前置知识：<a href="#p38">P38</a> · <a href="#p49">P49</a></p></section></template><template id="detail-p19"><section><h3>设计原理</h3><p>用连续章节组织故事，动效只是辅助。 章节 → 视觉变化 → 下一章节。</p></section><section><h3>业务选型</h3><p>用连续章节组织故事，动效只是辅助。 章节 → 视觉变化 → 下一章节。</p></section><section><h3>开发建议</h3><p>用连续章节组织故事，动效只是辅助。 章节 → 视觉变化 → 下一章节。</p><h3>验收建议</h3><p>用连续章节组织故事，动效只是辅助。 章节 → 视觉变化 → 下一章节。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>用连续章节组织故事，动效只是辅助。 章节 → 视觉变化 → 下一章节。</p><h3>常见错误</h3><p>用连续章节组织故事，动效只是辅助。 章节 → 视觉变化 → 下一章节。</p><h3>验收任务</h3><p>用连续章节组织故事，动效只是辅助。 章节 → 视觉变化 → 下一章节。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section><section><h3>叙事不是劫持滚动</h3><p>用连续章节组织故事，动效只是辅助。 章节 → 视觉变化 → 下一章节。</p><p><a href="../docs/layout-selection-guide.html">专题学习指南 →</a></p></section></template><template id="detail-p20"><section><h3>设计原理</h3><p>在有限空间展示同类内容并提示后续项目。 横向轨道 + 部分露出的下一项 + 导航。</p></section><section><h3>业务选型</h3><p>在有限空间展示同类内容并提示后续项目。 横向轨道 + 部分露出的下一项 + 导航。</p></section><section><h3>开发建议</h3><p>在有限空间展示同类内容并提示后续项目。 横向轨道 + 部分露出的下一项 + 导航。</p><h3>验收建议</h3><p>在有限空间展示同类内容并提示后续项目。 横向轨道 + 部分露出的下一项 + 导航。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>在有限空间展示同类内容并提示后续项目。 横向轨道 + 部分露出的下一项 + 导航。</p><h3>常见错误</h3><p>在有限空间展示同类内容并提示后续项目。 横向轨道 + 部分露出的下一项 + 导航。</p><h3>验收任务</h3><p>在有限空间展示同类内容并提示后续项目。 横向轨道 + 部分露出的下一项 + 导航。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_snap" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p21"><section><h3>设计原理</h3><p>一个选择状态驱动多个展示区域同步更新。 选项卡 + 主图 + 文案 + 相关产品。</p></section><section><h3>业务选型</h3><p>一个选择状态驱动多个展示区域同步更新。 选项卡 + 主图 + 文案 + 相关产品。</p></section><section><h3>开发建议</h3><p>一个选择状态驱动多个展示区域同步更新。 选项卡 + 主图 + 文案 + 相关产品。</p><h3>验收建议</h3><p>一个选择状态驱动多个展示区域同步更新。 选项卡 + 主图 + 文案 + 相关产品。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>一个选择状态驱动多个展示区域同步更新。 选项卡 + 主图 + 文案 + 相关产品。</p><h3>常见错误</h3><p>一个选择状态驱动多个展示区域同步更新。 选项卡 + 主图 + 文案 + 相关产品。</p><h3>验收任务</h3><p>一个选择状态驱动多个展示区域同步更新。 选项卡 + 主图 + 文案 + 相关产品。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tab_role" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p22"><section><h3>设计原理</h3><p>通过选项改变视觉预览，辅助客户理解规格。 主预览 + 材质/颜色选项 + 结果摘要。</p></section><section><h3>业务选型</h3><p>通过选项改变视觉预览，辅助客户理解规格。 主预览 + 材质/颜色选项 + 结果摘要。</p></section><section><h3>开发建议</h3><p>通过选项改变视觉预览，辅助客户理解规格。 主预览 + 材质/颜色选项 + 结果摘要。</p><h3>验收建议</h3><p>通过选项改变视觉预览，辅助客户理解规格。 主预览 + 材质/颜色选项 + 结果摘要。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>通过选项改变视觉预览，辅助客户理解规格。 主预览 + 材质/颜色选项 + 结果摘要。</p><h3>常见错误</h3><p>通过选项改变视觉预览，辅助客户理解规格。 主预览 + 材质/颜色选项 + 结果摘要。</p><h3>验收任务</h3><p>通过选项改变视觉预览，辅助客户理解规格。 主预览 + 材质/颜色选项 + 结果摘要。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section><section><h3>数据与状态契约</h3><p>通过选项改变视觉预览，辅助客户理解规格。 主预览 + 材质/颜色选项 + 结果摘要。</p><p><a href="../docs/component-development-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>通过选项改变视觉预览，辅助客户理解规格。 主预览 + 材质/颜色选项 + 结果摘要。</p><p>前置知识：<a href="#p52">P52</a> · <a href="#p54">P54</a></p><p>继续学习：<a href="#p54">P54</a></p></section></template><template id="detail-p23"><section><h3>设计原理</h3><p>保持视角一致，揭示同一场景的变化。 两幅对齐图片 + 可移动分割线。</p></section><section><h3>业务选型</h3><p>保持视角一致，揭示同一场景的变化。 两幅对齐图片 + 可移动分割线。</p></section><section><h3>开发建议</h3><p>保持视角一致，揭示同一场景的变化。 两幅对齐图片 + 可移动分割线。</p><h3>验收建议</h3><p>保持视角一致，揭示同一场景的变化。 两幅对齐图片 + 可移动分割线。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>保持视角一致，揭示同一场景的变化。 两幅对齐图片 + 可移动分割线。</p><h3>常见错误</h3><p>保持视角一致，揭示同一场景的变化。 两幅对齐图片 + 可移动分割线。</p><h3>验收任务</h3><p>保持视角一致，揭示同一场景的变化。 两幅对齐图片 + 可移动分割线。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p><p><a href="../playground/index.html">进入交互实验室 →</a></p></section></template><template id="detail-p24"><section><h3>设计原理</h3><p>在真实场景中定位相关产品或技术细节。 场景图 + 相对坐标热点 + 详情。</p></section><section><h3>业务选型</h3><p>在真实场景中定位相关产品或技术细节。 场景图 + 相对坐标热点 + 详情。</p></section><section><h3>开发建议</h3><p>在真实场景中定位相关产品或技术细节。 场景图 + 相对坐标热点 + 详情。</p><h3>验收建议</h3><p>在真实场景中定位相关产品或技术细节。 场景图 + 相对坐标热点 + 详情。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>在真实场景中定位相关产品或技术细节。 场景图 + 相对坐标热点 + 详情。</p><h3>常见错误</h3><p>在真实场景中定位相关产品或技术细节。 场景图 + 相对坐标热点 + 详情。</p><h3>验收任务</h3><p>在真实场景中定位相关产品或技术细节。 场景图 + 相对坐标热点 + 详情。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p25"><section><h3>设计原理</h3><p>将相同指标按行对齐，降低采购比较成本。 产品列 + 公共属性行 + 差异提示。</p></section><section><h3>业务选型</h3><p>将相同指标按行对齐，降低采购比较成本。 产品列 + 公共属性行 + 差异提示。</p></section><section><h3>开发建议</h3><p>将相同指标按行对齐，降低采购比较成本。 产品列 + 公共属性行 + 差异提示。</p><h3>验收建议</h3><p>将相同指标按行对齐，降低采购比较成本。 产品列 + 公共属性行 + 差异提示。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>将相同指标按行对齐，降低采购比较成本。 产品列 + 公共属性行 + 差异提示。</p><h3>常见错误</h3><p>将相同指标按行对齐，降低采购比较成本。 产品列 + 公共属性行 + 差异提示。</p><h3>验收任务</h3><p>将相同指标按行对齐，降低采购比较成本。 产品列 + 公共属性行 + 差异提示。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p26"><section><h3>设计原理</h3><p>将复杂任务拆解为可理解的小步骤。 进度 → 当前步骤 → 上下步与提交。</p></section><section><h3>业务选型</h3><p>将复杂任务拆解为可理解的小步骤。 进度 → 当前步骤 → 上下步与提交。</p></section><section><h3>开发建议</h3><p>将复杂任务拆解为可理解的小步骤。 进度 → 当前步骤 → 上下步与提交。</p><h3>验收建议</h3><p>将复杂任务拆解为可理解的小步骤。 进度 → 当前步骤 → 上下步与提交。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>将复杂任务拆解为可理解的小步骤。 进度 → 当前步骤 → 上下步与提交。</p><h3>常见错误</h3><p>将复杂任务拆解为可理解的小步骤。 进度 → 当前步骤 → 上下步与提交。</p><h3>验收任务</h3><p>将复杂任务拆解为可理解的小步骤。 进度 → 当前步骤 → 上下步与提交。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p27"><section><h3>设计原理</h3><p>让辅助操作容易发现，同时不打断主任务。 主内容 + 临时侧栏 / 固定底部操作区。</p></section><section><h3>业务选型</h3><p>让辅助操作容易发现，同时不打断主任务。 主内容 + 临时侧栏 / 固定底部操作区。</p></section><section><h3>开发建议</h3><p>让辅助操作容易发现，同时不打断主任务。 主内容 + 临时侧栏 / 固定底部操作区。</p><h3>验收建议</h3><p>让辅助操作容易发现，同时不打断主任务。 主内容 + 临时侧栏 / 固定底部操作区。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>让辅助操作容易发现，同时不打断主任务。 主内容 + 临时侧栏 / 固定底部操作区。</p><h3>常见错误</h3><p>让辅助操作容易发现，同时不打断主任务。 主内容 + 临时侧栏 / 固定底部操作区。</p><h3>验收任务</h3><p>让辅助操作容易发现，同时不打断主任务。 主内容 + 临时侧栏 / 固定底部操作区。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p28"><section><h3>设计原理</h3><p>仪表盘回答数据表现，看板回答任务进度。 指标卡和趋势图 / 按状态分列任务。</p></section><section><h3>业务选型</h3><p>仪表盘回答数据表现，看板回答任务进度。 指标卡和趋势图 / 按状态分列任务。</p></section><section><h3>开发建议</h3><p>仪表盘回答数据表现，看板回答任务进度。 指标卡和趋势图 / 按状态分列任务。</p><h3>验收建议</h3><p>仪表盘回答数据表现，看板回答任务进度。 指标卡和趋势图 / 按状态分列任务。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>仪表盘回答数据表现，看板回答任务进度。 指标卡和趋势图 / 按状态分列任务。</p><h3>常见错误</h3><p>仪表盘回答数据表现，看板回答任务进度。 指标卡和趋势图 / 按状态分列任务。</p><h3>验收任务</h3><p>仪表盘回答数据表现，看板回答任务进度。 指标卡和趋势图 / 按状态分列任务。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p29"><section><h3>设计原理</h3><p>时间轴表达先后关系，画布表达空间关系。 有序事件节点 / 自由定位的节点和连线。</p></section><section><h3>业务选型</h3><p>时间轴表达先后关系，画布表达空间关系。 有序事件节点 / 自由定位的节点和连线。</p></section><section><h3>开发建议</h3><p>时间轴表达先后关系，画布表达空间关系。 有序事件节点 / 自由定位的节点和连线。</p><h3>验收建议</h3><p>时间轴表达先后关系，画布表达空间关系。 有序事件节点 / 自由定位的节点和连线。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout" rel="noopener noreferrer" target="_blank">MDN CSS 布局基础</a></p></section><section><h3>技术选型与实践</h3><p>时间轴表达先后关系，画布表达空间关系。 有序事件节点 / 自由定位的节点和连线。</p><h3>常见错误</h3><p>时间轴表达先后关系，画布表达空间关系。 有序事件节点 / 自由定位的节点和连线。</p><h3>验收任务</h3><p>时间轴表达先后关系，画布表达空间关系。 有序事件节点 / 自由定位的节点和连线。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ol" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section></template><template id="detail-p31"><section><h3>核心原理</h3><p>场景视觉、克制的文字和精确排版共同建立品牌气质。</p></section><section><h3>实践建议</h3><p>场景视觉、克制的文字和精确排版共同建立品牌气质。</p><p>同一产品可采用大图短文的产品式表达，也可采用衬线标题和多栏故事的杂志式表达。先选内容，再选风格。</p><h3>核心 CSS 示例</h3><p>场景视觉、克制的文字和精确排版共同建立品牌气质。</p><p>同一产品可采用大图短文的产品式表达，也可采用衬线标题和多栏故事的杂志式表达。先选内容，再选风格。</p><pre class="code"><code>.story { display: grid;
+    gap: 2rem;
+}</code></pre><h3>验收与边界</h3><p>场景视觉、克制的文字和精确排版共同建立品牌气质。</p><p>同一产品可采用大图短文的产品式表达，也可采用衬线标题和多栏故事的杂志式表达。先选内容，再选风格。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" rel="noopener noreferrer" target="_blank">MDN CSS 参考</a></p></section><section><h3>技术选型与实践</h3><p>场景视觉、克制的文字和精确排版共同建立品牌气质。</p><p>同一产品可采用大图短文的产品式表达，也可采用衬线标题和多栏故事的杂志式表达。先选内容，再选风格。</p><h3>常见错误</h3><p>场景视觉、克制的文字和精确排版共同建立品牌气质。</p><p>同一产品可采用大图短文的产品式表达，也可采用衬线标题和多栏故事的杂志式表达。先选内容，再选风格。</p><h3>验收任务</h3><p>场景视觉、克制的文字和精确排版共同建立品牌气质。</p><p>同一产品可采用大图短文的产品式表达，也可采用衬线标题和多栏故事的杂志式表达。先选内容，再选风格。</p></section><section><h3>高端感的构成</h3><p>场景视觉、克制的文字和精确排版共同建立品牌气质。</p><p>同一产品可采用大图短文的产品式表达，也可采用衬线标题和多栏故事的杂志式表达。先选内容，再选风格。</p><p><a href="../docs/design-principles.html">专题学习指南 →</a></p></section></template><template id="detail-p32"><section><h3>核心原理</h3><p>材质、色彩与排版传递不同的业务定位。</p></section><section><h3>实践建议</h3><p>材质、色彩与排版传递不同的业务定位。</p><p>自然有机风采用温暖中性色和材质细节；工业风采用清晰网格、技术标注和高对比。两者可以共享同一 HTML 结构。</p><h3>核心 CSS 示例</h3><p>材质、色彩与排版传递不同的业务定位。</p><p>自然有机风采用温暖中性色和材质细节；工业风采用清晰网格、技术标注和高对比。两者可以共享同一 HTML 结构。</p><pre class="code"><code>.theme { color: var(--ink);
+    background: var(--surface);
+}</code></pre><h3>验收与边界</h3><p>材质、色彩与排版传递不同的业务定位。</p><p>自然有机风采用温暖中性色和材质细节；工业风采用清晰网格、技术标注和高对比。两者可以共享同一 HTML 结构。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" rel="noopener noreferrer" target="_blank">MDN CSS 参考</a></p></section><section><h3>技术选型与实践</h3><p>材质、色彩与排版传递不同的业务定位。</p><p>自然有机风采用温暖中性色和材质细节；工业风采用清晰网格、技术标注和高对比。两者可以共享同一 HTML 结构。</p><h3>常见错误</h3><p>材质、色彩与排版传递不同的业务定位。</p><p>自然有机风采用温暖中性色和材质细节；工业风采用清晰网格、技术标注和高对比。两者可以共享同一 HTML 结构。</p><h3>验收任务</h3><p>材质、色彩与排版传递不同的业务定位。</p><p>自然有机风采用温暖中性色和材质细节；工业风采用清晰网格、技术标注和高对比。两者可以共享同一 HTML 结构。</p></section><section><h3>材质与工业表达</h3><p>材质、色彩与排版传递不同的业务定位。</p><p>自然有机风采用温暖中性色和材质细节；工业风采用清晰网格、技术标注和高对比。两者可以共享同一 HTML 结构。</p><p><a href="../docs/design-principles.html">专题学习指南 →</a></p></section></template><template id="detail-p33"><section><h3>核心原理</h3><p>界面材质是辅助信息层级的手段，不是功能本身。</p></section><section><h3>实践建议</h3><p>界面材质是辅助信息层级的手段，不是功能本身。</p><p>先提供不透明背景，再用 @supports 增强 backdrop-filter。深色模式应同时设计前景色、边框和焦点状态。</p><h3>核心 CSS 示例</h3><p>界面材质是辅助信息层级的手段，不是功能本身。</p><p>先提供不透明背景，再用 @supports 增强 backdrop-filter。深色模式应同时设计前景色、边框和焦点状态。</p><pre class="code"><code>.panel { background: #fff;
+    border: 1px solid #cbd5e1;
+}</code></pre><h3>验收与边界</h3><p>界面材质是辅助信息层级的手段，不是功能本身。</p><p>先提供不透明背景，再用 @supports 增强 backdrop-filter。深色模式应同时设计前景色、边框和焦点状态。</p></section><section><h3>技术选型与实践</h3><p>界面材质是辅助信息层级的手段，不是功能本身。</p><p>先提供不透明背景，再用 @supports 增强 backdrop-filter。深色模式应同时设计前景色、边框和焦点状态。</p><h3>常见错误</h3><p>界面材质是辅助信息层级的手段，不是功能本身。</p><p>先提供不透明背景，再用 @supports 增强 backdrop-filter。深色模式应同时设计前景色、边框和焦点状态。</p><h3>验收任务</h3><p>界面材质是辅助信息层级的手段，不是功能本身。</p><p>先提供不透明背景，再用 @supports 增强 backdrop-filter。深色模式应同时设计前景色、边框和焦点状态。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section><section><h3>数字风格的可访问边界</h3><p>界面材质是辅助信息层级的手段，不是功能本身。</p><p>先提供不透明背景，再用 @supports 增强 backdrop-filter。深色模式应同时设计前景色、边框和焦点状态。</p><p><a href="../docs/design-principles.html">专题学习指南 →</a></p></section></template><template id="detail-p34"><section><h3>核心原理</h3><p>强烈图形、复古语言或空间层次能够形成识别度。</p></section><section><h3>实践建议</h3><p>强烈图形、复古语言或空间层次能够形成识别度。</p><p>新粗野主义强调硬边和对比；复古风借用历史视觉符号；空间设计通过深度和视差表达关系。核心内容需保留普通 HTML。</p><h3>核心 CSS 示例</h3><p>强烈图形、复古语言或空间层次能够形成识别度。</p><p>新粗野主义强调硬边和对比；复古风借用历史视觉符号；空间设计通过深度和视差表达关系。核心内容需保留普通 HTML。</p><pre class="code"><code>@media (prefers-reduced-motion: reduce) { .scene { animation: none;
+}
+}</code></pre><h3>验收与边界</h3><p>强烈图形、复古语言或空间层次能够形成识别度。</p><p>新粗野主义强调硬边和对比；复古风借用历史视觉符号；空间设计通过深度和视差表达关系。核心内容需保留普通 HTML。</p></section><section><h3>技术选型与实践</h3><p>强烈图形、复古语言或空间层次能够形成识别度。</p><p>新粗野主义强调硬边和对比；复古风借用历史视觉符号；空间设计通过深度和视差表达关系。核心内容需保留普通 HTML。</p><h3>常见错误</h3><p>强烈图形、复古语言或空间层次能够形成识别度。</p><p>新粗野主义强调硬边和对比；复古风借用历史视觉符号；空间设计通过深度和视差表达关系。核心内容需保留普通 HTML。</p><h3>验收任务</h3><p>强烈图形、复古语言或空间层次能够形成识别度。</p><p>新粗野主义强调硬边和对比；复古风借用历史视觉符号；空间设计通过深度和视差表达关系。核心内容需保留普通 HTML。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section><section><h3>风格与交互技术分离</h3><p>强烈图形、复古语言或空间层次能够形成识别度。</p><p>新粗野主义强调硬边和对比；复古风借用历史视觉符号；空间设计通过深度和视差表达关系。核心内容需保留普通 HTML。</p><p><a href="../docs/design-principles.html">专题学习指南 →</a></p></section></template><template id="detail-p35"><section><h3>核心原理</h3><p>先理解普通块级与行内排版，再使用网格建立对齐关系。</p></section><section><h3>实践建议</h3><p>先理解普通块级与行内排版，再使用网格建立对齐关系。</p><p>正常文档流决定元素默认位置；Grid 为直接子项建立二维轨道。跨 6 栏可用 grid-column: span 6，窄屏应恢复合适列数。</p><h3>核心 CSS 示例</h3><p>先理解普通块级与行内排版，再使用网格建立对齐关系。</p><p>正常文档流决定元素默认位置；Grid 为直接子项建立二维轨道。跨 6 栏可用 grid-column: span 6，窄屏应恢复合适列数。</p><pre class="code"><code>.grid { display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+}</code></pre><h3>验收与边界</h3><p>先理解普通块级与行内排版，再使用网格建立对齐关系。</p><p>正常文档流决定元素默认位置；Grid 为直接子项建立二维轨道。跨 6 栏可用 grid-column: span 6，窄屏应恢复合适列数。</p></section><section><h3>技术选型与实践</h3><p>先理解普通块级与行内排版，再使用网格建立对齐关系。</p><p>正常文档流决定元素默认位置；Grid 为直接子项建立二维轨道。跨 6 栏可用 grid-column: span 6，窄屏应恢复合适列数。</p><h3>常见错误</h3><p>先理解普通块级与行内排版，再使用网格建立对齐关系。</p><p>正常文档流决定元素默认位置；Grid 为直接子项建立二维轨道。跨 6 栏可用 grid-column: span 6，窄屏应恢复合适列数。</p><h3>验收任务</h3><p>先理解普通块级与行内排版，再使用网格建立对齐关系。</p><p>正常文档流决定元素默认位置；Grid 为直接子项建立二维轨道。跨 6 栏可用 grid-column: span 6，窄屏应恢复合适列数。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display/Flow_layout" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section><section><h3>网格如何分配空间</h3><p>先理解普通块级与行内排版，再使用网格建立对齐关系。</p><p>正常文档流决定元素默认位置；Grid 为直接子项建立二维轨道。跨 6 栏可用 grid-column: span 6，窄屏应恢复合适列数。</p><p><a href="../docs/css-sizing-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>先理解普通块级与行内排版，再使用网格建立对齐关系。</p><p>正常文档流决定元素默认位置；Grid 为直接子项建立二维轨道。跨 6 栏可用 grid-column: span 6，窄屏应恢复合适列数。</p><p>前置知识：<a href="#p03">P03</a></p><p>继续学习：<a href="#p38">P38</a> · <a href="#p45">P45</a></p></section></template><template id="detail-p36"><section><h3>核心原理</h3><p>通过大小、位置、对比和留白表达内容优先级。</p></section><section><h3>实践建议</h3><p>通过大小、位置、对比和留白表达内容优先级。</p><p>先写主要任务，再安排主标题与主行动。用相同内容比较等权网格和主次网格，测试用户能否快速找到关键入口。</p><h3>核心 CSS 示例</h3><p>通过大小、位置、对比和留白表达内容优先级。</p><p>先写主要任务，再安排主标题与主行动。用相同内容比较等权网格和主次网格，测试用户能否快速找到关键入口。</p><pre class="code"><code>.primary { grid-column: span 2;
+}</code></pre><h3>验收与边界</h3><p>通过大小、位置、对比和留白表达内容优先级。</p><p>先写主要任务，再安排主标题与主行动。用相同内容比较等权网格和主次网格，测试用户能否快速找到关键入口。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" rel="noopener noreferrer" target="_blank">MDN CSS 参考</a></p></section><section><h3>技术选型与实践</h3><p>通过大小、位置、对比和留白表达内容优先级。</p><p>先写主要任务，再安排主标题与主行动。用相同内容比较等权网格和主次网格，测试用户能否快速找到关键入口。</p><h3>常见错误</h3><p>通过大小、位置、对比和留白表达内容优先级。</p><p>先写主要任务，再安排主标题与主行动。用相同内容比较等权网格和主次网格，测试用户能否快速找到关键入口。</p><h3>验收任务</h3><p>通过大小、位置、对比和留白表达内容优先级。</p><p>先写主要任务，再安排主标题与主行动。用相同内容比较等权网格和主次网格，测试用户能否快速找到关键入口。</p><h3>格式塔设计原则</h3><p>通过大小、位置、对比和留白表达内容优先级。</p><p>先写主要任务，再安排主标题与主行动。用相同内容比较等权网格和主次网格，测试用户能否快速找到关键入口。</p></section><section><h3>对比、重复、对齐、接近</h3><p>通过大小、位置、对比和留白表达内容优先级。</p><p>先写主要任务，再安排主标题与主行动。用相同内容比较等权网格和主次网格，测试用户能否快速找到关键入口。</p><p><a href="../docs/design-principles.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>通过大小、位置、对比和留白表达内容优先级。</p><p>先写主要任务，再安排主标题与主行动。用相同内容比较等权网格和主次网格，测试用户能否快速找到关键入口。</p><p>前置知识：<a href="#p35">P35</a></p></section></template><template id="detail-p37"><section><h3>核心原理</h3><p>F 型与 Z 型是可能的浏览模式，而非固定眼动规律。</p></section><section><h3>实践建议</h3><p>F 型与 Z 型是可能的浏览模式，而非固定眼动规律。</p><p>F 型常用于解释密集文字扫描，Z 型可作为简单页面构图参考。不要用 CSS order 改变逻辑阅读顺序；键盘焦点应与任务顺序一致。</p><h3>核心 CSS 示例</h3><p>F 型与 Z 型是可能的浏览模式，而非固定眼动规律。</p><p>F 型常用于解释密集文字扫描，Z 型可作为简单页面构图参考。不要用 CSS order 改变逻辑阅读顺序；键盘焦点应与任务顺序一致。</p><pre class="code"><code>.actions { display: flex; gap: 12px; }
+/* 反例：用 order:-1 移动最后一个按钮，
+   视觉顺序可能与 Tab 顺序不一致。 */</code></pre><h3>验收与边界</h3><p>F 型与 Z 型是可能的浏览模式，而非固定眼动规律。</p><p>F 型常用于解释密集文字扫描，Z 型可作为简单页面构图参考。不要用 CSS order 改变逻辑阅读顺序；键盘焦点应与任务顺序一致。</p></section><section><h3>技术选型与实践</h3><p>F 型与 Z 型是可能的浏览模式，而非固定眼动规律。</p><p>F 型常用于解释密集文字扫描，Z 型可作为简单页面构图参考。不要用 CSS order 改变逻辑阅读顺序；键盘焦点应与任务顺序一致。</p><h3>常见错误</h3><p>F 型与 Z 型是可能的浏览模式，而非固定眼动规律。</p><p>F 型常用于解释密集文字扫描，Z 型可作为简单页面构图参考。不要用 CSS order 改变逻辑阅读顺序；键盘焦点应与任务顺序一致。</p><h3>验收任务</h3><p>F 型与 Z 型是可能的浏览模式，而非固定眼动规律。</p><p>F 型常用于解释密集文字扫描，Z 型可作为简单页面构图参考。不要用 CSS order 改变逻辑阅读顺序；键盘焦点应与任务顺序一致。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/order" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section><section><h3>阅读顺序优先</h3><p>F 型与 Z 型是可能的浏览模式，而非固定眼动规律。</p><p>F 型常用于解释密集文字扫描，Z 型可作为简单页面构图参考。不要用 CSS order 改变逻辑阅读顺序；键盘焦点应与任务顺序一致。</p><p><a href="../docs/design-principles.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>F 型与 Z 型是可能的浏览模式，而非固定眼动规律。</p><p>F 型常用于解释密集文字扫描，Z 型可作为简单页面构图参考。不要用 CSS order 改变逻辑阅读顺序；键盘焦点应与任务顺序一致。</p><p><a href="../examples/responsive-strategies.html#order">阅读顺序对照 →</a></p></section></template><template id="detail-p38"><section><h3>核心原理</h3><p>间距建立分组，盒模型决定实际占用尺寸。</p></section><section><h3>实践建议</h3><p>间距建立分组，盒模型决定实际占用尺寸。</p><p>content-box 的 width 不包括 padding 和 border；border-box 包含二者，但均不包含 margin。使用统一间距变量，按内容密度调整。</p><h3>核心 CSS 示例</h3><p>间距建立分组，盒模型决定实际占用尺寸。</p><p>content-box 的 width 不包括 padding 和 border；border-box 包含二者，但均不包含 margin。使用统一间距变量，按内容密度调整。</p><pre class="code"><code>.card { box-sizing: border-box;
+    padding: 16px;
+    border: 1px solid;
+}</code></pre><h3>验收与边界</h3><p>间距建立分组，盒模型决定实际占用尺寸。</p><p>content-box 的 width 不包括 padding 和 border；border-box 包含二者，但均不包含 margin。使用统一间距变量，按内容密度调整。</p></section><section><h3>技术选型与实践</h3><p>间距建立分组，盒模型决定实际占用尺寸。</p><p>content-box 的 width 不包括 padding 和 border；border-box 包含二者，但均不包含 margin。使用统一间距变量，按内容密度调整。</p><h3>常见错误</h3><p>间距建立分组，盒模型决定实际占用尺寸。</p><p>content-box 的 width 不包括 padding 和 border；border-box 包含二者，但均不包含 margin。使用统一间距变量，按内容密度调整。</p><h3>验收任务</h3><p>间距建立分组，盒模型决定实际占用尺寸。</p><p>content-box 的 width 不包括 padding 和 border；border-box 包含二者，但均不包含 margin。使用统一间距变量，按内容密度调整。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p><p><a href="../examples/box-model.html">打开完整可运行示例 →</a></p></section><section><h3>间距与盒模型</h3><p>间距建立分组，盒模型决定实际占用尺寸。</p><p>content-box 的 width 不包括 padding 和 border；border-box 包含二者，但均不包含 margin。使用统一间距变量，按内容密度调整。</p><p><a href="../docs/css-sizing-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>间距建立分组，盒模型决定实际占用尺寸。</p><p>content-box 的 width 不包括 padding 和 border；border-box 包含二者，但均不包含 margin。使用统一间距变量，按内容密度调整。</p><p>前置知识：<a href="#p35">P35</a></p><p>继续学习：<a href="#p43">P43</a> · <a href="#p42">P42</a></p></section></template><template id="detail-p39"><section><h3>核心原理</h3><p>稳定图片占位，建立标题、正文与辅助文字层级。</p></section><section><h3>实践建议</h3><p>稳定图片占位，建立标题、正文与辅助文字层级。</p><p>图片 width/height 属性可提供初始比例，CSS aspect-ratio 可控制展示框。正文行长按语言调整；不要固定文本区域高度。</p><h3>核心 CSS 示例</h3><p>稳定图片占位，建立标题、正文与辅助文字层级。</p><p>图片 width/height 属性可提供初始比例，CSS aspect-ratio 可控制展示框。正文行长按语言调整；不要固定文本区域高度。</p><pre class="code"><code>.media { aspect-ratio: 16 / 9;
+} .media img { width: 100%;
+    height: 100%;
+    object-fit: cover;
+}</code></pre><h3>验收与边界</h3><p>稳定图片占位，建立标题、正文与辅助文字层级。</p><p>图片 width/height 属性可提供初始比例，CSS aspect-ratio 可控制展示框。正文行长按语言调整；不要固定文本区域高度。</p></section><section><h3>技术选型与实践</h3><p>稳定图片占位，建立标题、正文与辅助文字层级。</p><p>图片 width/height 属性可提供初始比例，CSS aspect-ratio 可控制展示框。正文行长按语言调整；不要固定文本区域高度。</p><h3>常见错误</h3><p>稳定图片占位，建立标题、正文与辅助文字层级。</p><p>图片 width/height 属性可提供初始比例，CSS aspect-ratio 可控制展示框。正文行长按语言调整；不要固定文本区域高度。</p><h3>验收任务</h3><p>稳定图片占位，建立标题、正文与辅助文字层级。</p><p>图片 width/height 属性可提供初始比例，CSS aspect-ratio 可控制展示框。正文行长按语言调整；不要固定文本区域高度。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p><p><a href="../playground/index.html">进入交互实验室 →</a></p></section><section><h3>比例、裁切与文本</h3><p>稳定图片占位，建立标题、正文与辅助文字层级。</p><p>图片 width/height 属性可提供初始比例，CSS aspect-ratio 可控制展示框。正文行长按语言调整；不要固定文本区域高度。</p><p><a href="../docs/css-sizing-guide.html">专题学习指南 →</a></p></section></template><template id="detail-p40"><section><h3>核心原理</h3><p>响应式不是整体缩小，而是重新分配内容空间。</p></section><section><h3>实践建议</h3><p>响应式不是整体缩小，而是重新分配内容空间。</p><p>先确定最小可用尺寸和任务优先级，再选择重排或横滑；导航收纳需要键盘与触摸操作。</p><h3>核心 CSS 示例</h3><p>响应式不是整体缩小，而是重新分配内容空间。</p><p>先确定最小可用尺寸和任务优先级，再选择重排或横滑；导航收纳需要键盘与触摸操作。</p><pre class="code"><code>.cards { display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}</code></pre><h3>验收与边界</h3><p>响应式不是整体缩小，而是重新分配内容空间。</p><p>先确定最小可用尺寸和任务优先级，再选择重排或横滑；导航收纳需要键盘与触摸操作。</p></section><section><h3>技术选型与实践</h3><p>响应式不是整体缩小，而是重新分配内容空间。</p><p>先确定最小可用尺寸和任务优先级，再选择重排或横滑；导航收纳需要键盘与触摸操作。</p><h3>常见错误</h3><p>响应式不是整体缩小，而是重新分配内容空间。</p><p>先确定最小可用尺寸和任务优先级，再选择重排或横滑；导航收纳需要键盘与触摸操作。</p><h3>验收任务</h3><p>响应式不是整体缩小，而是重新分配内容空间。</p><p>先确定最小可用尺寸和任务优先级，再选择重排或横滑；导航收纳需要键盘与触摸操作。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section><section><h3>六种策略分别解决什么问题</h3><p>响应式不是整体缩小，而是重新分配内容空间。</p><p>先确定最小可用尺寸和任务优先级，再选择重排或横滑；导航收纳需要键盘与触摸操作。</p><p><a href="../docs/layout-selection-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>响应式不是整体缩小，而是重新分配内容空间。</p><p>先确定最小可用尺寸和任务优先级，再选择重排或横滑；导航收纳需要键盘与触摸操作。</p><p>前置知识：<a href="#p38">P38</a> · <a href="#p43">P43</a> · <a href="#p45">P45</a></p><p><a href="../examples/responsive-strategies.html">六种响应式策略完整示例 →</a></p></section></template><template id="detail-p41"><section><h3>核心原理</h3><p>从窄屏可用结构出发，在内容需要时增加断点。</p></section><section><h3>实践建议</h3><p>从窄屏可用结构出发，在内容需要时增加断点。</p><p>从一列开始，逐步增加可用列数。通过长文、多语言及缩放测试决定断点；组件内部优先考虑容器查询。</p><h3>核心 CSS 示例</h3><p>从窄屏可用结构出发，在内容需要时增加断点。</p><p>从一列开始，逐步增加可用列数。通过长文、多语言及缩放测试决定断点；组件内部优先考虑容器查询。</p><pre class="code"><code>.layout { display: grid;
+    gap: 16px;
+} @media (min-width: 48rem) { .layout { grid-template-columns: 1fr 1fr;
+}
+}</code></pre><h3>验收与边界</h3><p>从窄屏可用结构出发，在内容需要时增加断点。</p><p>从一列开始，逐步增加可用列数。通过长文、多语言及缩放测试决定断点；组件内部优先考虑容器查询。</p></section><section><h3>技术选型与实践</h3><p>从窄屏可用结构出发，在内容需要时增加断点。</p><p>从一列开始，逐步增加可用列数。通过长文、多语言及缩放测试决定断点；组件内部优先考虑容器查询。</p><h3>常见错误</h3><p>从窄屏可用结构出发，在内容需要时增加断点。</p><p>从一列开始，逐步增加可用列数。通过长文、多语言及缩放测试决定断点；组件内部优先考虑容器查询。</p><h3>验收任务</h3><p>从窄屏可用结构出发，在内容需要时增加断点。</p><p>从一列开始，逐步增加可用列数。通过长文、多语言及缩放测试决定断点；组件内部优先考虑容器查询。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section><section><h3>内容驱动断点</h3><p>从窄屏可用结构出发，在内容需要时增加断点。</p><p>从一列开始，逐步增加可用列数。通过长文、多语言及缩放测试决定断点；组件内部优先考虑容器查询。</p><p><a href="../docs/css-sizing-guide.html">专题学习指南 →</a></p></section></template><template id="detail-p43"><section><h3>核心原理</h3><p>尺寸由可用空间、内容和上下限共同决定。</p></section><section><h3>实践建议</h3><p>尺寸由可用空间、内容和上下限共同决定。</p><p>min-content 是最小内在尺寸，max-content 是尽量不换行的尺寸。minmax(0,1fr) 允许轨道收缩，但仍需处理子项内容溢出。</p><h3>核心 CSS 示例</h3><p>尺寸由可用空间、内容和上下限共同决定。</p><p>min-content 是最小内在尺寸，max-content 是尽量不换行的尺寸。minmax(0,1fr) 允许轨道收缩，但仍需处理子项内容溢出。</p><pre class="code"><code>.title { font-size: clamp(1.5rem, 1rem + 2vw, 3rem);
+} .item { min-width: 0;
+    overflow-wrap: anywhere;
+}</code></pre><h3>验收与边界</h3><p>尺寸由可用空间、内容和上下限共同决定。</p><p>min-content 是最小内在尺寸，max-content 是尽量不换行的尺寸。minmax(0,1fr) 允许轨道收缩，但仍需处理子项内容溢出。</p></section><section><h3>技术选型与实践</h3><p>尺寸由可用空间、内容和上下限共同决定。</p><p>min-content 是最小内在尺寸，max-content 是尽量不换行的尺寸。minmax(0,1fr) 允许轨道收缩，但仍需处理子项内容溢出。</p><h3>常见错误</h3><p>尺寸由可用空间、内容和上下限共同决定。</p><p>min-content 是最小内在尺寸，max-content 是尽量不换行的尺寸。minmax(0,1fr) 允许轨道收缩，但仍需处理子项内容溢出。</p><h3>验收任务</h3><p>尺寸由可用空间、内容和上下限共同决定。</p><p>min-content 是最小内在尺寸，max-content 是尽量不换行的尺寸。minmax(0,1fr) 允许轨道收缩，但仍需处理子项内容溢出。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p><p><a href="../playground/index.html">进入交互实验室 →</a></p></section><section><h3>尺寸约束链</h3><p>尺寸由可用空间、内容和上下限共同决定。</p><p>min-content 是最小内在尺寸，max-content 是尽量不换行的尺寸。minmax(0,1fr) 允许轨道收缩，但仍需处理子项内容溢出。</p><p><a href="../docs/css-sizing-guide.html">专题学习指南 →</a></p></section></template><template id="detail-p44"><section><h3>核心原理</h3><p>使用逻辑方向属性适应书写方向，而非硬编码左右。</p></section><section><h3>实践建议</h3><p>使用逻辑方向属性适应书写方向，而非硬编码左右。</p><p>通过 HTML dir="rtl" 设置方向，结合 lang 声明语言。轮播组件需测试方向更新、滑动与初始化；长译文需允许换行。</p><h3>核心 CSS 示例</h3><p>使用逻辑方向属性适应书写方向，而非硬编码左右。</p><p>通过 HTML dir="rtl" 设置方向，结合 lang 声明语言。轮播组件需测试方向更新、滑动与初始化；长译文需允许换行。</p><pre class="code"><code>.card { padding-inline: 1rem;
+    margin-inline-start: auto;
+    text-align: start;
+}</code></pre><h3>验收与边界</h3><p>使用逻辑方向属性适应书写方向，而非硬编码左右。</p><p>通过 HTML dir="rtl" 设置方向，结合 lang 声明语言。轮播组件需测试方向更新、滑动与初始化；长译文需允许换行。</p></section><section><h3>技术选型与实践</h3><p>使用逻辑方向属性适应书写方向，而非硬编码左右。</p><p>通过 HTML dir="rtl" 设置方向，结合 lang 声明语言。轮播组件需测试方向更新、滑动与初始化；长译文需允许换行。</p><h3>常见错误</h3><p>使用逻辑方向属性适应书写方向，而非硬编码左右。</p><p>通过 HTML dir="rtl" 设置方向，结合 lang 声明语言。轮播组件需测试方向更新、滑动与初始化；长译文需允许换行。</p><h3>验收任务</h3><p>使用逻辑方向属性适应书写方向，而非硬编码左右。</p><p>通过 HTML dir="rtl" 设置方向，结合 lang 声明语言。轮播组件需测试方向更新、滑动与初始化；长译文需允许换行。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Logical_properties_and_values" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p><p><a href="../examples/rtl.html">打开完整可运行示例 →</a></p></section><section><h3>方向与内容独立</h3><p>使用逻辑方向属性适应书写方向，而非硬编码左右。</p><p>通过 HTML dir="rtl" 设置方向，结合 lang 声明语言。轮播组件需测试方向更新、滑动与初始化；长译文需允许换行。</p><p><a href="../docs/component-development-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>使用逻辑方向属性适应书写方向，而非硬编码左右。</p><p>通过 HTML dir="rtl" 设置方向，结合 lang 声明语言。轮播组件需测试方向更新、滑动与初始化；长译文需允许换行。</p><p>前置知识：<a href="#p37">P37</a> · <a href="#p40">P40</a></p></section></template><template id="detail-p46"><section><h3>核心原理</h3><p>子网格继承父网格轨道，让不同卡片的标题和按钮对齐。</p></section><section><h3>实践建议</h3><p>子网格继承父网格轨道，让不同卡片的标题和按钮对齐。</p><p>父容器建立列和自动行，每张卡跨三行，对应标题、正文、按钮。Subgrid 让这些行在同行卡片共享尺寸；不同卡片组不必全局等高。</p><h3>核心 CSS 示例</h3><p>子网格继承父网格轨道，让不同卡片的标题和按钮对齐。</p><p>父容器建立列和自动行，每张卡跨三行，对应标题、正文、按钮。Subgrid 让这些行在同行卡片共享尺寸；不同卡片组不必全局等高。</p><pre class="code"><code>.card {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+}
+@supports (grid-template-rows: subgrid) {
+    .card {
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+    }
+}</code></pre><h3>验收与边界</h3><p>子网格继承父网格轨道，让不同卡片的标题和按钮对齐。</p><p>父容器建立列和自动行，每张卡跨三行，对应标题、正文、按钮。Subgrid 让这些行在同行卡片共享尺寸；不同卡片组不必全局等高。</p></section><p><a href="../examples/subgrid.html">完整 HTML 与 CSS 实例</a></p><section><h3>技术选型与实践</h3><p>子网格继承父网格轨道，让不同卡片的标题和按钮对齐。</p><p>父容器建立列和自动行，每张卡跨三行，对应标题、正文、按钮。Subgrid 让这些行在同行卡片共享尺寸；不同卡片组不必全局等高。</p><h3>常见错误</h3><p>子网格继承父网格轨道，让不同卡片的标题和按钮对齐。</p><p>父容器建立列和自动行，每张卡跨三行，对应标题、正文、按钮。Subgrid 让这些行在同行卡片共享尺寸；不同卡片组不必全局等高。</p><h3>验收任务</h3><p>子网格继承父网格轨道，让不同卡片的标题和按钮对齐。</p><p>父容器建立列和自动行，每张卡跨三行，对应标题、正文、按钮。Subgrid 让这些行在同行卡片共享尺寸；不同卡片组不必全局等高。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section><section><h3>共享轨道与回退</h3><p>子网格继承父网格轨道，让不同卡片的标题和按钮对齐。</p><p>父容器建立列和自动行，每张卡跨三行，对应标题、正文、按钮。Subgrid 让这些行在同行卡片共享尺寸；不同卡片组不必全局等高。</p><p><a href="../docs/css-sizing-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>子网格继承父网格轨道，让不同卡片的标题和按钮对齐。</p><p>父容器建立列和自动行，每张卡跨三行，对应标题、正文、按钮。Subgrid 让这些行在同行卡片共享尺寸；不同卡片组不必全局等高。</p><p>前置知识：<a href="#p35">P35</a> · <a href="#p45">P45</a></p></section></template><template id="detail-p47"><section><h3>核心原理</h3><p>将颜色、间距、圆角等设计决策定义为可复用变量。</p></section><section><h3>实践建议</h3><p>将颜色、间距、圆角等设计决策定义为可复用变量。</p><p>区分原始色值、语义变量与组件变量。前景色和背景色成对设计；组件根节点提供默认配置，主题可按需覆盖。</p><h3>核心 CSS 示例</h3><p>将颜色、间距、圆角等设计决策定义为可复用变量。</p><p>区分原始色值、语义变量与组件变量。前景色和背景色成对设计；组件根节点提供默认配置，主题可按需覆盖。</p><pre class="code"><code>.wem-card { --accent: #651e7c;
+    --space: 16px;
+    padding: var(--space);
+} .wem-card button { background: var(--accent);
+}</code></pre><h3>验收与边界</h3><p>将颜色、间距、圆角等设计决策定义为可复用变量。</p><p>区分原始色值、语义变量与组件变量。前景色和背景色成对设计；组件根节点提供默认配置，主题可按需覆盖。</p></section><section><h3>技术选型与实践</h3><p>将颜色、间距、圆角等设计决策定义为可复用变量。</p><p>区分原始色值、语义变量与组件变量。前景色和背景色成对设计；组件根节点提供默认配置，主题可按需覆盖。</p><h3>常见错误</h3><p>将颜色、间距、圆角等设计决策定义为可复用变量。</p><p>区分原始色值、语义变量与组件变量。前景色和背景色成对设计；组件根节点提供默认配置，主题可按需覆盖。</p><h3>验收任务</h3><p>将颜色、间距、圆角等设计决策定义为可复用变量。</p><p>区分原始色值、语义变量与组件变量。前景色和背景色成对设计；组件根节点提供默认配置，主题可按需覆盖。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p><p><a href="../playground/index.html">进入交互实验室 →</a></p></section><section><h3>设计变量分层</h3><p>将颜色、间距、圆角等设计决策定义为可复用变量。</p><p>区分原始色值、语义变量与组件变量。前景色和背景色成对设计；组件根节点提供默认配置，主题可按需覆盖。</p><p><a href="../docs/design-principles.html">专题学习指南 →</a></p></section></template><template id="detail-p48"><section><h3>核心原理</h3><p>规则是否生效取决于来源、重要性、层、优先级和顺序。</p></section><section><h3>实践建议</h3><p>规则是否生效取决于来源、重要性、层、优先级和顺序。</p><p>P42 的历史故障来自后加载的单列规则覆盖容器查询。将默认与条件规则放同模块；具名容器明确作用域。:where() 优先级为零，:is() 与 :has() 取参数中最高优先级；同等条件下才比较源码顺序。</p><h3>核心 CSS 示例</h3><p>规则是否生效取决于来源、重要性、层、优先级和顺序。</p><p>P42 的历史故障来自后加载的单列规则覆盖容器查询。将默认与条件规则放同模块；具名容器明确作用域。:where() 优先级为零，:is() 与 :has() 取参数中最高优先级；同等条件下才比较源码顺序。</p><pre class="code"><code>@layer base, components;
+    @layer base { .product { display: grid;
+}
+} @layer components { .product:has(img) { gap: 1rem;
+}
+}</code></pre><h3>验收与边界</h3><p>规则是否生效取决于来源、重要性、层、优先级和顺序。</p><p>P42 的历史故障来自后加载的单列规则覆盖容器查询。将默认与条件规则放同模块；具名容器明确作用域。:where() 优先级为零，:is() 与 :has() 取参数中最高优先级；同等条件下才比较源码顺序。</p></section><section><h3>技术选型与实践</h3><p>规则是否生效取决于来源、重要性、层、优先级和顺序。</p><p>P42 的历史故障来自后加载的单列规则覆盖容器查询。将默认与条件规则放同模块；具名容器明确作用域。:where() 优先级为零，:is() 与 :has() 取参数中最高优先级；同等条件下才比较源码顺序。</p><h3>常见错误</h3><p>规则是否生效取决于来源、重要性、层、优先级和顺序。</p><p>P42 的历史故障来自后加载的单列规则覆盖容器查询。将默认与条件规则放同模块；具名容器明确作用域。:where() 优先级为零，:is() 与 :has() 取参数中最高优先级；同等条件下才比较源码顺序。</p><h3>验收任务</h3><p>规则是否生效取决于来源、重要性、层、优先级和顺序。</p><p>P42 的历史故障来自后加载的单列规则覆盖容器查询。将默认与条件规则放同模块；具名容器明确作用域。:where() 优先级为零，:is() 与 :has() 取参数中最高优先级；同等条件下才比较源码顺序。</p><h3>排查顺序</h3><p>规则是否生效取决于来源、重要性、层、优先级和顺序。</p><p>P42 的历史故障来自后加载的单列规则覆盖容器查询。将默认与条件规则放同模块；具名容器明确作用域。:where() 优先级为零，:is() 与 :has() 取参数中最高优先级；同等条件下才比较源码顺序。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p><p><a href="../examples/cascade.html">打开完整可运行示例 →</a></p></section><section><h3>两种覆盖机制</h3><p>规则是否生效取决于来源、重要性、层、优先级和顺序。</p><p>P42 的历史故障来自后加载的单列规则覆盖容器查询。将默认与条件规则放同模块；具名容器明确作用域。:where() 优先级为零，:is() 与 :has() 取参数中最高优先级；同等条件下才比较源码顺序。</p><p><a href="../docs/component-development-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>规则是否生效取决于来源、重要性、层、优先级和顺序。</p><p>P42 的历史故障来自后加载的单列规则覆盖容器查询。将默认与条件规则放同模块；具名容器明确作用域。:where() 优先级为零，:is() 与 :has() 取参数中最高优先级；同等条件下才比较源码顺序。</p><p>前置知识：<a href="#p42">P42</a> · <a href="#p47">P47</a></p><p>继续学习：<a href="#p53">P53</a></p></section></template><template id="detail-p49"><section><h3>核心原理</h3><p>使用浏览器原生能力实现粘性、吸附和浮层定位。</p></section><section><h3>实践建议</h3><p>使用浏览器原生能力实现粘性、吸附和浮层定位。</p><p>sticky 需要指定 inset 并有足够滚动空间。transform 等属性可能建立层叠上下文。Anchor Positioning 需检查目标浏览器并保留常规定位回退。</p><h3>核心 CSS 示例</h3><p>使用浏览器原生能力实现粘性、吸附和浮层定位。</p><p>sticky 需要指定 inset 并有足够滚动空间。transform 等属性可能建立层叠上下文。Anchor Positioning 需检查目标浏览器并保留常规定位回退。</p><pre class="code"><code>.rail { overflow-x: auto;
+    scroll-snap-type: x proximity;
+} .rail &gt; * { scroll-snap-align: start;
+}</code></pre><h3>验收与边界</h3><p>使用浏览器原生能力实现粘性、吸附和浮层定位。</p><p>sticky 需要指定 inset 并有足够滚动空间。transform 等属性可能建立层叠上下文。Anchor Positioning 需检查目标浏览器并保留常规定位回退。</p></section><section><h3>技术选型与实践</h3><p>使用浏览器原生能力实现粘性、吸附和浮层定位。</p><p>sticky 需要指定 inset 并有足够滚动空间。transform 等属性可能建立层叠上下文。Anchor Positioning 需检查目标浏览器并保留常规定位回退。</p><h3>常见错误</h3><p>使用浏览器原生能力实现粘性、吸附和浮层定位。</p><p>sticky 需要指定 inset 并有足够滚动空间。transform 等属性可能建立层叠上下文。Anchor Positioning 需检查目标浏览器并保留常规定位回退。</p><h3>验收任务</h3><p>使用浏览器原生能力实现粘性、吸附和浮层定位。</p><p>sticky 需要指定 inset 并有足够滚动空间。transform 等属性可能建立层叠上下文。Anchor Positioning 需检查目标浏览器并保留常规定位回退。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section><section><h3>定位与层叠上下文</h3><p>使用浏览器原生能力实现粘性、吸附和浮层定位。</p><p>sticky 需要指定 inset 并有足够滚动空间。transform 等属性可能建立层叠上下文。Anchor Positioning 需检查目标浏览器并保留常规定位回退。</p><p><a href="../docs/css-sizing-guide.html">专题学习指南 →</a></p></section></template><template id="detail-p50"><section><h3>核心原理</h3><p>先保证内容可用，再增加过渡、滚动驱动或视图切换。</p></section><section><h3>实践建议</h3><p>先保证内容可用，再增加过渡、滚动驱动或视图切换。</p><p>优先 opacity 和 transform；使用 @supports 检测 CSS 新特性，JS 检测 document.startViewTransition。动画不可成为获取核心内容的唯一途径。</p><h3>核心 CSS 示例</h3><p>先保证内容可用，再增加过渡、滚动驱动或视图切换。</p><p>优先 opacity 和 transform；使用 @supports 检测 CSS 新特性，JS 检测 document.startViewTransition。动画不可成为获取核心内容的唯一途径。</p><pre class="code"><code>@media (prefers-reduced-motion: no-preference) { .item { transition: opacity .2s;
+}
+}</code></pre><h3>验收与边界</h3><p>先保证内容可用，再增加过渡、滚动驱动或视图切换。</p><p>优先 opacity 和 transform；使用 @supports 检测 CSS 新特性，JS 检测 document.startViewTransition。动画不可成为获取核心内容的唯一途径。</p></section><section><h3>技术选型与实践</h3><p>先保证内容可用，再增加过渡、滚动驱动或视图切换。</p><p>优先 opacity 和 transform；使用 @supports 检测 CSS 新特性，JS 检测 document.startViewTransition。动画不可成为获取核心内容的唯一途径。</p><h3>常见错误</h3><p>先保证内容可用，再增加过渡、滚动驱动或视图切换。</p><p>优先 opacity 和 transform；使用 @supports 检测 CSS 新特性，JS 检测 document.startViewTransition。动画不可成为获取核心内容的唯一途径。</p><h3>验收任务</h3><p>先保证内容可用，再增加过渡、滚动驱动或视图切换。</p><p>优先 opacity 和 transform；使用 @supports 检测 CSS 新特性，JS 检测 document.startViewTransition。动画不可成为获取核心内容的唯一途径。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section><section><h3>渐进增强的验收</h3><p>先保证内容可用，再增加过渡、滚动驱动或视图切换。</p><p>优先 opacity 和 transform；使用 @supports 检测 CSS 新特性，JS 检测 document.startViewTransition。动画不可成为获取核心内容的唯一途径。</p><p><a href="../docs/technology-trends.html">专题学习指南 →</a></p></section></template><template id="detail-p51"><section><h3>核心原理</h3><p>从基础元素到真实页面，按职责组合而不是机械拆文件。</p><h3>实践建议</h3><p>从基础元素到真实页面，按职责组合而不是机械拆文件。</p><h3>验收与边界</h3><p>从基础元素到真实页面，按职责组合而不是机械拆文件。</p><p><a href="https://atomicdesign.bradfrost.com/chapter-2/" rel="noopener noreferrer" target="_blank">扩展阅读</a></p></section><section><h3>技术选型与实践</h3><p>从基础元素到真实页面，按职责组合而不是机械拆文件。</p><h3>常见错误</h3><p>从基础元素到真实页面，按职责组合而不是机械拆文件。</p><h3>验收任务</h3><p>从基础元素到真实页面，按职责组合而不是机械拆文件。</p></section><section><h3>贯穿案例第一步：原子组合</h3><p>从基础元素到真实页面，按职责组合而不是机械拆文件。</p><p><a href="../docs/component-development-guide.html">专题学习指南 →</a></p></section><p><a href="../examples/product-component.html">贯穿案例：产品组件与六种状态 →</a></p><section><h3>学习关联</h3><p>从基础元素到真实页面，按职责组合而不是机械拆文件。</p><p>前置知识：<a href="#p04">P04</a></p><p>继续学习：<a href="#p52">P52</a></p></section></template><template id="detail-p52"><section><h3>核心原理</h3><p>把结构、表现、行为与配置分离，形成可独立初始化的组件。</p><h3>实践建议</h3><p>把结构、表现、行为与配置分离，形成可独立初始化的组件。</p><h3>验收与边界</h3><p>把结构、表现、行为与配置分离，形成可独立初始化的组件。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener" rel="noopener noreferrer" target="_blank">扩展阅读</a></p></section><section><h3>技术选型与实践</h3><p>把结构、表现、行为与配置分离，形成可独立初始化的组件。</p><h3>常见错误</h3><p>把结构、表现、行为与配置分离，形成可独立初始化的组件。</p><h3>验收任务</h3><p>把结构、表现、行为与配置分离，形成可独立初始化的组件。</p><p><a href="../examples/multi-instance.html">打开完整可运行示例 →</a></p></section><section><h3>贯穿案例第二步：生命周期</h3><p>把结构、表现、行为与配置分离，形成可独立初始化的组件。</p><p><a href="../docs/component-development-guide.html">专题学习指南 →</a></p></section><p><a href="../examples/product-component.html">贯穿案例：产品组件与六种状态 →</a></p><section><h3>学习关联</h3><p>把结构、表现、行为与配置分离，形成可独立初始化的组件。</p><p>前置知识：<a href="#p51">P51</a></p><p>继续学习：<a href="#p53">P53</a> · <a href="#p54">P54</a></p></section></template><template id="detail-p53"><section><h3>核心原理</h3><p>组件应能进入不同主题而不污染其他界面。</p><h3>实践建议</h3><p>组件应能进入不同主题而不污染其他界面。</p><h3>验收与边界</h3><p>组件应能进入不同主题而不污染其他界面。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Specificity" rel="noopener noreferrer" target="_blank">扩展阅读</a></p></section><section><h3>技术选型与实践</h3><p>组件应能进入不同主题而不污染其他界面。</p><h3>常见错误</h3><p>组件应能进入不同主题而不污染其他界面。</p><h3>验收任务</h3><p>组件应能进入不同主题而不污染其他界面。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction" rel="noopener noreferrer" target="_blank">MDN · 本页技术参考 ↗</a></p></section><section><h3>贯穿案例第三步：隔离</h3><p>组件应能进入不同主题而不污染其他界面。</p><p><a href="../docs/component-development-guide.html">专题学习指南 →</a></p></section><p><a href="../examples/product-component.html">贯穿案例：产品组件与六种状态 →</a></p><section><h3>学习关联</h3><p>组件应能进入不同主题而不污染其他界面。</p><p>前置知识：<a href="#p48">P48</a> · <a href="#p52">P52</a></p><p><a href="../docs/host-testing.html">宿主兼容性测试步骤 →</a></p></section></template><template id="detail-p54"><section><h3>核心原理</h3><p>配置决定行为，数据承载业务，状态反映当前界面。</p><h3>实践建议</h3><p>配置决定行为，数据承载业务，状态反映当前界面。</p><h3>验收与边界</h3><p>配置决定行为，数据承载业务，状态反映当前界面。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent" rel="noopener noreferrer" target="_blank">扩展阅读</a></p></section><section><h3>技术选型与实践</h3><p>配置决定行为，数据承载业务，状态反映当前界面。</p><h3>常见错误</h3><p>配置决定行为，数据承载业务，状态反映当前界面。</p><h3>验收任务</h3><p>配置决定行为，数据承载业务，状态反映当前界面。</p><p><a href="../examples/product-component.html">打开完整可运行示例 →</a></p></section><section><h3>贯穿案例第四步：数据流</h3><p>配置决定行为，数据承载业务，状态反映当前界面。</p><p><a href="../docs/component-development-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>配置决定行为，数据承载业务，状态反映当前界面。</p><p>前置知识：<a href="#p52">P52</a> · <a href="#p53">P53</a></p><p>继续学习：<a href="#p55">P55</a></p></section></template><template id="detail-p55"><section><h3>核心原理</h3><p>正确显示只是起点，功能、性能和可访问性同样重要。</p><h3>实践建议</h3><p>正确显示只是起点，功能、性能和可访问性同样重要。</p><h3>验收与边界</h3><p>正确显示只是起点，功能、性能和可访问性同样重要。</p><p><a href="https://www.w3.org/TR/WCAG22/" rel="noopener noreferrer" target="_blank">扩展阅读</a></p></section><section><h3>技术选型与实践</h3><p>正确显示只是起点，功能、性能和可访问性同样重要。</p><h3>常见错误</h3><p>正确显示只是起点，功能、性能和可访问性同样重要。</p><h3>验收任务</h3><p>正确显示只是起点，功能、性能和可访问性同样重要。</p><h3>质量目标</h3><p>正确显示只是起点，功能、性能和可访问性同样重要。</p><p><a href="https://www.w3.org/WAI/WCAG22/Understanding/">W3C WCAG 2.2</a> · <a href="https://web.dev/articles/vitals">Web Vitals</a></p></section><section><h3>贯穿案例第五步：质量</h3><p>正确显示只是起点，功能、性能和可访问性同样重要。</p><p><a href="../docs/component-development-guide.html">专题学习指南 →</a></p></section><p><a href="../examples/product-component.html">贯穿案例：产品组件与六种状态 →</a></p><section><h3>学习关联</h3><p>正确显示只是起点，功能、性能和可访问性同样重要。</p><p>前置知识：<a href="#p52">P52</a> · <a href="#p54">P54</a></p></section></template><template id="detail-p56"><section><h3>核心原理</h3><p>先确定采购任务，再选择信息结构和交互方式。</p><h3>实践建议</h3><p>先确定采购任务，再选择信息结构和交互方式。</p><h3>验收与边界</h3><p>先确定采购任务，再选择信息结构和交互方式。</p><p><a href="https://www.w3.org/WAI/tutorials/page-structure/" rel="noopener noreferrer" target="_blank">扩展阅读</a></p></section><section><h3>技术选型与实践</h3><p>先确定采购任务，再选择信息结构和交互方式。</p><h3>常见错误</h3><p>先确定采购任务，再选择信息结构和交互方式。</p><h3>验收任务</h3><p>先确定采购任务，再选择信息结构和交互方式。</p></section><section><h3>从采购任务选布局</h3><p>先确定采购任务，再选择信息结构和交互方式。</p><p><a href="../docs/b2b-website-design-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>先确定采购任务，再选择信息结构和交互方式。</p><p>前置知识：<a href="#p03">P03</a> · <a href="#p06">P06</a> · <a href="#p36">P36</a></p><p>继续学习：<a href="#p57">P57</a> · <a href="#p58">P58</a></p></section></template><template id="detail-p58"><section><h3>核心原理</h3><p>布局承载内容；流行视觉形式本身不保证排名或 AI 引用。</p><h3>实践建议</h3><p>布局承载内容；流行视觉形式本身不保证排名或 AI 引用。</p><h3>验收与边界</h3><p>布局承载内容；流行视觉形式本身不保证排名或 AI 引用。</p><p><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" rel="noopener noreferrer" target="_blank">扩展阅读</a></p></section><section><h3>技术选型与实践</h3><p>布局承载内容；流行视觉形式本身不保证排名或 AI 引用。</p><h3>常见错误</h3><p>布局承载内容；流行视觉形式本身不保证排名或 AI 引用。</p><h3>验收任务</h3><p>布局承载内容；流行视觉形式本身不保证排名或 AI 引用。</p><h3>搜索与 AI 的边界</h3><p>布局承载内容；流行视觉形式本身不保证排名或 AI 引用。</p><p><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google 生成式搜索优化指南</a></p></section><section><h3>技术质量与商业结果</h3><p>布局承载内容；流行视觉形式本身不保证排名或 AI 引用。</p><p><a href="../docs/b2b-website-design-guide.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>布局承载内容；流行视觉形式本身不保证排名或 AI 引用。</p><p>前置知识：<a href="#p55">P55</a> · <a href="#p57">P57</a></p></section></template><template id="detail-p59"><section><h3>核心原理</h3><p>预测：模块化、自适应、交互体验和智能辅助将持续融合。</p><h3>实践建议</h3><p>预测：模块化、自适应、交互体验和智能辅助将持续融合。</p><h3>验收与边界</h3><p>预测：模块化、自适应、交互体验和智能辅助将持续融合。</p><p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries" rel="noopener noreferrer" target="_blank">扩展阅读</a></p></section><section><h3>技术选型与实践</h3><p>预测：模块化、自适应、交互体验和智能辅助将持续融合。</p><h3>常见错误</h3><p>预测：模块化、自适应、交互体验和智能辅助将持续融合。</p><h3>验收任务</h3><p>预测：模块化、自适应、交互体验和智能辅助将持续融合。</p></section><section><h3>事实、判断与验证</h3><p>预测：模块化、自适应、交互体验和智能辅助将持续融合。</p><p><a href="../docs/technology-trends.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>预测：模块化、自适应、交互体验和智能辅助将持续融合。</p><p>前置知识：<a href="#p45">P45</a> · <a href="#p50">P50</a></p></section></template><template id="detail-p60"><section><h3>核心原理</h3><p>从看懂布局到独立实现，再将成熟组件转化为商业技术资产。</p><h3>实践建议</h3><p>从看懂布局到独立实现，再将成熟组件转化为商业技术资产。</p><h3>验收与边界</h3><p>从看懂布局到独立实现，再将成熟组件转化为商业技术资产。</p><p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" rel="noopener noreferrer" target="_blank">扩展阅读</a></p></section><section><h3>技术选型与实践</h3><p>从看懂布局到独立实现，再将成熟组件转化为商业技术资产。</p><h3>常见错误</h3><p>从看懂布局到独立实现，再将成熟组件转化为商业技术资产。</p><h3>验收任务</h3><p>从看懂布局到独立实现，再将成熟组件转化为商业技术资产。</p></section><section><h3>综合学习路线</h3><p>从看懂布局到独立实现，再将成熟组件转化为商业技术资产。</p><p><a href="../docs/practical-exercises.html">专题学习指南 →</a></p></section><section><h3>学习关联</h3><p>从看懂布局到独立实现，再将成熟组件转化为商业技术资产。</p><p>前置知识：<a href="#p55">P55</a> · <a href="#p56">P56</a></p></section></template><dialog aria-labelledby="visual-dialog-title" class="visual-dialog" id="visual-dialog"><div class="visual-dialog-head"><h2 id="visual-dialog-title">图解预览</h2><button autofocus="" id="visual-close" type="button">关闭 ×</button></div><div class="visual-dialog-body" id="visual-dialog-body"></div></dialog><script defer="" src="../assets/js/visual-preview.js"></script></body>
+</html>

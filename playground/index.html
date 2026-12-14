@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   交互实验室 · Modern Web Layout
+  </title>
+<link href="../assets/css/style.css" rel="stylesheet"/>
+<script defer="" src="../assets/js/playground.js">
+</script>
+<script defer="" src="../assets/js/experiments.js">
+</script>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="../index.html">
+     MW / Layout Guide
+    </a>
+<a class="button" href="../presentation/index.html">
+     幻灯片
+    </a>
+</div>
+</header>
+<main class="wrap section stack">
+<span class="eyebrow">
+    Interactive playground · 08 / 08
+   </span>
+<h2>
+    布局交互实验室
+   </h2>
+<p>
+    通过调整参数理解真实 CSS 行为，不需要安装依赖。
+   </p>
+<section class="card stack" id="grid-lab">
+<h2>
+     Lab 01 · CSS Grid
+    </h2>
+<div class="split">
+<div class="stack">
+<label>
+       列数
+       <select id="cols">
+<option>
+         1
+        </option>
+<option>
+         2
+        </option>
+<option selected="">
+         3
+        </option>
+<option>
+         4
+        </option>
+</select>
+</label>
+<label>
+       间距
+       <output id="gap-out">
+        12px
+       </output>
+<input id="gap" max="32" min="0" step="2" type="range" value="12"/>
+</label>
+<label>
+       圆角
+       <output id="radius-out">
+        8px
+       </output>
+<input id="radius" max="24" min="0" step="2" type="range" value="8"/>
+</label>
+<label>
+       图片比例
+       <select id="ratio">
+<option value="16/9">
+         16:9
+        </option>
+<option value="4/3">
+         4:3
+        </option>
+<option value="1/1">
+         1:1
+        </option>
+</select>
+</label>
+<div class="actions">
+<button id="reset">
+        恢复默认
+       </button>
+<button id="copy">
+        复制 CSS
+       </button>
+<span aria-live="polite" class="small" id="status">
+</span>
+</div>
+<pre class="code" id="generated" tabindex="0"></pre><details><summary>对应 HTML 结构（复制后可配合生成的 CSS 使用）</summary><pre class="code"><code>&lt;div class="lab-grid"&gt;
+    &lt;article class="mini-card"&gt;
+        &lt;div class="pic"&gt;01&lt;/div&gt;
+        &lt;div class="body"&gt;Product 1&lt;/div&gt;
+    &lt;/article&gt;
+&lt;/div&gt;</code></pre><p>重复 article 生成更多卡片；背景色、边框等外观规则可按需要添加。</p></details>
+</div>
+<div class="lab">
+<div class="lab-grid" id="preview">
+</div>
+</div>
+</div>
+</section>
+<section class="card stack x-lab" data-lab="2" id="lab-02">
+<h2>
+     Lab 02 · Flexbox
+    </h2>
+<p>
+     调整主轴方向、对齐与分布。
+    </p>
+<div class="split">
+<form class="stack x-controls">
+<label>
+       方向
+       <select data-key="direction">
+<option>
+         row
+        </option>
+<option>
+         column
+        </option>
+</select>
+</label>
+<label>
+       主轴
+       <select data-key="justify">
+<option>
+         start
+        </option>
+<option>
+         center
+        </option>
+<option>
+         space-between
+        </option>
+<option>
+         end
+        </option>
+</select>
+</label>
+<label>
+       交叉轴
+       <select data-key="align">
+<option>
+         start
+        </option>
+<option>
+         center
+        </option>
+<option>
+         end
+        </option>
+<option>
+         stretch
+        </option>
+</select>
+</label>
+<div class="actions">
+<button type="reset">
+        恢复默认
+       </button>
+<button data-copy="" type="button">
+        复制 CSS
+       </button>
+<span aria-live="polite" class="small" data-feedback="">
+</span>
+</div>
+<pre class="code" data-code="" tabindex="0"></pre>
+</form>
+<div class="lab x-demo">
+<div class="x-flex x-target">
+<i>
+        01
+       </i>
+<i>
+        02
+       </i>
+<i>
+        03
+       </i>
+</div>
+</div>
+</div>
+</section>
+<section class="card stack x-lab" data-lab="3" id="lab-03">
+<h2>
+     Lab 03 · Bento Grid
+    </h2>
+<p>
+     改变主卡片跨列与跨行，观察自动放置。
+    </p>
+<div class="split">
+<form class="stack x-controls">
+<label>
+       主卡片跨列
+       <select data-key="span">
+<option>
+         1
+        </option>
+<option selected="">
+         2
+        </option>
+<option>
+         3
+        </option>
+</select>
+</label>
+<label>
+       主卡片跨行
+       <select data-key="rows">
+<option>
+         1
+        </option>
+<option selected="">
+         2
+        </option>
+</select>
+</label>
+<label>
+       间距
+       <input data-key="gap" max="24" min="4" type="range" value="12"/>
+</label>
+<div class="actions">
+<button type="reset">
+        恢复默认
+       </button>
+<button data-copy="" type="button">
+        复制 CSS
+       </button>
+<span aria-live="polite" class="small" data-feedback="">
+</span>
+</div>
+<pre class="code" data-code="" tabindex="0"></pre>
+</form>
+<div class="lab x-demo">
+<div class="x-bento x-target">
+<i>
+        Feature
+       </i>
+<i>
+        02
+       </i>
+<i>
+        03
+       </i>
+<i>
+        04
+       </i>
+<i>
+        05
+       </i>
+<i>
+        06
+       </i>
+</div>
+</div>
+</div>
+</section>
+<section class="card stack" id="responsive-lab">
+<h2>
+     Lab 04 · Container Queries
+    </h2>
+<p>
+     此实验以实际容器宽度为准，不依赖视口断点。浏览器不支持容器查询时，组件保持单列。
+    </p>
+<div class="lab stack">
+<label>
+      预览宽度
+      <output id="width-out">
+       520px
+      </output>
+</label>
+<input aria-label="预览宽度" id="width" max="900" min="220" step="1" type="range" value="520"/>
+<div class="preview" id="container" style="width:520px">
+<article class="product">
+<div class="pic">
+        DECKING
+       </div>
+<div class="stack">
+<h3>
+         Composite Decking
+        </h3>
+<p>
+         产品展示示意：可用于侧边栏、页面正文、弹窗等不同容器。
+        </p>
+</div>
+</article>
+</div>
+<p aria-live="polite" class="small" id="container-status">
+</p>
+</div>
+<pre class="code">.preview {
+  container: product-preview / inline-size;
+}
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@container product-preview (min-width: 420px) {
+  .preview .product {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+}</pre>
+</section>
+<section class="card stack x-lab" data-lab="5" id="lab-05">
+<h2>
+     Lab 05 · 流体字号
+    </h2>
+<p>
+     使用真实容器单位 cqi 模拟流体尺寸；改变容器宽度。
+    </p>
+<div class="split">
+<form class="stack x-controls">
+<label>
+       目标宽度
+       <input data-key="width" max="900" min="240" type="range" value="520"/>
+</label>
+<label>
+       最小字号
+       <input data-key="min" max="30" min="16" type="range" value="24"/>
+</label>
+<label>
+       最大字号
+       <input data-key="max" max="60" min="32" type="range" value="48"/>
+</label>
+<div class="actions">
+<button type="reset">
+        恢复默认
+       </button>
+<button data-copy="" type="button">
+        复制 CSS
+       </button>
+<span aria-live="polite" class="small" data-feedback="">
+</span>
+</div>
+<pre class="code" data-code="" tabindex="0"></pre>
+</form>
+<div class="lab x-demo">
+<div class="x-fluid x-target">
+<strong>
+        Fluid Design.
+       </strong>
+</div>
+<p class="small" data-measure="">
+</p>
+</div>
+</div>
+</section>
+<section class="card stack x-lab" data-lab="6" id="lab-06">
+<h2>
+     Lab 06 · 图片比例与裁切
+    </h2>
+<p>
+     同一张原创建筑插画在不同容器比例和裁切方式下的实际表现。
+    </p>
+<div class="split">
+<form class="stack x-controls">
+<label>
+       比例
+       <select data-key="ratio">
+<option value="16 / 9">
+         16:9
+        </option>
+<option value="1 / 1">
+         1:1
+        </option>
+<option value="4 / 5">
+         4:5
+        </option>
+</select>
+</label>
+<label>
+       裁切
+       <select data-key="fit">
+<option>
+         cover
+        </option>
+<option>
+         contain
+        </option>
+<option>
+         fill
+        </option>
+</select>
+</label>
+<div class="actions">
+<button type="reset">
+        恢复默认
+       </button>
+<button data-copy="" type="button">
+        复制 CSS
+       </button>
+<span aria-live="polite" class="small" data-feedback="">
+</span>
+</div>
+<pre class="code" data-code="" tabindex="0"></pre>
+</form>
+<div class="lab x-demo">
+<img alt="建筑与户外场景插画" class="x-image x-target" src="../assets/images/architecture.svg"/>
+</div>
+</div>
+</section>
+<section class="card stack x-lab" data-lab="7" id="lab-07">
+<h2>
+     Lab 07 · Design Tokens
+    </h2>
+<p>
+     更改组件根节点变量，观察品牌与间距如何传递到卡片。
+    </p>
+<div class="split">
+<form class="stack x-controls">
+<label>
+       品牌颜色
+       <input data-key="color" type="color" value="#416583"/>
+</label>
+<label>
+       间距
+       <input data-key="gap" max="32" min="4" type="range" value="12"/>
+</label>
+<label>
+       圆角
+       <input data-key="radius" max="24" min="0" type="range" value="8"/>
+</label>
+<div class="actions">
+<button type="reset">
+        恢复默认
+       </button>
+<button data-copy="" type="button">
+        复制 CSS
+       </button>
+<span aria-live="polite" class="small" data-feedback="">
+</span>
+</div>
+<pre class="code" data-code="" tabindex="0"></pre>
+</form>
+<div class="lab x-demo">
+<div class="x-tokens x-target">
+<article>
+<img alt="户外场景" src="../assets/images/architecture.svg"/>
+<h3>
+         Decking
+        </h3>
+<span>
+         View product
+        </span>
+</article>
+<article>
+<img alt="建筑场景" src="../assets/images/architecture.svg"/>
+<h3>
+         Cladding
+        </h3>
+<span>
+         View product
+        </span>
+</article>
+</div>
+</div>
+</div>
+</section>
+<section class="card stack x-lab" data-lab="8" id="lab-08">
+<h2>
+     Lab 08 · 图片前后对比
+    </h2>
+<p>
+     使用 clip-path 展示同一场景的两种视觉状态；原创建筑图示，非实际施工前后照片。
+    </p>
+<div class="split">
+<form class="stack x-controls">
+<label>
+       分割位置
+       <input data-key="position" max="100" min="0" type="range" value="50"/>
+</label>
+<div class="actions">
+<button type="reset">
+        恢复默认
+       </button>
+<button data-copy="" type="button">
+        复制 CSS
+       </button>
+<span aria-live="polite" class="small" data-feedback="">
+</span>
+</div>
+<pre class="code" data-code="" tabindex="0"></pre>
+</form>
+<div class="lab x-demo">
+<div class="x-compare x-target">
+<img alt="彩色场景" src="../assets/images/architecture.svg"/>
+<img alt="灰度场景" class="x-before" src="../assets/images/architecture.svg"/>
+<span class="x-divider">
+</span>
+<b class="x-label">
+        BEFORE / AFTER
+       </b>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>
